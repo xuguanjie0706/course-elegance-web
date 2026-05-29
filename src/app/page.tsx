@@ -1,3 +1,4 @@
+import FigmaPageLayout from '@/components/FigmaPageLayout'
 import CourseElegancePage from '@/components/figma/CourseElegancePage'
 
 /**
@@ -6,10 +7,8 @@ import CourseElegancePage from '@/components/figma/CourseElegancePage'
  */
 export default function Home() {
   return (
-    <div className="min-h-screen overflow-x-auto overflow-y-auto bg-[#0c1116]">
-      <div className="mx-auto w-[1440px]">
-        <CourseElegancePage />
-      </div>
-    </div>
+    <FigmaPageLayout canvasHeight={3445}>
+      <CourseElegancePage />
+    </FigmaPageLayout>
   )
 }

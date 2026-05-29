@@ -1,15 +1,19 @@
-import SmartQaPage from '@/components/figma/SmartQaPage'
+import SiteFooter from '@/components/SiteFooter'
+import SiteHeader from '@/components/SiteHeader'
+import SmartQaExperience from '@/components/chat/SmartQaExperience'
 
 /**
- * Figma: menu2-智能问答
- * https://www.figma.com/design/TRudJIMNX6KYi9fQkT1vKf/Untitled?node-id=1-1392
+ * Figma: menu2-智能问答 / menu2-对话（同页交互）
+ * 页脚与全站统一，画板高度由 SmartQaExperience 按状态控制
  */
 export default function ChatPage() {
   return (
-    <div className="min-h-screen overflow-x-auto overflow-y-auto bg-[#0c1116]">
-      <div className="mx-auto w-[1440px]">
-        <SmartQaPage />
-      </div>
+    <div className="min-h-screen overflow-x-hidden bg-[#0c1116]">
+      <SiteHeader />
+      <main className="relative mx-auto w-full max-w-[1440px] overflow-x-hidden">
+        <SmartQaExperience />
+      </main>
+      <SiteFooter />
     </div>
   )
 }

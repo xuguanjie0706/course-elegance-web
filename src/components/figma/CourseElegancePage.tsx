@@ -114,7 +114,7 @@ function Group63({ className }: { className?: string }) {
 
 export default function CourseElegancePage() {
   return (
-    <div className="bg-[#0c1116] relative h-[3998px] w-[1440px]" data-node-id="1:1473" data-name="menu3-课程风范">
+    <div className="bg-[#0c1116] relative h-[3445px] w-full max-w-[1440px]" data-node-id="1:1473" data-name="menu3-课程风范">
       <div className="absolute contents left-0 top-[10800px] hidden" aria-hidden data-node-id="1:1474">
         <div className="absolute bg-[#0c1116] h-[36px] left-0 top-[10800px] w-[1440px]" data-node-id="1:1475" />
         <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Alibaba_PuHuiTi_3.0:55_Regular'] justify-center leading-[0] left-[689.5px] not-italic text-[10px] text-center text-white top-[10818px] whitespace-nowrap" data-node-id="1:1476">
@@ -426,68 +426,6 @@ export default function CourseElegancePage() {
           </div>
         </div>
       </div>
-      <div className="absolute h-[53px] left-0 top-0 w-[1440px]" data-node-id="1:1552" data-name="header">
-        <div className="absolute bg-[rgba(0,0,0,0.25)] inset-0" data-node-id="I1:1552;72:554" />
-        <div className="absolute aspect-[942/160] left-[3.96%] right-[86.53%] top-[15px]" data-node-id="I1:1552;72:555" data-name="20260526-052414 1">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={img202605260524141} />
-        </div>
-        <div className="absolute content-stretch flex gap-[58px] inset-[28.3%_33.68%_26.42%_33.75%] items-center" data-node-id="I1:1552;79:8769">
-          <div className="content-stretch flex gap-[10px] items-center relative shrink-0" data-node-id="I1:1552;79:11902">
-            <p className="[word-break:break-word] font-['Alibaba_PuHuiTi_3.0:65_Medium'] leading-[24px] not-italic relative shrink-0 text-[16px] text-white tracking-[0.5px] whitespace-nowrap" data-node-id="I1:1552;72:561">
-              解构·三角锥
-            </p>
-            <div className="h-[5px] relative shrink-0 w-[9px]" data-node-id="I1:1552;79:11811" data-name="Vector">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector} />
-            </div>
-          </div>
-          <div className="content-stretch flex gap-[10px] items-center relative shrink-0" data-node-id="I1:1552;79:11969">
-            <p className="[word-break:break-word] font-['Alibaba_PuHuiTi_3.0:65_Medium'] leading-[24px] not-italic relative shrink-0 text-[16px] text-white tracking-[0.5px] whitespace-nowrap" data-node-id="I1:1552;79:11970">
-              智能问答
-            </p>
-          </div>
-          <div className="content-stretch flex gap-[10px] items-center relative shrink-0" data-node-id="I1:1552;79:12006">
-            <p className="[word-break:break-word] bg-clip-text bg-gradient-to-r font-['Alibaba_PuHuiTi_3.0:65_Medium'] from-[#ffeede] leading-[24px] not-italic relative shrink-0 text-[16px] text-[transparent] to-[#b4885d] tracking-[0.5px] whitespace-nowrap" data-node-id="I1:1552;79:12007">
-              课程·风范
-            </p>
-            <div className="h-[5px] relative shrink-0 w-[9px]" data-node-id="I1:1552;79:12008" data-name="Vector">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector1} />
-            </div>
-          </div>
-          <div className="content-stretch flex gap-[10px] items-center relative shrink-0" data-node-id="I1:1552;79:12043">
-            <p className="[word-break:break-word] font-['Alibaba_PuHuiTi_3.0:65_Medium'] leading-[24px] not-italic relative shrink-0 text-[16px] text-white tracking-[0.5px] whitespace-nowrap" data-node-id="I1:1552;79:12044">
-              合作·联系
-            </p>
-            <div className="h-[5px] relative shrink-0 w-[9px]" data-node-id="I1:1552;79:12045" data-name="Vector">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector} />
-            </div>
-          </div>
-        </div>
-        <div className="absolute contents inset-[11.53%_2.43%_13.41%_89.1%]" data-node-id="I1:1552;72:569" data-name="Mask group">
-          <div className="absolute flex inset-[-234.66%_3.22%_-48.24%_80.83%] items-center justify-center mix-blend-lighten" style={{ containerType: "size" }}>
-            <div className="flex-none h-[hypot(54.9983cqw,63.3529cqh)] rotate-[-35.73deg] skew-x-[8.76deg] w-[hypot(45.0017cqw,-36.6471cqh)]">
-              <div className="mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[118.014px_129.482px] mask-size-[124px_41.781px] relative size-full" data-node-id="I1:1552;72:571" style={{ maskImage: `url('${imgEllipse9}')` }}>
-                <div className="absolute inset-[-55.48%_-78.53%]">
-                  <img alt="" className="block max-w-none size-full" src={imgEllipse10} />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="absolute content-stretch flex gap-[14px] inset-[20.75%_3.4%_22.64%_89.79%] items-center" data-node-id="I1:1552;72:572">
-          <div className="relative rounded-[4px] shrink-0 size-[30px]" data-node-id="I1:1552;72:573">
-            <div aria-hidden="true" className="absolute inset-0 pointer-events-none rounded-[4px]">
-              <div className="absolute bg-[#d9d9d9] inset-0 rounded-[4px]" />
-              <img alt="" className="absolute max-w-none object-cover rounded-[4px] size-full" src={imgRectangle55} />
-            </div>
-          </div>
-          <div className="[word-break:break-word] flex flex-col font-['Alibaba_PuHuiTi_3.0:65_Medium'] justify-center leading-[0] not-italic relative shrink-0 text-[15px] text-white tracking-[0.53px] uppercase whitespace-nowrap" data-node-id="I1:1552;72:574">
-            <p className="leading-[24px]">张亮</p>
-          </div>
-          <div className="h-[5px] relative shrink-0 w-[9px]" data-node-id="I1:1552;72:575" data-name="Vector">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector} />
-          </div>
-        </div>
-      </div>
       <Frame2296 className="absolute h-[34.657px] left-[673px] top-[2148px] w-[95px]" />
       <div className="absolute h-[190px] left-[268px] top-[3624px] w-[882.001px]" data-node-id="1:1554">
         <div className="absolute inset-[0_-6.8%_-31.58%_-6.8%]">
@@ -592,22 +530,6 @@ export default function CourseElegancePage() {
               </div>
             </div>
           </div>
-        </div>
-      </div>
-      <div className="absolute h-[553px] left-0 top-[3481px] w-[1440px]" data-node-id="1:1572" data-name="footer">
-        <div className="absolute aspect-[1439/553] left-[0.07%] mix-blend-screen opacity-40 right-0 top-0" data-node-id="I1:1572;70:279" data-name="千库网_光滑的金属波浪图案17_背景编号6558265 1">
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <img alt="" className="absolute h-[168.17%] left-[-2.52%] max-w-none top-0 w-[115.32%]" src={img1765582651} />
-          </div>
-        </div>
-        <div className="absolute contents inset-[93.49%_0_0_0]" data-node-id="I1:1572;70:280">
-          <div className="absolute bg-[#0c1116] inset-[93.49%_0_0_0]" data-node-id="I1:1572;70:281" />
-          <div className="[word-break:break-word] absolute flex flex-col font-['Alibaba_PuHuiTi_3.0:55_Regular'] inset-[95.48%_43.96%_1.99%_44.03%] justify-center leading-[0] not-italic text-[10px] text-center text-white whitespace-nowrap" data-node-id="I1:1572;70:282">
-            <p className="leading-[normal]">© 2024 君智战略咨询 · 三角锥课程系统</p>
-          </div>
-        </div>
-        <div className="absolute aspect-[942/160] left-[45.97%] right-[44.51%] top-[412px]" data-node-id="I1:1572;74:4505" data-name="20260526-052414 1">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={img202605260524141} />
         </div>
       </div>
       <div className="absolute contents inset-[55.7%_-5.9%_23.54%_-5.76%]" data-node-id="1:1573" data-name="mentor-carousel-replacement">
@@ -1196,20 +1118,6 @@ export default function CourseElegancePage() {
             <p className="leading-[normal] mb-0">好产品要能对接需求、赢得顾客、带来增长、打开市场、改变认知。</p>
             <p className="leading-[normal]">这五大标准也是层层递进的。</p>
           </div>
-        </div>
-      </div>
-      <div className="-translate-x-1/2 [word-break:break-word] absolute bottom-[0.73%] content-stretch flex font-['PingFang_SC:Medium'] gap-[20px] items-center leading-[0] left-1/2 not-italic text-[15px] text-white top-[98.67%] tracking-[0.53px] uppercase w-[310px] whitespace-nowrap" data-node-id="1:1752" data-name="ul#menu-main-menu">
-        <div className="flex flex-col justify-center relative shrink-0" data-node-id="1:1753">
-          <p className="leading-[24px]">结构·三角锥</p>
-        </div>
-        <div className="flex flex-col justify-center relative shrink-0" data-node-id="1:1754">
-          <p className="leading-[24px]">智能问答</p>
-        </div>
-        <div className="flex flex-col justify-center relative shrink-0" data-node-id="1:1755">
-          <p className="leading-[24px]">课程·风范</p>
-        </div>
-        <div className="flex flex-col justify-center relative shrink-0" data-node-id="1:1756">
-          <p className="leading-[24px]">合作·联系</p>
         </div>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import FigmaPageLayout from '@/components/FigmaPageLayout'
 import DeconstructPyramidPage from '@/components/figma/DeconstructPyramidPage'
 
 /**
@@ -6,10 +7,8 @@ import DeconstructPyramidPage from '@/components/figma/DeconstructPyramidPage'
  */
 export default function DeconstructPyramidRoute() {
   return (
-    <div className="min-h-screen overflow-x-auto overflow-y-auto bg-[#0c1116]">
-      <div className="mx-auto w-[1440px]">
-        <DeconstructPyramidPage />
-      </div>
-    </div>
+    <FigmaPageLayout canvasHeight={2225}>
+      <DeconstructPyramidPage />
+    </FigmaPageLayout>
   )
 }

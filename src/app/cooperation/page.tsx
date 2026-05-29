@@ -1,3 +1,4 @@
+import FigmaPageLayout from '@/components/FigmaPageLayout'
 import CooperationContactPage from '@/components/figma/CooperationContactPage'
 
 /**
@@ -6,10 +7,8 @@ import CooperationContactPage from '@/components/figma/CooperationContactPage'
  */
 export default function CooperationPage() {
   return (
-    <div className="min-h-screen overflow-x-auto overflow-y-auto bg-[#0c1116]">
-      <div className="mx-auto w-[1440px]">
-        <CooperationContactPage />
-      </div>
-    </div>
+    <FigmaPageLayout canvasHeight={1533}>
+      <CooperationContactPage />
+    </FigmaPageLayout>
   )
 }
