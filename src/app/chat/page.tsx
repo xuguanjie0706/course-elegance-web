@@ -10,7 +10,7 @@ export default function ChatPage() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#0c1116]">
       <SiteHeader />
-      <main className="relative mx-auto w-full max-w-[1440px] overflow-x-hidden">
+      <main className="relative -mt-[53px] mx-auto w-full max-w-[1440px] overflow-x-hidden pt-[53px]">
         <SmartQaExperience />
       </main>
       <SiteFooter />

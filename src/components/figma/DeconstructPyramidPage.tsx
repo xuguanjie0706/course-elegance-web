@@ -1,5 +1,7 @@
 'use client'
 
+import SectionTitleOrnament from '@/components/SectionTitleOrnament'
+
 const imgGroup15 = "https://www.figma.com/api/mcp/asset/9949021d-afd6-4d7c-aab7-cd8dd40fc8aa";
 const imgEllipse9 = "https://www.figma.com/api/mcp/asset/86e1469e-756a-4d79-ad74-3f8c97a48781";
 const img202605260524141 = "https://www.figma.com/api/mcp/asset/44c5e16b-41d6-4b7a-8b1a-6914f75d8a97";
@@ -72,28 +74,6 @@ const imgRectangle74 = "https://www.figma.com/api/mcp/asset/243c156b-bb06-415b-9
 const imgPolygon4 = "https://www.figma.com/api/mcp/asset/b16aa013-23b0-4078-9c15-744a5c9d6423";
 const imgPolygon6 = "https://www.figma.com/api/mcp/asset/a63554c3-8372-4a06-802f-8c1af3edc6a3";
 const imgPolygon7 = "https://www.figma.com/api/mcp/asset/75bc15fc-a154-4637-9fba-e86d38ddcfb7";
-
-function Frame2295({ className }: { className?: string }) {
-  return (
-    <div className={className || "h-[42.746px] relative w-[397px]"} data-node-id="1:201">
-      <div className="absolute contents left-0 top-0" data-node-id="1:202">
-        <div className="absolute flex h-[42.746px] items-center justify-center left-[176px] top-0 w-[45.044px]">
-          <div className="flex-none rotate-[-24.96deg]">
-            <div className="h-[30.666px] relative w-[35.41px]" data-node-id="1:203">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup15} />
-            </div>
-          </div>
-        </div>
-        <div className="absolute bg-gradient-to-r from-[rgba(157,119,78,0.7)] h-px left-[245px] to-[rgba(246,208,171,0)] top-[20.94px] w-[152px]" data-node-id="1:206" />
-        <div className="absolute flex h-px items-center justify-center left-0 top-[20.94px] w-[152px]">
-          <div className="-scale-y-100 flex-none rotate-180">
-            <div className="bg-gradient-to-r from-[rgba(157,119,78,0.7)] h-px relative to-[rgba(246,208,171,0)] w-[152px]" data-node-id="1:207" />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function Frame2296({ className }: { className?: string }) {
   return (
@@ -230,21 +210,7 @@ export default function DeconstructPyramidPage() {
         <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Medium'] justify-center min-w-full not-italic relative shrink-0 text-[#cfaa83] text-[18px] text-center w-[min-content]" data-node-id="I1:539;74:2717">
           <p className="leading-[30px]">让复杂商业问题回归三个核心支点——让战略从平面思考走向立体决胜，在不确定中搭建确定的结构。</p>
         </div>
-        <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0" data-node-id="I1:539;72:660">
-          <div className="col-1 flex h-[42.746px] items-center justify-center ml-[176px] mt-0 relative row-1 w-[45.044px]">
-            <div className="flex-none rotate-[-24.96deg]">
-              <div className="h-[30.666px] relative w-[35.41px]" data-node-id="I1:539;72:661">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup15} />
-              </div>
-            </div>
-          </div>
-          <div className="bg-gradient-to-r col-1 from-[rgba(157,119,78,0.7)] h-px ml-[245px] mt-[20.94px] relative row-1 to-[rgba(246,208,171,0)] w-[152px]" data-node-id="I1:539;72:664" />
-          <div className="col-1 flex h-px items-center justify-center ml-0 mt-[20.94px] relative row-1 w-[152px]">
-            <div className="-scale-y-100 flex-none rotate-180">
-              <div className="bg-gradient-to-r from-[rgba(157,119,78,0.7)] h-px relative to-[rgba(246,208,171,0)] w-[152px]" data-node-id="I1:539;72:665" />
-            </div>
-          </div>
-        </div>
+        <SectionTitleOrnament className="relative shrink-0" iconSrc={imgGroup15} />
       </div>
       <div className="-translate-x-1/2 absolute content-stretch flex flex-col gap-[20px] h-[220px] items-center leading-[0] left-[calc(50%-0.06px)] top-[1021px] w-[542px]" data-node-id="1:540">
         <div className="[word-break:break-word] bg-clip-text bg-gradient-to-r flex flex-col font-['Inter:Bold'] font-bold from-[#ffeede] justify-center min-w-full not-italic relative shrink-0 text-[40px] text-[transparent] text-center to-[#b4885d] w-[min-content]" data-node-id="I1:540;72:644">
@@ -253,21 +219,7 @@ export default function DeconstructPyramidPage() {
         <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Medium'] justify-center min-w-full not-italic relative shrink-0 text-[#cfaa83] text-[18px] text-center w-[min-content]" data-node-id="I1:540;74:2717">
           <p className="leading-[30px]">将理论转化为肌肉记忆——从“知道三角锥”到“用它打赢下一场仗”</p>
         </div>
-        <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0" data-node-id="I1:540;72:660">
-          <div className="col-1 flex h-[42.746px] items-center justify-center ml-[176px] mt-0 relative row-1 w-[45.044px]">
-            <div className="flex-none rotate-[-24.96deg]">
-              <div className="h-[30.666px] relative w-[35.41px]" data-node-id="I1:540;72:661">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup15} />
-              </div>
-            </div>
-          </div>
-          <div className="bg-gradient-to-r col-1 from-[rgba(157,119,78,0.7)] h-px ml-[245px] mt-[20.94px] relative row-1 to-[rgba(246,208,171,0)] w-[152px]" data-node-id="I1:540;72:664" />
-          <div className="col-1 flex h-px items-center justify-center ml-0 mt-[20.94px] relative row-1 w-[152px]">
-            <div className="-scale-y-100 flex-none rotate-180">
-              <div className="bg-gradient-to-r from-[rgba(157,119,78,0.7)] h-px relative to-[rgba(246,208,171,0)] w-[152px]" data-node-id="I1:540;72:665" />
-            </div>
-          </div>
-        </div>
+        <SectionTitleOrnament className="relative shrink-0" iconSrc={imgGroup15} />
       </div>
       <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['PingFang_SC:Medium'] h-[70px] justify-center leading-[0] left-[719.5px] not-italic text-[#cfaa83] text-[18px] text-center top-[1876px] w-[549px]" data-node-id="1:541">
         <p className="leading-[30px]">从“看热闹”到“看门道”，用热门案例打磨你的判断力</p>
@@ -511,7 +463,10 @@ export default function DeconstructPyramidPage() {
             <p className="leading-[normal]">案例剖析重温</p>
           </div>
         </div>
-        <Frame2295 className="absolute h-[42.746px] left-[518px] top-[1911px] w-[397px]" />
+        <SectionTitleOrnament
+          className="absolute left-[518px] top-[1911px]"
+          iconSrc={imgGroup15}
+        />
       </div>
       <div className="absolute contents left-[252px] top-[2044.75px]" data-node-id="1:655">
         <div className="absolute contents left-[252px] top-[2044.75px]" data-node-id="1:656">

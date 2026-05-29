@@ -1,5 +1,7 @@
 'use client'
 
+import SectionTitleOrnament from '@/components/SectionTitleOrnament'
+
 const imgGroup15 = "https://www.figma.com/api/mcp/asset/bdd56929-762e-4d5d-87f6-d6d920737887";
 const img202605260524141 = "https://www.figma.com/api/mcp/asset/51f10af1-a937-4e85-a64c-6d86d2cdba5f";
 const imgRectangle55 = "https://www.figma.com/api/mcp/asset/4dd8f29f-c578-477f-9b73-f003e87fdf48";
@@ -19,28 +21,6 @@ const imgVector7 = "https://www.figma.com/api/mcp/asset/25102bda-e39e-4850-b13d-
 const imgVector8 = "https://www.figma.com/api/mcp/asset/1d39be78-cbe2-4922-94f8-b9c296bc2193";
 const imgEllipse9 = "https://www.figma.com/api/mcp/asset/2aa5fe99-9004-40e8-ae5c-44763820dcb7";
 const imgEllipse10 = "https://www.figma.com/api/mcp/asset/d51107c5-81f5-4073-b945-ac6e1bbd4f61";
-
-function Frame2295({ className }: { className?: string }) {
-  return (
-    <div className={className || "h-[42.746px] relative w-[397px]"} data-node-id="1:201">
-      <div className="absolute contents left-0 top-0" data-node-id="1:202">
-        <div className="absolute flex h-[42.746px] items-center justify-center left-[176px] top-0 w-[45.044px]">
-          <div className="flex-none rotate-[-24.96deg]">
-            <div className="h-[30.666px] relative w-[35.41px]" data-node-id="1:203">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup15} />
-            </div>
-          </div>
-        </div>
-        <div className="absolute bg-gradient-to-r from-[rgba(157,119,78,0.7)] h-px left-[245px] to-[rgba(246,208,171,0)] top-[20.94px] w-[152px]" data-node-id="1:206" />
-        <div className="absolute flex h-px items-center justify-center left-0 top-[20.94px] w-[152px]">
-          <div className="-scale-y-100 flex-none rotate-180">
-            <div className="bg-gradient-to-r from-[rgba(157,119,78,0.7)] h-px relative to-[rgba(246,208,171,0)] w-[152px]" data-node-id="1:207" />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default function CooperationContactPage() {
   return (
@@ -286,21 +266,7 @@ export default function CooperationContactPage() {
         <div className="[word-break:break-word] flex flex-col font-['Alibaba_PuHuiTi_3.0:55_Regular_L3'] justify-center min-w-full not-italic relative shrink-0 text-[#cfaa83] text-[18px] text-center w-[min-content]" data-node-id="I1:2386;79:12088">
           <p className="leading-[normal]">关于君智，你想知道的一切</p>
         </div>
-        <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0" data-node-id="I1:2386;79:12090">
-          <div className="col-1 flex h-[42.746px] items-center justify-center ml-[176px] mt-0 relative row-1 w-[45.044px]">
-            <div className="flex-none rotate-[-24.96deg]">
-              <div className="h-[30.666px] relative w-[35.41px]" data-node-id="I1:2386;79:12091">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup15} />
-              </div>
-            </div>
-          </div>
-          <div className="bg-gradient-to-r col-1 from-[rgba(157,119,78,0.7)] h-px ml-[245px] mt-[20.94px] relative row-1 to-[rgba(246,208,171,0)] w-[152px]" data-node-id="I1:2386;79:12094" />
-          <div className="col-1 flex h-px items-center justify-center ml-0 mt-[20.94px] relative row-1 w-[152px]">
-            <div className="-scale-y-100 flex-none rotate-180">
-              <div className="bg-gradient-to-r from-[rgba(157,119,78,0.7)] h-px relative to-[rgba(246,208,171,0)] w-[152px]" data-node-id="I1:2386;79:12095" />
-            </div>
-          </div>
-        </div>
+        <SectionTitleOrnament className="relative shrink-0" iconSrc={imgGroup15} />
       </div>
       <div className="absolute contents left-[522px] top-[775px]" data-node-id="1:2387">
         <div className="absolute h-[42px] left-[647px] top-[775px] w-[148px]" data-node-id="1:2388" data-name="驾驭三角锥">
@@ -308,7 +274,10 @@ export default function CooperationContactPage() {
             <p className="leading-[normal]">常见问答</p>
           </div>
         </div>
-        <Frame2295 className="absolute h-[42.746px] left-[522px] top-[837px] w-[397px]" />
+        <SectionTitleOrnament
+          className="absolute left-[522px] top-[837px]"
+          iconSrc={imgGroup15}
+        />
       </div>
       <div className="absolute contents left-[522px] top-[1428px]" data-node-id="1:2390">
         <div className="absolute h-[42px] left-[647px] top-[1428px] w-[148px]" data-node-id="1:2391" data-name="驾驭三角锥">
@@ -316,7 +285,10 @@ export default function CooperationContactPage() {
             <p className="leading-[normal]">联系我们</p>
           </div>
         </div>
-        <Frame2295 className="absolute h-[42.746px] left-[522px] top-[1490px] w-[397px]" />
+        <SectionTitleOrnament
+          className="absolute left-[522px] top-[1490px]"
+          iconSrc={imgGroup15}
+        />
       </div>
     </div>
   );

@@ -1,0 +1,108 @@
+.mentor-swiper {
+  width: 100%;
+  overflow: visible;
+  padding: 12px 0 44px;
+}
+
+.mentor-swiper .swiper-wrapper {
+  align-items: center;
+}
+
+.mentor-swiper .swiper-slide {
+  width: 580px;
+  max-width: 82vw;
+  transition:
+    filter 0.45s ease,
+    opacity 0.45s ease;
+  filter: blur(4px) brightness(0.5);
+  opacity: 0.72;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.mentor-swiper .swiper-slide-active {
+  filter: none;
+  opacity: 1;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.mentor-swiper .swiper-slide-prev,
+.mentor-swiper .swiper-slide-next {
+  z-index: 5;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.mentor-card {
+  display: flex;
+  height: 360px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(157, 119, 78, 0.75);
+  background: rgba(12, 17, 22, 0.78);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+.mentor-card__content {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 32px;
+}
+
+.mentor-card__divider {
+  height: 2px;
+  width: 64%;
+  background: linear-gradient(to right, #d9b27d, transparent);
+}
+
+.mentor-card__quotes {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.mentor-card__photo {
+  position: relative;
+  width: 42%;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.mentor-card__photo img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.mentor-swiper .swiper-slide:not(.swiper-slide-active) .mentor-card__content {
+  font-size: 0.92em;
+}
+
+.mentor-swiper .swiper-slide:not(.swiper-slide-active) .mentor-card__name {
+  font-size: 32px;
+}
+
+.mentor-swiper .swiper-slide:not(.swiper-slide-active) .mentor-card__title {
+  font-size: 15px;
+}
+
+.mentor-swiper .swiper-slide:not(.swiper-slide-active) .mentor-card__quote-title {
+  font-size: 15px;
+}
+
+.mentor-swiper .swiper-slide:not(.swiper-slide-active) .mentor-card__quotes {
+  font-size: 13.5px;
+  color: rgba(221, 229, 234, 0.86);
+}
