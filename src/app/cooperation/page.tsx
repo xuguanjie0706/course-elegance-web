@@ -7,7 +7,7 @@ import CooperationContactPage from '@/components/figma/CooperationContactPage'
  */
 export default function CooperationPage() {
   return (
-    <FigmaPageLayout canvasHeight={1533}>
+    <FigmaPageLayout>
       <CooperationContactPage />
     </FigmaPageLayout>
   )

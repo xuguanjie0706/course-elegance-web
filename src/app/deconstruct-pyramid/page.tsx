@@ -7,7 +7,7 @@ import DeconstructPyramidPage from '@/components/figma/DeconstructPyramidPage'
  */
 export default function DeconstructPyramidRoute() {
   return (
-    <FigmaPageLayout canvasHeight={2225}>
+    <FigmaPageLayout>
       <DeconstructPyramidPage />
     </FigmaPageLayout>
   )

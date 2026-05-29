@@ -101,7 +101,15 @@ export default function DialogueScene({
   }, [displayText, status])
 
   return (
-    <div className="relative flex h-[1024px] w-full max-w-[1440px] flex-col overflow-hidden bg-[#0c1116]" data-name="menu2-对话">
+    <div
+      className="relative flex w-full max-w-[1440px] flex-col overflow-hidden bg-[#0c1116]"
+      style={{
+        height: 'calc(100svh - var(--site-header-height) - var(--site-footer-height))',
+        maxHeight:
+          'calc(100svh - var(--site-header-height) - var(--site-footer-height))',
+      }}
+      data-name="menu2-对话"
+    >
       <ChatTopWave variant="dialogue" />
       <div
         className="pointer-events-none absolute bottom-0 left-0 z-0 h-[192px] w-full bg-gradient-to-t from-[#0c1116] to-transparent"
@@ -125,7 +133,7 @@ export default function DialogueScene({
               className="mt-3 ml-12 rounded-t border border-b-0 border-[#9d774e] bg-gradient-to-br from-[rgba(122,94,80,0.2)] to-[rgba(255,255,255,0.04)]"
               style={{ maxWidth: 777 }}
             >
-              <div className="max-h-[min(520px,50vh)] overflow-y-auto px-8 py-6 [mask-image:linear-gradient(to_bottom,black_90%,transparent)]">
+              <div className="px-8 py-6">
                 {isThinking ? (
                   <ThinkingIndicator />
                 ) : (

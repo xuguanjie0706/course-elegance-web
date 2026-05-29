@@ -4,9 +4,11 @@ import { useState } from 'react'
 import DialogueScene from '@/components/chat/DialogueScene'
 import ChatInputBar from '@/components/chat/ChatInputBar'
 import ChatTopWave from '@/components/chat/ChatTopWave'
-import { SITE_FOOTER_HEIGHT } from '@/components/SiteFooter'
 import { CHAT_IMG_LOGO } from '@/lib/chat-assets'
 import { useMockChatStream } from '@/hooks/useMockChatStream'
+
+const CHAT_MAIN_HEIGHT =
+  'calc(100svh - var(--site-header-height) - var(--site-footer-height))'
 
 export default function SmartQaExperience() {
   const [landingInput, setLandingInput] = useState('')
@@ -46,12 +48,12 @@ export default function SmartQaExperience() {
     )
   }
 
-  const landingHeight = 1024 - SITE_FOOTER_HEIGHT
+  const landingMinHeight = CHAT_MAIN_HEIGHT
 
   return (
     <div
-      className="relative w-full max-w-[1440px] overflow-hidden bg-[#0c1116]"
-      style={{ height: landingHeight }}
+      className="relative flex w-full max-w-[1440px] flex-col bg-[#0c1116]"
+      style={{ height: landingMinHeight, minHeight: landingMinHeight }}
       data-name="menu2-智能问答"
     >
       <ChatTopWave variant="landing" />

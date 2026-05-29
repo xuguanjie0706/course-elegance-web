@@ -7,7 +7,7 @@ import CourseElegancePage from '@/components/figma/CourseElegancePage'
  */
 export default function Home() {
   return (
-    <FigmaPageLayout canvasHeight={3445}>
+    <FigmaPageLayout>
       <CourseElegancePage />
     </FigmaPageLayout>
   )

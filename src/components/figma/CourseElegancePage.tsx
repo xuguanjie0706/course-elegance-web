@@ -67,9 +67,29 @@ function Frame2296({ className }: { className?: string }) {
   );
 }
 
+function SectionTitleBlock({
+  title,
+  children,
+}: {
+  title: string
+  children: React.ReactNode
+}) {
+  return (
+    <div className="flex flex-col items-center gap-5 text-center">
+      <div className="[word-break:break-word] bg-clip-text bg-gradient-to-r flex flex-col font-['Alibaba_PuHuiTi_3.0:105_Heavy'] from-[#ffeede] justify-center not-italic text-[40px] text-[transparent] to-[#b4885d]">
+        <p className="leading-[normal]">{title}</p>
+      </div>
+      <div className="[word-break:break-word] flex flex-col font-['Alibaba_PuHuiTi_3.0:55_Regular_L3'] justify-center not-italic text-[#cfaa83] text-[18px]">
+        {children}
+      </div>
+      <SectionTitleOrnament />
+    </div>
+  )
+}
+
 export default function CourseElegancePage() {
   return (
-    <div className="bg-[#0c1116] relative h-[3445px] w-full max-w-[1440px]" data-node-id="1:1473" data-name="menu3-课程风范">
+    <div className="relative min-h-[3445px] w-full max-w-[1440px] overflow-x-clip bg-[#0c1116]" data-node-id="1:1473" data-name="menu3-课程风范">
       <div className="absolute contents left-0 top-[10800px] hidden" aria-hidden data-node-id="1:1474">
         <div className="absolute bg-[#0c1116] h-[36px] left-0 top-[10800px] w-[1440px]" data-node-id="1:1475" />
         <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Alibaba_PuHuiTi_3.0:55_Regular'] justify-center leading-[0] left-[689.5px] not-italic text-[10px] text-center text-white top-[10818px] whitespace-nowrap" data-node-id="1:1476">
@@ -152,18 +172,16 @@ export default function CourseElegancePage() {
           </div>
         </div>
       </div>
-      <div className="absolute left-[199px] top-[371px] w-[1042px]">
-        <PhotoGallerySection />
-      </div>
-      <div className="absolute content-stretch flex flex-col gap-[20px] h-[191.746px] items-center leading-[0] left-[523px] top-[106px] w-[397px]" data-node-id="1:1549">
-        <div className="[word-break:break-word] bg-clip-text bg-gradient-to-r flex flex-col font-['Alibaba_PuHuiTi_3.0:105_Heavy'] from-[#ffeede] justify-center min-w-full not-italic relative shrink-0 text-[40px] text-[transparent] text-center to-[#b4885d] w-[min-content]" data-node-id="I1:1549;79:12081">
-          <p className="leading-[normal]">精彩掠影</p>
-        </div>
-        <div className="[word-break:break-word] flex flex-col font-['Alibaba_PuHuiTi_3.0:55_Regular_L3'] justify-center min-w-full not-italic relative shrink-0 text-[#cfaa83] text-[18px] text-center w-[min-content]" data-node-id="I1:1549;79:12088">
-          <p className="leading-[normal] mb-0">每一个瞬间，都是一群和你一样的人，</p>
-          <p className="leading-[normal]">如何思考、如何突破、如何并肩</p>
-        </div>
-        <SectionTitleOrnament className="relative shrink-0" />
+      <div className="relative z-10 flex flex-col">
+        <section className="flex flex-col items-center px-4 pt-[53px]">
+          <SectionTitleBlock title="精彩掠影">
+            <p className="leading-[normal] mb-0">每一个瞬间，都是一群和你一样的人，</p>
+            <p className="leading-[normal]">如何思考、如何突破、如何并肩</p>
+          </SectionTitleBlock>
+          <div className="mt-[64px] w-full max-w-[1042px]">
+            <PhotoGallerySection />
+          </div>
+        </section>
       </div>
       <div className="absolute content-stretch flex flex-col gap-[20px] h-[191.746px] items-center leading-[0] left-[523px] top-[1159px] w-[397px]" data-node-id="1:1550">
         <div className="[word-break:break-word] bg-clip-text bg-gradient-to-r flex flex-col font-['Alibaba_PuHuiTi_3.0:105_Heavy'] from-[#ffeede] justify-center min-w-full not-italic relative shrink-0 text-[40px] text-[transparent] text-center to-[#b4885d] w-[min-content]" data-node-id="I1:1550;79:12081">

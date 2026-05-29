@@ -18,7 +18,7 @@ const FOOTER_NAV = [
 
 export default function SiteFooter() {
   return (
-    <footer className="w-full overflow-hidden bg-[#0c1116]" data-name="site-footer">
+    <footer className="w-full overflow-x-clip bg-[#0c1116]" data-name="site-footer">
       <div className="relative mx-auto h-[553px] w-full max-w-[1440px]">
         {/* 波浪背景：限制在 1440 内，避免横向溢出 */}
         <div className="absolute inset-0 overflow-hidden mix-blend-screen opacity-40" aria-hidden>

@@ -2,8 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --site-header-height: 53px;
+  --site-footer-height: 553px;
+}
+
+html {
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
+  overflow-x: clip;
   background: #0c1116;
   color: #fff;
 }
