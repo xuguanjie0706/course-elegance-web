@@ -7,9 +7,15 @@ import {
 } from '@/lib/deconstruct-pyramid-mock'
 import './playing-card-flip.css'
 
+/** page = 旧版整页绝对坐标；row = 相对扑克牌容器（left 仍用 legacy 稿面坐标，组件内减去 199） */
+export type PlayingCardLayout = 'page' | 'row'
+
+const LEGACY_CARD_ROW_ORIGIN = 199
+
 type PlayingCardFlipProps = {
   card: PlayingCardData & { left?: number }
   className?: string
+  layout?: PlayingCardLayout
 }
 
 const OUTER_BORDER_GRADIENT =
@@ -110,16 +116,32 @@ function CardFrontCover({
   )
 }
 
-export default function PlayingCardFlip({ card, className }: PlayingCardFlipProps) {
+export default function PlayingCardFlip({
+  card,
+  className,
+  layout = 'page',
+}: PlayingCardFlipProps) {
   const [flipped, setFlipped] = useState(false)
   const suitSymbol = SUIT_SYMBOL[card.suit]
   const positioned = card.left != null
+  const inRow = positioned && layout === 'row'
+
+  const positionClass = inRow
+    ? ' absolute top-0'
+    : positioned
+      ? ' absolute top-[1270.75px]'
+      : ''
+
+  const positionStyle =
+    positioned && card.left != null
+      ? { left: inRow ? card.left - LEGACY_CARD_ROW_ORIGIN : card.left }
+      : undefined
 
   return (
     <button
       type="button"
-      className={`playing-card-flip${positioned ? ' absolute top-[1270.75px]' : ''}${className ? ` ${className}` : ''}`}
-      style={positioned ? { left: card.left } : undefined}
+      className={`playing-card-flip${positionClass}${className ? ` ${className}` : ''}`}
+      style={positionStyle}
       onClick={() => setFlipped((prev) => !prev)}
       aria-label={`${card.titleLine1}${card.titleLine2}，点击${flipped ? '翻回' : '查看'}卡片详情`}
       aria-pressed={flipped}

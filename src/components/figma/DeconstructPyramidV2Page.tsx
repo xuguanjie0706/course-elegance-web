@@ -4,10 +4,10 @@ import Link from 'next/link'
 
 import CaseStudyRow from '@/components/deconstruct/CaseStudyRow'
 import DeconstructBackground from '@/components/deconstruct/DeconstructBackground'
-import PyramidWireframe from '@/components/deconstruct/PyramidWireframe'
+import Pyramid3D from '@/components/deconstruct/Pyramid3D'
 import PlayingCardFlip from '@/components/PlayingCardFlip'
 import SectionTitleOrnament from '@/components/SectionTitleOrnament'
-import { PLAYING_CARDS } from '@/lib/deconstruct-pyramid-mock'
+import { PLAYING_CARDS_LEGACY } from '@/lib/deconstruct-pyramid-mock'
 
 import '@/components/deconstruct-pyramid-page.css'
 
@@ -56,7 +56,7 @@ export default function DeconstructPyramidV2Page() {
           title="何谓三角锥"
           subtitle="让复杂商业问题回归三个核心支点——让战略从平面思考走向立体决胜，在不确定中搭建确定的结构。"
         />
-        <PyramidWireframe />
+        <Pyramid3D />
       </section>
 
       <section className="deconstruct-pyramid-page__section relative z-10">
@@ -64,9 +64,9 @@ export default function DeconstructPyramidV2Page() {
           title="驾驭战略品"
           subtitle="将理论转化为肌肉记忆——从“知道三角锥”到“用它打赢下一场仗”"
         />
-        <div className="deconstruct-cards">
-          {PLAYING_CARDS.map((card) => (
-            <PlayingCardFlip key={card.id} card={card} />
+        <div className="deconstruct-cards-legacy">
+          {PLAYING_CARDS_LEGACY.map((card) => (
+            <PlayingCardFlip key={card.id} card={card} layout="row" />
           ))}
         </div>
         <div className="mt-10 flex justify-center">

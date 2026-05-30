@@ -2,11 +2,10 @@
 
 import FaqAccordion from '@/components/FaqAccordion'
 import SectionTitleOrnament from '@/components/SectionTitleOrnament'
+import imgCourseBattle from '@/assets/5.png'
+import imgCourseStrategic from '@/assets/6.png'
 
 const imgGroup15 = "https://www.figma.com/api/mcp/asset/bdd56929-762e-4d5d-87f6-d6d920737887";
-const img202605260524141 = "https://www.figma.com/api/mcp/asset/51f10af1-a937-4e85-a64c-6d86d2cdba5f";
-const imgRectangle55 = "https://www.figma.com/api/mcp/asset/4dd8f29f-c578-477f-9b73-f003e87fdf48";
-const img1765582651 = "https://www.figma.com/api/mcp/asset/043c5f2f-6e62-458e-9cd8-4cd0cfc23119";
 const imgPolygon5 = "https://www.figma.com/api/mcp/asset/a1c9aff4-7e5e-401b-b62d-cf1bbb636247";
 const imgVector3 = "https://www.figma.com/api/mcp/asset/9d957ef2-980b-48cc-8beb-c3269ba67b98";
 const imgVector2 = "https://www.figma.com/api/mcp/asset/596aaba9-b01b-4843-8c01-676a8b172270";
@@ -20,6 +19,26 @@ const imgVector7 = "https://www.figma.com/api/mcp/asset/25102bda-e39e-4850-b13d-
 const imgVector8 = "https://www.figma.com/api/mcp/asset/1d39be78-cbe2-4922-94f8-b9c296bc2193";
 const imgEllipse9 = "https://www.figma.com/api/mcp/asset/2aa5fe99-9004-40e8-ae5c-44763820dcb7";
 const imgEllipse10 = "https://www.figma.com/api/mcp/asset/d51107c5-81f5-4073-b945-ac6e1bbd4f61";
+
+function CourseRowBackground({
+  src,
+  top,
+  alt,
+}: {
+  src: typeof imgCourseBattle
+  top: number
+  alt: string
+}) {
+  return (
+    <div
+      className="pointer-events-none absolute overflow-hidden rounded-[2px] drop-shadow-[0_8px_24px_rgba(0,0,0,0.55)]"
+      style={{ left: 740, top, width: 302, height: 126 }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img alt={alt} className="block size-full object-cover" src={src.src} />
+    </div>
+  )
+}
 
 export default function CooperationContactPage() {
   return (
@@ -86,8 +105,9 @@ export default function CooperationContactPage() {
         <div className="-translate-y-1/2 [word-break:break-word] absolute bg-clip-text bg-gradient-to-r flex flex-col font-['Alibaba_PuHuiTi_3.0:55_Regular_L3'] from-[#ffeede] justify-center leading-[0] left-[397px] not-italic text-[20px] text-[transparent] to-[#b4885d] top-[388px] whitespace-nowrap" data-node-id="1:2357">
           <p className="leading-[normal]">君智战略咨询，致力于协助企业长期赢得市场、实现高质量发展。</p>
         </div>
+        <CourseRowBackground alt="战略品课程" src={imgCourseStrategic} top={430} />
         <div className="[word-break:break-word] absolute contents leading-[0] left-[420px] not-italic top-[430px]" data-node-id="1:2358">
-          <div className="-translate-y-1/2 absolute flex flex-col font-['Alibaba_PuHuiTi_3.0:55_Regular_L3'] justify-center left-[420px] text-[14px] text-white top-[515px] w-[579px]" data-node-id="1:2359">
+          <div className="-translate-y-1/2 absolute flex flex-col font-['Alibaba_PuHuiTi_3.0:55_Regular_L3'] justify-center left-[420px] text-[14px] text-white top-[515px] w-[300px]" data-node-id="1:2359">
             <p className="font-['Alibaba_PuHuiTi_3.0:85_Bold'] leading-[24px] mb-0">帮你了解如何打造一款战略品牌产品</p>
             <p className="leading-[24px]">百亿操盘手，带队沙盘推演，揭密君智高增长案例，详细拆解“战略五步法”，兼具成果可控、价值对接。</p>
           </div>
@@ -95,6 +115,7 @@ export default function CooperationContactPage() {
             <p className="leading-[normal]">战略品课程</p>
           </div>
         </div>
+        <CourseRowBackground alt="百亿商战课" src={imgCourseBattle} top={576} />
         <div className="absolute contents left-[397px] top-[576px]" data-node-id="1:2361">
           <div className="absolute flex h-[125px] items-center justify-center left-[397px] top-[576px] w-0">
             <div className="flex-none rotate-90">
@@ -106,7 +127,7 @@ export default function CooperationContactPage() {
             </div>
           </div>
           <div className="[word-break:break-word] absolute contents leading-[0] left-[420px] not-italic top-[576px]" data-node-id="1:2363">
-            <div className="-translate-y-1/2 absolute flex flex-col font-['Alibaba_PuHuiTi_3.0:55_Regular_L3'] justify-center left-[421px] text-[14px] text-white top-[660px] w-[578px]" data-node-id="1:2364">
+            <div className="-translate-y-1/2 absolute flex flex-col font-['Alibaba_PuHuiTi_3.0:55_Regular_L3'] justify-center left-[421px] text-[14px] text-white top-[660px] w-[300px]" data-node-id="1:2364">
               <p className="font-['Alibaba_PuHuiTi_3.0:85_Bold'] leading-[24px] mb-0">帮你找到企业战略中轴</p>
               <p className="leading-[24px]">君智实战案例的最新打法，将在课程上系统拆解。新增处于战略落地早期阶段的企业案例，协助学员在同类企业中启发收获。</p>
             </div>

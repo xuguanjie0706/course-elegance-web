@@ -39,11 +39,11 @@
   line-height: normal;
 }
 
-.deconstruct-cards {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 27px;
+/* 与旧版 Figma 一致：1041×363 相对定位容器，四张牌 left 199/466/733/1000 */
+.deconstruct-cards-legacy {
+  position: relative;
+  margin: 0 auto;
+  height: 363px;
   width: 100%;
   max-width: 1041px;
   padding: 0 16px;
