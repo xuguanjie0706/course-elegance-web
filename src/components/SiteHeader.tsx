@@ -16,7 +16,7 @@ const imgAvatar = 'https://www.figma.com/api/mcp/asset/e95ce99c-300a-43ca-afa3-f
 const NAV_ITEMS = [
   { href: '/deconstruct-pyramid', label: '解构·三角锥', showChevron: true },
   { href: '/chat', label: '智囊·问答', showChevron: false },
-  { href: '/', label: '课程·风范', showChevron: true },
+  { href: '/highlights', label: '课程·风范', showChevron: true },
   { href: '/cooperation', label: '合作·联系', showChevron: true },
 ] as const
 
@@ -53,7 +53,7 @@ export default function SiteHeader() {
     >
       <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between px-6 sm:px-10">
         <Link
-          href="/deconstruct-pyramid"
+          href="/"
           className="block h-[24px] w-[57px] shrink-0 py-0.5"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}

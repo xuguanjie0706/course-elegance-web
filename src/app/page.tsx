@@ -1,14 +1,14 @@
 import FigmaPageLayout from '@/components/FigmaPageLayout'
-import CourseHighlightsPage from '@/components/figma/CourseHighlightsPage'
+import StrategicHomePage from '@/components/figma/StrategicHomePage'
 
 /**
- * 首页：精彩掠影 / 荣誉勋章
- * Figma: https://www.figma.com/design/TRudJIMNX6KYi9fQkT1vKf/Untitled?node-id=102-9008
+ * 首页：三角锥战略制高点
+ * Figma: https://www.figma.com/design/TRudJIMNX6KYi9fQkT1vKf/Untitled?node-id=21-3651
  */
 export default function Home() {
   return (
     <FigmaPageLayout>
-      <CourseHighlightsPage />
+      <StrategicHomePage />
     </FigmaPageLayout>
   )
 }

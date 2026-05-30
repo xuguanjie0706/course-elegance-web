@@ -12,7 +12,7 @@ const imgFooterLogo = 'https://www.figma.com/api/mcp/asset/44c5e16b-41d6-4b7a-8b
 const FOOTER_NAV = [
   { href: '/deconstruct-pyramid', label: '结构·三角锥' },
   { href: '/chat', label: '智囊·问答' },
-  { href: '/', label: '课程·风范' },
+  { href: '/highlights', label: '课程·风范' },
   { href: '/cooperation', label: '合作·联系' },
 ] as const
 
