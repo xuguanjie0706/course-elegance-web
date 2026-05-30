@@ -14,6 +14,90 @@
   padding-top: 60px;
 }
 
+.deconstruct-pyramid-stage {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 1280px;
+  min-height: 520px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  --pyramid-shift-x: -300px;
+  --pyramid-active-scale: 0.72;
+}
+
+.deconstruct-pyramid-stage__pyramid {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 640px;
+  flex-shrink: 0;
+  transform: translateX(0) scale(1);
+  transform-origin: center center;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.deconstruct-pyramid-stage.is-active .deconstruct-pyramid-stage__pyramid {
+  transform: translateX(var(--pyramid-shift-x)) scale(var(--pyramid-active-scale));
+  transition-delay: 0s;
+}
+
+.deconstruct-pyramid-stage:not(.is-active) .deconstruct-pyramid-stage__pyramid {
+  transition-delay: 0.45s;
+}
+
+.deconstruct-pyramid-stage__popup {
+  position: absolute;
+  right: 72px;
+  top: 50%;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) translateX(28px);
+  transition:
+    opacity 0.85s ease,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 0s;
+}
+
+.deconstruct-pyramid-stage.is-active .deconstruct-pyramid-stage__popup {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%) translateX(0);
+  transition-delay: 0.78s;
+}
+
+.deconstruct-pyramid-stage:not(.is-active) .deconstruct-pyramid-stage__popup {
+  transition-delay: 0s;
+}
+
+@media (max-width: 1024px) {
+  .deconstruct-pyramid-stage {
+    flex-direction: column;
+    min-height: auto;
+    gap: 0;
+  }
+
+  .deconstruct-pyramid-stage.is-active .deconstruct-pyramid-stage__pyramid {
+    transform: translateX(0) translateY(-12px) scale(0.78);
+  }
+
+  .deconstruct-pyramid-stage__popup {
+    position: relative;
+    right: auto;
+    top: auto;
+    margin-top: 8px;
+    transform: translateY(20px);
+  }
+
+  .deconstruct-pyramid-stage.is-active .deconstruct-pyramid-stage__popup {
+    transform: translateY(0);
+    transition-delay: 0.65s;
+  }
+}
+
 .deconstruct-section-header {
   display: flex;
   flex-direction: column;

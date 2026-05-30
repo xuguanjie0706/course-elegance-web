@@ -3,9 +3,13 @@
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 
-import sliceImg1 from '@/assets/1.png'
 import sliceImg2 from '@/assets/2.png'
 import sliceImg3 from '@/assets/3.png'
+import {
+  CORNER_TARGET_Y,
+  PYRAMID_BASE_CORNERS,
+  type PyramidBaseCornerKey,
+} from '@/lib/pyramid-corner-details'
 
 /**
  * 解构三角锥 — 3D Canvas 版（金色 / 香槟金质感）
@@ -57,24 +61,113 @@ const T_LABEL = 4.6 // 标签淡入
 export interface Pyramid3DProps {
   /** 点击某个标签时触发，回传节点 key 与文字 */
   onSelect?: (node: PyramidNodeKey, text: string) => void
+  /** 底角旋转到位后触发；传 null 表示取消选中 */
+  onBaseCornerSelect?: (node: PyramidBaseCornerKey | null, text: string) => void
+  /** 舞台收起时同步取消底角高亮（与弹窗关闭动画一致） */
+  layoutActive?: boolean
   /** 嵌入卡片等窄容器时使用，隐藏标签并缩小高度 */
   compact?: boolean
 }
 
-export default function Pyramid3D({ onSelect, compact = false }: Pyramid3DProps) {
+const ROTATE_DURATION = 1.1
+const DRAG_THRESHOLD_PX = 5
+const PICK_RADIUS_PX = 56
+
+function easeOutCubic(t: number) {
+  return 1 - Math.pow(1 - t, 3)
+}
+
+function snapRotation(target: number, current: number) {
+  const twoPi = Math.PI * 2
+  let diff = target - (current % twoPi)
+  if (diff > Math.PI) diff -= twoPi
+  if (diff < -Math.PI) diff += twoPi
+  return current + diff
+}
+
+export default function Pyramid3D({
+  onSelect,
+  onBaseCornerSelect,
+  layoutActive = false,
+  compact = false,
+}: Pyramid3DProps) {
+  const wrapperRef = useRef<HTMLDivElement>(null)
   const mountRef = useRef<HTMLDivElement>(null)
-  const labelRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const labelRefs = useRef<(HTMLSpanElement | null)[]>([])
   const updateLabelsRef = useRef<(() => void) | null>(null)
   const highlightRef = useRef<((key: PyramidNodeKey | null) => void) | null>(null)
+  const rotateToCornerRef = useRef<
+    ((key: PyramidBaseCornerKey) => Promise<void>) | null
+  >(null)
+  const resetSpinRef = useRef<(() => void) | null>(null)
+  const handleClickRef = useRef<
+    (key: PyramidNodeKey, text: string) => void | Promise<void>
+  >(() => {})
+  const onBaseCornerSelectRef = useRef(onBaseCornerSelect)
+  onBaseCornerSelectRef.current = onBaseCornerSelect
 
   const [active, setActive] = useState<PyramidNodeKey | null>(null)
+  const prevLayoutActiveRef = useRef(layoutActive)
+
+  const handleClick = async (key: PyramidNodeKey, text: string) => {
+    const isBaseCorner = (PYRAMID_BASE_CORNERS as readonly string[]).includes(key)
+
+    if (isBaseCorner) {
+      const cornerKey = key as PyramidBaseCornerKey
+      if (active === cornerKey) {
+        setActive(null)
+        highlightRef.current?.(null)
+        onBaseCornerSelectRef.current?.(null, text)
+        return
+      }
+      setActive(cornerKey)
+      highlightRef.current?.(cornerKey)
+      await rotateToCornerRef.current?.(cornerKey)
+      onBaseCornerSelectRef.current?.(cornerKey, text)
+      onSelect?.(cornerKey, text)
+      return
+    }
+
+    const next = active === key ? null : key
+    setActive(next)
+    highlightRef.current?.(next)
+    if (next) onSelect?.(key, text)
+  }
+
+  handleClickRef.current = handleClick
 
   useEffect(() => {
-    const mount = mountRef.current
-    if (!mount) return
+    const wasActive = prevLayoutActiveRef.current
+    prevLayoutActiveRef.current = layoutActive
+    if (
+      wasActive &&
+      !layoutActive &&
+      active !== null &&
+      (PYRAMID_BASE_CORNERS as readonly string[]).includes(active)
+    ) {
+      setActive(null)
+      highlightRef.current?.(null)
+      resetSpinRef.current?.()
+    }
+  }, [layoutActive, active])
 
-    let width = mount.clientWidth
-    let height = mount.clientHeight || (compact ? 170 : 520)
+  useEffect(() => {
+    const wrapper = wrapperRef.current
+    const mount = mountRef.current
+    if (!wrapper || !mount) return
+
+    const measure = () => {
+      const measuredWidth =
+        mount.clientWidth || mount.parentElement?.clientWidth || 0
+      const measuredHeight = mount.clientHeight || 0
+      return {
+        width: measuredWidth || (compact ? 320 : 640),
+        height: measuredHeight || (compact ? 170 : 520),
+      }
+    }
+
+    let width = measure().width
+    let height = measure().height
 
     // ── 渲染器 ──────────────────────────────────────────────
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
@@ -91,8 +184,8 @@ export default function Pyramid3D({ onSelect, compact = false }: Pyramid3DProps)
     scene.fog = new THREE.FogExp2(0x05060f, 0.02)
 
     const camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 300)
-    camera.position.set(0, 3.3, 14.2)
-    camera.lookAt(0, 3.25, 0)
+    camera.position.set(0, 2.5, 14.2)
+    camera.lookAt(0, 2.45, 0)
 
     // ── 几何常量 ────────────────────────────────────────────
     const BASE_R = 3.8
@@ -516,69 +609,156 @@ export default function Pyramid3D({ onSelect, compact = false }: Pyramid3DProps)
     topLight.position.set(0, H, 0)
     G.add(topLight)
 
-    // ── 9. 交互（拖拽 / 缩放 / 自动旋转）────────────────────
+    let labelIntro = 0
+    const proj = new THREE.Vector3()
+    let rotateAnim: {
+      from: number
+      to: number
+      start: number
+      resolve: () => void
+    } | null = null
+
+    // ── 9. 交互（拖拽 / 缩放 / 点击拾取 / 自动旋转）────────────
     let isDragging = false
+    let pointerDown = false
+    let dragStarted = false
+    let downX = 0
+    let downY = 0
     let lastX = 0
     let lastY = 0
     let autoSpin = true
     let userInterrupted = false
     let spinTimer: ReturnType<typeof setTimeout> | null = null
     const cvs = renderer.domElement
+    cvs.style.cursor = 'grab'
+    cvs.style.touchAction = 'none'
 
-    const onDown = (x: number, y: number) => {
+    const cancelRotateAnim = () => {
+      if (!rotateAnim) return
+      rotateAnim.resolve()
+      rotateAnim = null
+    }
+
+    resetSpinRef.current = () => {
+      cancelRotateAnim()
+      isDragging = false
+      pointerDown = false
+      dragStarted = false
+      userInterrupted = false
+      autoSpin = true
+      if (spinTimer) clearTimeout(spinTimer)
+      spinTimer = null
+      cvs.style.cursor = 'grab'
+    }
+
+    const pickNodeAt = (clientX: number, clientY: number): PyramidNodeKey | null => {
+      if (labelIntro < 0.9) return null
+      const rect = cvs.getBoundingClientRect()
+      const px = clientX - rect.left
+      const py = clientY - rect.top
+      let best: { key: PyramidNodeKey; dist: number } | null = null
+
+      LABELS.forEach(({ key }) => {
+        markers[key].getWorldPosition(proj)
+        proj.project(camera)
+        if (proj.z >= 1) return
+        const sx = (proj.x * 0.5 + 0.5) * width
+        const sy = (-proj.y * 0.5 + 0.5) * height
+        const dist = Math.hypot(px - sx, py - sy)
+        if (dist <= PICK_RADIUS_PX && (!best || dist < best.dist)) {
+          best = { key, dist }
+        }
+      })
+
+      return best?.key ?? null
+    }
+
+    const beginDrag = () => {
+      if (dragStarted) return
+      dragStarted = true
       isDragging = true
+      cancelRotateAnim()
       autoSpin = false
       userInterrupted = true
       if (spinTimer) clearTimeout(spinTimer)
-      lastX = x
-      lastY = y
       cvs.style.cursor = 'grabbing'
     }
-    const onMove = (x: number, y: number) => {
-      if (!isDragging) return
-      G.rotation.y += (x - lastX) * 0.013
-      G.rotation.x = Math.max(-0.5, Math.min(0.5, G.rotation.x + (y - lastY) * 0.009))
+
+    const applyDrag = (x: number, y: number) => {
+      G.rotation.y += (x - lastX) * 0.016
+      G.rotation.x = Math.max(-0.5, Math.min(0.5, G.rotation.x + (y - lastY) * 0.01))
       lastX = x
       lastY = y
     }
-    const onUp = () => {
-      isDragging = false
-      cvs.style.cursor = 'grab'
-      spinTimer = setTimeout(() => {
-        autoSpin = true
-      }, 2800)
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.button !== 0) return
+      pointerDown = true
+      dragStarted = false
+      downX = e.clientX
+      downY = e.clientY
+      lastX = e.clientX
+      lastY = e.clientY
+      wrapper.setPointerCapture(e.pointerId)
     }
 
-    const md = (e: MouseEvent) => onDown(e.clientX, e.clientY)
-    const mm = (e: MouseEvent) => onMove(e.clientX, e.clientY)
-    const mu = () => onUp()
-    const ml = () => {
-      isDragging = false
+    const onPointerMove = (e: PointerEvent) => {
+      if (!pointerDown) return
+      if (!dragStarted) {
+        const moved = Math.hypot(e.clientX - downX, e.clientY - downY)
+        if (moved < DRAG_THRESHOLD_PX) return
+        beginDrag()
+      }
+      applyDrag(e.clientX, e.clientY)
     }
+
+    const onPointerUp = (e: PointerEvent) => {
+      if (!pointerDown) return
+      if (wrapper.hasPointerCapture(e.pointerId)) {
+        wrapper.releasePointerCapture(e.pointerId)
+      }
+      pointerDown = false
+
+      if (dragStarted) {
+        isDragging = false
+        dragStarted = false
+        cvs.style.cursor = 'grab'
+        if (spinTimer) clearTimeout(spinTimer)
+        spinTimer = setTimeout(() => {
+          autoSpin = true
+        }, 2800)
+        return
+      }
+
+      const picked = pickNodeAt(e.clientX, e.clientY)
+      if (picked) {
+        const label = LABELS.find((l) => l.key === picked)
+        if (label) void handleClickRef.current(label.key, label.text)
+      }
+    }
+
+    const onPointerCancel = (e: PointerEvent) => {
+      if (wrapper.hasPointerCapture(e.pointerId)) {
+        wrapper.releasePointerCapture(e.pointerId)
+      }
+      pointerDown = false
+      isDragging = false
+      dragStarted = false
+      cvs.style.cursor = 'grab'
+    }
+
     const wheel = (e: WheelEvent) => {
       camera.position.z = Math.max(9, Math.min(30, camera.position.z + e.deltaY * 0.02))
       e.preventDefault()
     }
-    const ts = (e: TouchEvent) => onDown(e.touches[0].clientX, e.touches[0].clientY)
-    const tm = (e: TouchEvent) => {
-      if (!isDragging) return
-      onMove(e.touches[0].clientX, e.touches[0].clientY)
-      e.preventDefault()
-    }
-    const te = () => onUp()
 
-    cvs.addEventListener('mousedown', md)
-    cvs.addEventListener('mousemove', mm)
-    cvs.addEventListener('mouseup', mu)
-    cvs.addEventListener('mouseleave', ml)
+    wrapper.addEventListener('pointerdown', onPointerDown)
+    wrapper.addEventListener('pointermove', onPointerMove)
+    wrapper.addEventListener('pointerup', onPointerUp)
+    wrapper.addEventListener('pointercancel', onPointerCancel)
     cvs.addEventListener('wheel', wheel, { passive: false })
-    cvs.addEventListener('touchstart', ts, { passive: true })
-    cvs.addEventListener('touchmove', tm, { passive: false })
-    cvs.addEventListener('touchend', te)
 
     // ── 标签投影更新 ────────────────────────────────────────
-    let labelIntro = 0
-    const proj = new THREE.Vector3()
     updateLabelsRef.current = () => {
       LABELS.forEach(({ key }, idx) => {
         const el = labelRefs.current[idx]
@@ -606,6 +786,25 @@ export default function Pyramid3D({ onSelect, compact = false }: Pyramid3DProps)
       return t * t * (3 - 2 * t)
     }
 
+    // ── 底角旋转动画 ─────────────────────────────────────────
+    rotateToCornerRef.current = (key) =>
+      new Promise((resolve) => {
+        const targetY = snapRotation(CORNER_TARGET_Y[key], G.rotation.y)
+        if (Math.abs(targetY - G.rotation.y) < 0.02) {
+          resolve()
+          return
+        }
+        autoSpin = false
+        userInterrupted = true
+        if (spinTimer) clearTimeout(spinTimer)
+        rotateAnim = {
+          from: G.rotation.y,
+          to: targetY,
+          start: clock,
+          resolve,
+        }
+      })
+
     // ── 动画循环 ────────────────────────────────────────────
     let clock = 0
     let raf = 0
@@ -617,10 +816,19 @@ export default function Pyramid3D({ onSelect, compact = false }: Pyramid3DProps)
       const baseIn = smooth(0, 0.6, clock)
       baseEdgeMat.opacity = baseIn * 0.7
 
-      // ② 旋转：开场到点后开始（用户拖拽过则交给 autoSpin 逻辑）
-      if (!userInterrupted) {
+      // ② 旋转：底角 snap 动画 / 开场自转 / 拖拽后恢复自转
+      if (rotateAnim && !isDragging) {
+        const t = Math.min(1, (clock - rotateAnim.start) / ROTATE_DURATION)
+        const eased = easeOutCubic(t)
+        G.rotation.y = rotateAnim.from + (rotateAnim.to - rotateAnim.from) * eased
+        if (t >= 1) {
+          G.rotation.y = rotateAnim.to
+          rotateAnim.resolve()
+          rotateAnim = null
+        }
+      } else if (!userInterrupted) {
         if (clock > T_ROTATE) G.rotation.y += 0.006
-      } else if (autoSpin) {
+      } else if (autoSpin && !isDragging) {
         G.rotation.y += 0.006
       }
 
@@ -690,76 +898,90 @@ export default function Pyramid3D({ onSelect, compact = false }: Pyramid3DProps)
     // ── 自适应尺寸 ──────────────────────────────────────────
     const onResize = () => {
       if (!mount) return
-      width = mount.clientWidth
-      height = mount.clientHeight || (compact ? 170 : 520)
+      const next = measure()
+      if (next.width <= 0 || next.height <= 0) return
+      width = next.width
+      height = next.height
       camera.aspect = width / height
       camera.updateProjectionMatrix()
       renderer.setSize(width, height)
     }
     const ro = new ResizeObserver(onResize)
     ro.observe(mount)
+    if (mount.parentElement) ro.observe(mount.parentElement)
+
+    // 首次布局可能尚未完成，延迟再量一次避免 canvas 被缩成 0 宽
+    requestAnimationFrame(() => {
+      onResize()
+      requestAnimationFrame(onResize)
+    })
 
     // ── 清理 ────────────────────────────────────────────────
     return () => {
       cancelAnimationFrame(raf)
       if (spinTimer) clearTimeout(spinTimer)
       ro.disconnect()
-      cvs.removeEventListener('mousedown', md)
-      cvs.removeEventListener('mousemove', mm)
-      cvs.removeEventListener('mouseup', mu)
-      cvs.removeEventListener('mouseleave', ml)
+      wrapper.removeEventListener('pointerdown', onPointerDown)
+      wrapper.removeEventListener('pointermove', onPointerMove)
+      wrapper.removeEventListener('pointerup', onPointerUp)
+      wrapper.removeEventListener('pointercancel', onPointerCancel)
       cvs.removeEventListener('wheel', wheel)
-      cvs.removeEventListener('touchstart', ts)
-      cvs.removeEventListener('touchmove', tm)
-      cvs.removeEventListener('touchend', te)
       disposables.forEach((d) => d.dispose())
       renderer.dispose()
       if (cvs.parentNode === mount) mount.removeChild(cvs)
       updateLabelsRef.current = null
       highlightRef.current = null
+      rotateToCornerRef.current = null
+      resetSpinRef.current = null
     }
   }, [compact])
 
-  const handleClick = (key: PyramidNodeKey, text: string) => {
-    const next = active === key ? null : key
-    setActive(next)
-    highlightRef.current?.(next)
-    if (next) onSelect?.(key, text)
-  }
-
   return (
     <div
-      className={`relative mx-auto w-full ${
+      ref={wrapperRef}
+      className={`relative mx-auto w-full touch-none ${
         compact ? 'h-[170px] max-w-full' : 'h-[520px] max-w-[640px]'
       }`}
     >
       <div ref={mountRef} className="absolute inset-0" />
       {!compact &&
         LABELS.map(({ key, text }, idx) => (
-        <button
-          key={key}
-          type="button"
-          ref={(el) => {
-            labelRefs.current[idx] = el
-          }}
-          onClick={() => handleClick(key, text)}
-          className={`absolute left-0 top-0 select-none whitespace-nowrap rounded-md px-2 py-1 text-[19px] font-medium leading-none transition-[color,background-color,box-shadow,scale] duration-200 ${
-            active === key
-              ? 'scale-110 bg-[#b4885d]/15 text-[#ffeede] shadow-[0_0_18px_rgba(255,222,170,0.45)] ring-1 ring-[#ffd98a]/60'
-              : 'text-transparent hover:scale-105'
-          }`}
-          style={{
-            opacity: 0,
-            backgroundImage:
-              active === key ? undefined : 'linear-gradient(90deg,#ffeede,#b4885d)',
-            WebkitBackgroundClip: active === key ? undefined : 'text',
-            backgroundClip: active === key ? undefined : 'text',
-            textShadow: '0 3px 3px rgba(0,0,0,0.25)',
-            willChange: 'transform, opacity',
-          }}
-        >
-          {text}
-        </button>
+          <span
+            key={key}
+            ref={(el) => {
+              labelRefs.current[idx] = el
+            }}
+            role="button"
+            tabIndex={0}
+            onPointerDown={(e) => e.stopPropagation()}
+            onPointerUp={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation()
+              void handleClick(key, text)
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                void handleClick(key, text)
+              }
+            }}
+            className={`absolute left-0 top-0 cursor-pointer select-none whitespace-nowrap rounded-md px-2 py-1 text-[19px] font-medium leading-none transition-[color,background-color,box-shadow,scale] duration-200 ${
+              active === key
+                ? 'scale-110 bg-[#b4885d]/15 text-[#ffeede] shadow-[0_0_18px_rgba(255,222,170,0.45)] ring-1 ring-[#ffd98a]/60'
+                : 'text-transparent hover:scale-105'
+            }`}
+            style={{
+              opacity: 0,
+              backgroundImage:
+                active === key ? undefined : 'linear-gradient(90deg,#ffeede,#b4885d)',
+              WebkitBackgroundClip: active === key ? undefined : 'text',
+              backgroundClip: active === key ? undefined : 'text',
+              textShadow: '0 3px 3px rgba(0,0,0,0.25)',
+              willChange: 'transform, opacity',
+            }}
+          >
+            {text}
+          </span>
         ))}
     </div>
   )

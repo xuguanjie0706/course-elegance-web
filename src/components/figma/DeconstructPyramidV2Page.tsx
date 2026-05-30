@@ -1,13 +1,19 @@
 'use client'
 
 import Link from 'next/link'
+import { useState } from 'react'
 
 import CaseStudyRow from '@/components/deconstruct/CaseStudyRow'
 import DeconstructBackground from '@/components/deconstruct/DeconstructBackground'
 import Pyramid3D from '@/components/deconstruct/Pyramid3D'
+import PyramidDetailPopup from '@/components/deconstruct/PyramidDetailPopup'
 import PlayingCardFlip from '@/components/PlayingCardFlip'
 import SectionTitleOrnament from '@/components/SectionTitleOrnament'
 import { PLAYING_CARDS_LEGACY } from '@/lib/deconstruct-pyramid-mock'
+import {
+  PYRAMID_CORNER_DETAILS,
+  type PyramidBaseCornerKey,
+} from '@/lib/pyramid-corner-details'
 
 import '@/components/deconstruct-pyramid-page.css'
 
@@ -42,7 +48,25 @@ function ExploreMoreButton() {
  * Figma: menu1-解构三角锥（新版）
  * https://www.figma.com/design/TRudJIMNX6KYi9fQkT1vKf/Untitled?node-id=66-5508
  */
+const STAGE_CLOSE_MS = 1200
+
 export default function DeconstructPyramidV2Page() {
+  const [activeCorner, setActiveCorner] = useState<PyramidBaseCornerKey | null>(
+    null,
+  )
+  const [stageActive, setStageActive] = useState(false)
+
+  const handleBaseCornerSelect = (key: PyramidBaseCornerKey | null) => {
+    if (key === null) {
+      setStageActive(false)
+      window.setTimeout(() => setActiveCorner(null), STAGE_CLOSE_MS)
+      return
+    }
+
+    setActiveCorner(key)
+    window.setTimeout(() => setStageActive(true), 60)
+  }
+
   return (
     <div
       className="deconstruct-pyramid-page relative w-full overflow-x-clip pb-20"
@@ -56,7 +80,25 @@ export default function DeconstructPyramidV2Page() {
           title="何谓三角锥"
           subtitle="让复杂商业问题回归三个核心支点——让战略从平面思考走向立体决胜，在不确定中搭建确定的结构。"
         />
-        <Pyramid3D />
+        <div
+          className={`deconstruct-pyramid-stage${stageActive ? ' is-active' : ''}`}
+        >
+          <div className="deconstruct-pyramid-stage__pyramid w-full max-w-[640px] shrink-0">
+            <Pyramid3D
+              layoutActive={stageActive}
+              onBaseCornerSelect={handleBaseCornerSelect}
+            />
+          </div>
+          {activeCorner ? (
+            <div className="deconstruct-pyramid-stage__popup">
+              <PyramidDetailPopup
+                key={activeCorner}
+                detail={PYRAMID_CORNER_DETAILS[activeCorner]}
+                onClose={() => handleBaseCornerSelect(null)}
+              />
+            </div>
+          ) : null}
+        </div>
       </section>
 
       <section className="deconstruct-pyramid-page__section relative z-10">

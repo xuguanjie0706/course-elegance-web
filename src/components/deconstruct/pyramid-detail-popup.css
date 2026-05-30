@@ -1,0 +1,116 @@
+/* Figma: 【寻找答案】hover (70:6968) / 分享答案-btn hover (168:5847) */
+
+.pyramid-cta {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.pyramid-cta--find {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pyramid-cta--find .pyramid-cta__label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  transition: color 0.28s ease;
+}
+
+.pyramid-cta--find:hover .pyramid-cta__label,
+.pyramid-cta--find:focus-visible .pyramid-cta__label {
+  color: #f6d0ab;
+}
+
+.pyramid-cta__find-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 55px;
+  height: 37px;
+}
+
+.pyramid-cta__find-icon img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.28s ease;
+}
+
+.pyramid-cta__icon-hover {
+  opacity: 0;
+}
+
+.pyramid-cta--find:hover .pyramid-cta__icon-default,
+.pyramid-cta--find:focus-visible .pyramid-cta__icon-default {
+  opacity: 0;
+}
+
+.pyramid-cta--find:hover .pyramid-cta__icon-hover,
+.pyramid-cta--find:focus-visible .pyramid-cta__icon-hover {
+  opacity: 1;
+}
+
+.pyramid-cta--share {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #7a5e50;
+  border-radius: 4px;
+  padding: 6px 10px;
+  transition:
+    background 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.pyramid-cta--share .pyramid-cta__label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  transition: color 0.28s ease;
+}
+
+.pyramid-cta--share:hover,
+.pyramid-cta--share:focus-visible {
+  background: linear-gradient(90deg, #7a5e50 0%, rgba(122, 150, 172, 0.2) 100%);
+}
+
+.pyramid-cta--share:hover .pyramid-cta__label,
+.pyramid-cta--share:focus-visible .pyramid-cta__label {
+  color: #ffeede;
+}
+
+.pyramid-cta__share-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 15px;
+  height: 25px;
+}
+
+.pyramid-cta__share-icon img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.28s ease;
+}
+
+.pyramid-cta__share-icon .pyramid-cta__icon-hover {
+  opacity: 0;
+}
+
+.pyramid-cta--share:hover .pyramid-cta__share-icon .pyramid-cta__icon-default,
+.pyramid-cta--share:focus-visible .pyramid-cta__share-icon .pyramid-cta__icon-default {
+  opacity: 0;
+}
+
+.pyramid-cta--share:hover .pyramid-cta__share-icon .pyramid-cta__icon-hover,
+.pyramid-cta--share:focus-visible .pyramid-cta__share-icon .pyramid-cta__icon-hover {
+  opacity: 1;
+}
