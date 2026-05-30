@@ -1,9 +1,14 @@
 'use client'
 
+/**
+ * Figma: menu1-解构三角锥
+ * https://www.figma.com/design/TRudJIMNX6KYi9fQkT1vKf/Untitled?node-id=1-522
+ */
+
 import CaseStudyCarousel from '@/components/CaseStudyCarousel'
 import PlayingCardFlip from '@/components/PlayingCardFlip'
 import SectionTitleOrnament from '@/components/SectionTitleOrnament'
-import { PLAYING_CARDS } from '@/lib/deconstruct-pyramid-mock'
+import { PLAYING_CARDS_LEGACY } from '@/lib/deconstruct-pyramid-mock'
 
 const imgGroup15 = "https://www.figma.com/api/mcp/asset/9949021d-afd6-4d7c-aab7-cd8dd40fc8aa";
 const imgEllipse9 = "https://www.figma.com/api/mcp/asset/86e1469e-756a-4d79-ad74-3f8c97a48781";
@@ -383,7 +388,7 @@ export default function DeconstructPyramidPage() {
         </div>
       </div>
       <div className="absolute contents left-[199px] top-[1270.75px]" data-node-id="1:599">
-        {PLAYING_CARDS.map((card) => (
+        {PLAYING_CARDS_LEGACY.map((card) => (
           <PlayingCardFlip key={card.id} card={card} />
         ))}
         <Frame2296 className="absolute h-[34.657px] left-[663px] top-[1699.75px] w-[95px]" />

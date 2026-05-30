@@ -8,7 +8,7 @@ import {
 import './playing-card-flip.css'
 
 type PlayingCardFlipProps = {
-  card: PlayingCardData
+  card: PlayingCardData & { left?: number }
   className?: string
 }
 
@@ -113,12 +113,13 @@ function CardFrontCover({
 export default function PlayingCardFlip({ card, className }: PlayingCardFlipProps) {
   const [flipped, setFlipped] = useState(false)
   const suitSymbol = SUIT_SYMBOL[card.suit]
+  const positioned = card.left != null
 
   return (
     <button
       type="button"
-      className={`playing-card-flip absolute top-[1270.75px]${className ? ` ${className}` : ''}`}
-      style={{ left: card.left }}
+      className={`playing-card-flip${positioned ? ' absolute top-[1270.75px]' : ''}${className ? ` ${className}` : ''}`}
+      style={positioned ? { left: card.left } : undefined}
       onClick={() => setFlipped((prev) => !prev)}
       aria-label={`${card.titleLine1}${card.titleLine2}，点击${flipped ? '翻回' : '查看'}卡片详情`}
       aria-pressed={flipped}
