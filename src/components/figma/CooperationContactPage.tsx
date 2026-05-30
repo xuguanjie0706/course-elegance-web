@@ -42,7 +42,8 @@ function CourseRowBackground({
 
 export default function CooperationContactPage() {
   return (
-    <div className="bg-[#0c1116] relative h-[1533px] w-full max-w-[1440px]" data-node-id="1:2322" data-name="menu4-合作联系">
+    <div className="flex w-full justify-center overflow-x-clip bg-[#0c1116]">
+      <div className="relative h-[1533px] w-[1440px] shrink-0" data-node-id="1:2322" data-name="menu4-合作联系">
       <div className="absolute flex h-[968.278px] items-center justify-center left-[-472px] mix-blend-screen top-[-378px] w-[1195.39px]">
         <div className="flex-none rotate-[114.5deg]">
           <div className="h-[1046px] relative w-[587.33px]" data-node-id="1:2323">
@@ -111,7 +112,7 @@ export default function CooperationContactPage() {
             <p className="font-['Alibaba_PuHuiTi_3.0:85_Bold'] leading-[24px] mb-0">帮你了解如何打造一款战略品牌产品</p>
             <p className="leading-[24px]">百亿操盘手，带队沙盘推演，揭密君智高增长案例，详细拆解“战略五步法”，兼具成果可控、价值对接。</p>
           </div>
-          <div className="-translate-x-1/2 -translate-y-1/2 absolute bg-clip-text bg-gradient-to-r flex flex-col font-['Alibaba_PuHuiTi_3.0:105_Heavy'] from-[#ffeede] justify-center left-[calc(50%-240px)] text-[24px] text-[transparent] text-center to-[#b4885d] top-[447px] w-[120px]" data-node-id="1:2360">
+          <div className="-translate-y-1/2 absolute bg-clip-text bg-gradient-to-r flex flex-col font-['Alibaba_PuHuiTi_3.0:105_Heavy'] from-[#ffeede] justify-center left-[420px] text-[24px] text-[transparent] text-left to-[#b4885d] top-[447px] w-[120px]" data-node-id="1:2360">
             <p className="leading-[normal]">战略品课程</p>
           </div>
         </div>
@@ -131,7 +132,7 @@ export default function CooperationContactPage() {
               <p className="font-['Alibaba_PuHuiTi_3.0:85_Bold'] leading-[24px] mb-0">帮你找到企业战略中轴</p>
               <p className="leading-[24px]">君智实战案例的最新打法，将在课程上系统拆解。新增处于战略落地早期阶段的企业案例，协助学员在同类企业中启发收获。</p>
             </div>
-            <div className="-translate-x-1/2 -translate-y-1/2 absolute bg-clip-text bg-gradient-to-r flex flex-col font-['Alibaba_PuHuiTi_3.0:105_Heavy'] from-[#ffeede] justify-center left-[calc(50%-240px)] text-[24px] text-[transparent] text-center to-[#b4885d] top-[593px] w-[120px]" data-node-id="1:2365">
+            <div className="-translate-y-1/2 absolute bg-clip-text bg-gradient-to-r flex flex-col font-['Alibaba_PuHuiTi_3.0:105_Heavy'] from-[#ffeede] justify-center left-[420px] text-[24px] text-[transparent] text-left to-[#b4885d] top-[593px] w-[120px]" data-node-id="1:2365">
               <p className="leading-[normal]">百亿商战课</p>
             </div>
           </div>
@@ -228,6 +229,7 @@ export default function CooperationContactPage() {
           className="absolute left-[522px] top-[1490px]"
           iconSrc={imgGroup15}
         />
+      </div>
       </div>
     </div>
   );

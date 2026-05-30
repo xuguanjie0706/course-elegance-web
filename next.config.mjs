@@ -1,5 +1,14 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [
+      {
+        source: '/deconstruct-pyramid',
+        destination: '/deconstruct-pyramid-v2',
+        permanent: false,
+      },
+    ]
+  },
   images: {
     remotePatterns: [
       {

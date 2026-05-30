@@ -10,7 +10,7 @@ const imgFooterWave = 'https://www.figma.com/api/mcp/asset/debcd19c-aa99-41b1-a7
 const imgFooterLogo = 'https://www.figma.com/api/mcp/asset/44c5e16b-41d6-4b7a-8b1a-6914f75d8a97'
 
 const FOOTER_NAV = [
-  { href: '/deconstruct-pyramid', label: '结构·三角锥' },
+  { href: '/deconstruct-pyramid-v2', label: '结构·三角锥' },
   { href: '/chat', label: '智囊·问答' },
   { href: '/highlights', label: '课程·风范' },
   { href: '/cooperation', label: '合作·联系' },

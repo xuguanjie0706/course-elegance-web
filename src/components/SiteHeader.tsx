@@ -14,7 +14,7 @@ const imgChevronActive = 'https://www.figma.com/api/mcp/asset/879ea4f3-98f7-4e63
 const imgAvatar = 'https://www.figma.com/api/mcp/asset/e95ce99c-300a-43ca-afa3-f9a44e38ac4e'
 
 const NAV_ITEMS = [
-  { href: '/deconstruct-pyramid', label: '解构·三角锥', showChevron: true },
+  { href: '/deconstruct-pyramid-v2', label: '解构·三角锥', showChevron: true },
   { href: '/chat', label: '智囊·问答', showChevron: false },
   { href: '/highlights', label: '课程·风范', showChevron: true },
   { href: '/cooperation', label: '合作·联系', showChevron: true },

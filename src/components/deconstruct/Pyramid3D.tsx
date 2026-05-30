@@ -10,20 +10,18 @@ import sliceImg3 from '@/assets/3.png'
 /**
  * 解构三角锥 — 3D Canvas 版（金色 / 香槟金质感）
  *
- * 由 glowing_pyramid.html 的 Three.js 方案演化而来：
- *  - 半透明金色锥体 + 流光棱线
- *  - 三层水平截面（贴图来自 1/2/3.png 三张切面图）
- *  - 金色底座圆盘 + 同心光环 + 网格
- *  - 自动旋转 / 拖拽旋转 / 滚轮缩放
- *  - 5 个文字标签跟随 3D 锚点投影，可点击高亮并触发 onSelect 回调
+ * 开场动画顺序：
+ *   ① 先只显示三角形底座
+ *   ② 开始旋转
+ *   ③ 三条棱线由底向上渐次生长
+ *   ④ 中轴从底部向上延伸直到顶点（含顶端箭头）
+ *   ⑤ 两个中间三角形截面（贴切面图）浮现
+ *   ⑥ 粒子开始聚拢上升
+ * 动画结束后进入稳定态：自动旋转 / 拖拽旋转 / 滚轮缩放。
+ * 五个文字标签跟随各自 3D 锚点投影，可点击高亮并触发 onSelect 回调。
  */
 
-export type PyramidNodeKey =
-  | 'axis'
-  | 'topic'
-  | 'essence'
-  | 'trend'
-  | 'model'
+export type PyramidNodeKey = 'axis' | 'topic' | 'essence' | 'trend' | 'model'
 
 export interface PyramidLabelDef {
   key: PyramidNodeKey
@@ -48,17 +46,25 @@ const LABELS: PyramidLabelDef[] = [
 const BASE_IMAGE_SRC =
   'https://www.figma.com/api/mcp/asset/1b6cc167-84da-49d0-8cfd-dd201be220c9'
 
-interface Pyramid3DProps {
+// ── 开场动画时间轴（秒）────────────────────────────────────
+const T_ROTATE = 0.8 // 开始旋转
+const T_EDGE = 1.1 // 棱线开始生长
+const T_AXIS = 2.5 // 中轴开始向上延伸
+const T_SECTION = 3.8 // 截面浮现
+const T_PARTICLE = 4.9 // 粒子开始聚拢
+const T_LABEL = 4.6 // 标签淡入
+
+export interface Pyramid3DProps {
   /** 点击某个标签时触发，回传节点 key 与文字 */
   onSelect?: (node: PyramidNodeKey, text: string) => void
+  /** 嵌入卡片等窄容器时使用，隐藏标签并缩小高度 */
+  compact?: boolean
 }
 
-export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
+export default function Pyramid3D({ onSelect, compact = false }: Pyramid3DProps) {
   const mountRef = useRef<HTMLDivElement>(null)
   const labelRefs = useRef<(HTMLButtonElement | null)[]>([])
-  // 由动画循环写入：把每个锚点投影到屏幕坐标，再更新对应标签的位置/可见度
   const updateLabelsRef = useRef<(() => void) | null>(null)
-  // 由点击处理写入：高亮某个节点对应的 3D 元素
   const highlightRef = useRef<((key: PyramidNodeKey | null) => void) | null>(null)
 
   const [active, setActive] = useState<PyramidNodeKey | null>(null)
@@ -68,7 +74,7 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
     if (!mount) return
 
     let width = mount.clientWidth
-    let height = mount.clientHeight || 520
+    let height = mount.clientHeight || (compact ? 170 : 520)
 
     // ── 渲染器 ──────────────────────────────────────────────
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
@@ -85,14 +91,13 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
     scene.fog = new THREE.FogExp2(0x05060f, 0.02)
 
     const camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 300)
-    camera.position.set(0, 6.5, 21)
-    camera.lookAt(0, 4, 0)
+    camera.position.set(0, 3.3, 14.2)
+    camera.lookAt(0, 3.25, 0)
 
     // ── 几何常量 ────────────────────────────────────────────
-    const BASE_R = 3.2
-    const H = 8.5
-    // 让一个「面」朝向相机（前侧两个底点对应 时代趋势 / 商业模式）
-    const ANG = -Math.PI / 2
+    const BASE_R = 3.8
+    const H = 9.0
+    const ANG = -Math.PI / 2 // 让一个面朝向相机
 
     const tv = (r: number, y: number, i: number) => {
       const a = ANG + i * ((2 * Math.PI) / 3)
@@ -118,6 +123,7 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
     const GOLD = 0xd9ad68
     const GOLD_BRIGHT = 0xffe9c0
     const GOLD_DEEP = 0x6e4f24
+    const loader = new THREE.TextureLoader()
 
     // ── 1. 锥体三个侧面（半透明金玻璃）────────────────────────
     const faces: THREE.Mesh[] = []
@@ -141,7 +147,7 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
           specular: GOLD_BRIGHT,
           shininess: 90,
           transparent: true,
-          opacity: 0.18,
+          opacity: 0,
           side: THREE.DoubleSide,
         }),
       )
@@ -151,7 +157,16 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
       G.add(m)
     })
 
-    // 底面三角
+    // 底面三角（不透明实心金面）
+    const baseTriMat = track(
+      new THREE.MeshPhongMaterial({
+        color: 0x7a5c2c,
+        emissive: 0x2a1d0a,
+        specular: 0xd9ad68,
+        shininess: 50,
+        side: THREE.DoubleSide,
+      }),
+    )
     {
       const geo = track(new THREE.BufferGeometry())
       geo.setAttribute(
@@ -166,69 +181,84 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
         ),
       )
       geo.computeVertexNormals()
-      const mat = track(
-        new THREE.MeshPhongMaterial({
-          color: 0x4a3a1c,
-          transparent: true,
-          opacity: 0.32,
-          side: THREE.DoubleSide,
-        }),
-      )
-      G.add(new THREE.Mesh(geo, mat))
+      const m = new THREE.Mesh(geo, baseTriMat)
+      m.position.y = 0.03 // 略抬离底盘，避免共面闪烁
+      G.add(m)
     }
 
-    // ── 2. 三层水平截面（贴图来自 1/2/3.png）──────────────────
-    const sliceTextures = [sliceImg1.src, sliceImg2.src, sliceImg3.src]
-    const loader = new THREE.TextureLoader()
-    const LAYER_Y = [H * 0.18, H * 0.44, H * 0.7]
-    const sliceMeshes: THREE.Mesh[] = []
+    // 底面三角描边（随底座一起出现）
+    const baseEdgeMat = track(
+      new THREE.LineBasicMaterial({
+        color: GOLD_BRIGHT,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+      }),
+    )
+    {
+      const ep: number[] = []
+      for (let i = 0; i < 3; i++) {
+        const a = BV[i]
+        const b = BV[(i + 1) % 3]
+        ep.push(a.x, 0, a.z, b.x, 0, b.z)
+      }
+      const eGeo = track(new THREE.BufferGeometry())
+      eGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(ep), 3))
+      G.add(new THREE.LineSegments(eGeo, baseEdgeMat))
+    }
 
-    LAYER_Y.forEach((y, li) => {
+    // ── 2. 两个中间三角形截面（贴切面图，从中心展开浮现）──────
+    const SECTIONS = [
+      { y: H * 0.3, tex: sliceImg3.src }, // 较低、较大
+      { y: H * 0.56, tex: sliceImg2.src }, // 较高、较小
+    ]
+    const sectionGroups: THREE.Group[] = []
+    const sectionMats: THREE.Material[] = []
+    SECTIONS.forEach(({ y, tex: texSrc }) => {
       const r = BASE_R * (1 - y / H)
-      const v = [0, 1, 2].map((i) => tv(r, y, i))
+      // 顶点相对截面中心（中心在轴上 (0,0,0)，组再整体抬到 y）
+      const v = [0, 1, 2].map((i) => tv(r, 0, i))
+      const grp = new THREE.Group()
+      grp.position.y = y
+      grp.scale.setScalar(0.0001)
+      G.add(grp)
+      sectionGroups.push(grp)
 
-      const tex = track(loader.load(sliceTextures[li]))
+      const tex = track(loader.load(texSrc))
       tex.colorSpace = THREE.SRGBColorSpace
-
       const geo = track(new THREE.BufferGeometry())
       geo.setAttribute(
         'position',
         new THREE.BufferAttribute(
           new Float32Array([
-            v[0].x, y, v[0].z,
-            v[1].x, y, v[1].z,
-            v[2].x, y, v[2].z,
+            v[0].x, 0, v[0].z,
+            v[1].x, 0, v[1].z,
+            v[2].x, 0, v[2].z,
           ]),
           3,
         ),
       )
-      // UV：把切面图映射到三角形上
-      geo.setAttribute(
-        'uv',
-        new THREE.BufferAttribute(new Float32Array([0.5, 1, 0, 0, 1, 0]), 2),
-      )
+      geo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([0.5, 1, 0, 0, 1, 0]), 2))
       geo.computeVertexNormals()
-
       const mat = track(
         new THREE.MeshBasicMaterial({
           map: tex,
           transparent: true,
-          opacity: 0.92,
+          opacity: 0,
           side: THREE.DoubleSide,
           depthWrite: false,
           blending: THREE.AdditiveBlending,
         }),
       )
-      const mesh = new THREE.Mesh(geo, mat)
-      sliceMeshes.push(mesh)
-      G.add(mesh)
+      sectionMats.push(mat)
+      grp.add(new THREE.Mesh(geo, mat))
 
       // 截面边框
       const ep: number[] = []
       for (let i = 0; i < 3; i++) {
         const a = v[i]
         const b = v[(i + 1) % 3]
-        ep.push(a.x, y, a.z, b.x, y, b.z)
+        ep.push(a.x, 0, a.z, b.x, 0, b.z)
       }
       const eGeo = track(new THREE.BufferGeometry())
       eGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(ep), 3))
@@ -236,15 +266,15 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
         new THREE.LineBasicMaterial({
           color: GOLD_BRIGHT,
           transparent: true,
-          opacity: 0.7,
+          opacity: 0,
           blending: THREE.AdditiveBlending,
         }),
       )
-      G.add(new THREE.LineSegments(eGeo, eMat))
+      sectionMats.push(eMat)
+      grp.add(new THREE.LineSegments(eGeo, eMat))
     })
 
     // ── 3. 底图（半圆切图 → 镜像成完整椭圆）+ 同心光环 + 网格 ──
-    // 暗色衬底圆盘，提供深度并作为底图加载失败时的回退
     const baseDisc = new THREE.Mesh(
       track(new THREE.CircleGeometry(BASE_R * 1.5, 96)),
       track(
@@ -261,11 +291,10 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
     baseDisc.receiveShadow = true
     G.add(baseDisc)
 
-    // 底图椭圆：底图是「半圆」，用两块沿直径镜像的平面拼成完整椭圆
-    const BASE_W = BASE_R * 3.0 // 椭圆长轴方向尺寸
-    const BASE_D = BASE_R * 2.0 // 椭圆短轴（透视进深）尺寸
+    const BASE_W = BASE_R * 3.0
+    const BASE_D = BASE_R * 2.0
     const groundGroup = new THREE.Group()
-    groundGroup.position.y = 0.015 // 略高于衬底，避免 z-fighting
+    groundGroup.position.y = 0.015
     G.add(groundGroup)
 
     new THREE.TextureLoader().load(
@@ -282,39 +311,22 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
           }),
         )
         const geo = track(new THREE.PlaneGeometry(BASE_W, BASE_D))
-        // 上半（原图）
         const half = new THREE.Mesh(geo, mat)
         half.rotation.x = -Math.PI / 2
         groundGroup.add(half)
-        // 下半（沿直径镜像 → 拼成完整椭圆）
         const halfMirror = new THREE.Mesh(geo, mat)
         halfMirror.rotation.x = -Math.PI / 2
-        halfMirror.scale.z = -1 // 镜像进深方向，补齐另一半
+        halfMirror.scale.z = -1
         groundGroup.add(halfMirror)
-        // 底图加载成功后，衬底盘调暗收敛
         ;(baseDisc.material as THREE.MeshPhongMaterial).opacity = 0.25
       },
       undefined,
       () => {
-        // 加载失败（链接过期 / 跨域被拦）：保留程序化金色衬底圆盘
-        console.warn('[Pyramid3D] 底图加载失败，已回退到程序化圆盘底座。建议把图另存为 src/assets/base.png 后本地引用。')
+        console.warn(
+          '[Pyramid3D] 底图加载失败，已回退到程序化圆盘底座。建议把图另存为 src/assets/base.png 后本地引用。',
+        )
       },
     )
-
-    ;[1.5, 1.32, 1.14].forEach((mult, ri) => {
-      const ring = new THREE.Mesh(
-        track(new THREE.TorusGeometry(BASE_R * mult, 0.05 - ri * 0.01, 8, 96)),
-        track(
-          new THREE.MeshPhongMaterial({
-            color: GOLD,
-            emissive: ri === 0 ? 0x4a3414 : 0x2a1d0a,
-            shininess: 220,
-          }),
-        ),
-      )
-      ring.rotation.x = Math.PI / 2
-      G.add(ring)
-    })
 
     const grid = new THREE.GridHelper(26, 20, 0x6e4f24, 0x241a0c)
     grid.position.y = G.position.y + 0.01
@@ -322,38 +334,36 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
     ;(grid.material as THREE.Material).opacity = 0.35
     scene.add(grid)
 
-    // ── 4. 中轴线 + 顶端箭头 ─────────────────────────────────
+    // ── 4. 中轴线 + 顶端箭头（装进 axisGroup，从底向上生长）────
+    const axisGroup = new THREE.Group()
+    axisGroup.scale.y = 0.0001
+    G.add(axisGroup)
+
     const axisMat = track(
-      new THREE.MeshPhongMaterial({
-        color: 0xfff3df,
-        emissive: 0x6e4f24,
-        shininess: 300,
-      }),
+      new THREE.MeshPhongMaterial({ color: 0xfff3df, emissive: 0x6e4f24, shininess: 300 }),
     )
+    // 从底面 y=0 起、到顶端略上方，避免向下穿透底座
     const axisMesh = new THREE.Mesh(
-      track(new THREE.CylinderGeometry(0.04, 0.04, H + 2.2, 8)),
+      track(new THREE.CylinderGeometry(0.03, 0.03, H + 0.25, 8)),
       axisMat,
     )
-    axisMesh.position.set(0, H / 2 + 0.1, 0)
-    G.add(axisMesh)
+    axisMesh.position.set(0, (H + 0.25) / 2, 0)
+    axisGroup.add(axisMesh)
 
     const arrowMat = track(
       new THREE.MeshPhongMaterial({ color: 0xfff3df, emissive: 0x7a5a26 }),
     )
     const arrowBody = new THREE.Mesh(
-      track(new THREE.CylinderGeometry(0.08, 0.08, 0.45, 8)),
+      track(new THREE.CylinderGeometry(0.06, 0.06, 0.18, 8)),
       arrowMat,
     )
-    arrowBody.position.y = H + 0.22
-    G.add(arrowBody)
-    const arrowHead = new THREE.Mesh(
-      track(new THREE.ConeGeometry(0.23, 0.8, 8)),
-      arrowMat,
-    )
-    arrowHead.position.y = H + 0.84
-    G.add(arrowHead)
+    arrowBody.position.y = H + 0.12
+    axisGroup.add(arrowBody)
+    const arrowHead = new THREE.Mesh(track(new THREE.ConeGeometry(0.17, 0.35, 8)), arrowMat)
+    arrowHead.position.y = H + 0.4
+    axisGroup.add(arrowHead)
 
-    // ── 5. 流光棱线（自定义 Shader）─────────────────────────
+    // ── 5. 流光棱线（自定义 Shader，细管，从底向上生长）────────
     const GLOW_VS = /* glsl */ `
       varying vec2 vUv;
       void main() {
@@ -379,11 +389,18 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
       }
     `
 
+    // 每条棱线放进一个 group，scale.y 由动画从 0 长到 1（底座固定，向顶点生长）
+    const edgeGroups: THREE.Group[] = []
     BV.forEach((startV, idx) => {
       const curve = new THREE.LineCurve3(startV.clone(), APEX.clone())
       const time = { value: 0 }
       const phase = { value: idx / 3.0 }
       shaderUniforms.push({ time })
+
+      const grp = new THREE.Group()
+      grp.scale.y = 0.0001
+      G.add(grp)
+      edgeGroups.push(grp)
 
       const innerMat = track(
         new THREE.ShaderMaterial({
@@ -400,9 +417,7 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
           depthWrite: false,
         }),
       )
-      G.add(
-        new THREE.Mesh(track(new THREE.TubeGeometry(curve, 50, 0.055, 8, false)), innerMat),
-      )
+      grp.add(new THREE.Mesh(track(new THREE.TubeGeometry(curve, 48, 0.028, 8, false)), innerMat))
 
       const outerMat = track(
         new THREE.ShaderMaterial({
@@ -419,41 +434,14 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
           depthWrite: false,
         }),
       )
-      G.add(
-        new THREE.Mesh(track(new THREE.TubeGeometry(curve, 50, 0.22, 8, false)), outerMat),
-      )
+      grp.add(new THREE.Mesh(track(new THREE.TubeGeometry(curve, 48, 0.11, 8, false)), outerMat))
     })
-
-    // 底边框
-    {
-      const ep: number[] = []
-      for (let i = 0; i < 3; i++) {
-        const a = BV[i]
-        const b = BV[(i + 1) % 3]
-        ep.push(a.x, 0, a.z, b.x, 0, b.z)
-      }
-      const eGeo = track(new THREE.BufferGeometry())
-      eGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(ep), 3))
-      G.add(
-        new THREE.LineSegments(
-          eGeo,
-          track(
-            new THREE.LineBasicMaterial({
-              color: GOLD,
-              transparent: true,
-              opacity: 0.6,
-              blending: THREE.AdditiveBlending,
-            }),
-          ),
-        ),
-      )
-    }
 
     // ── 6. 锚点标记球（标签对应的 3D 位置）──────────────────
     const anchorLocal: Record<PyramidNodeKey, THREE.Vector3> = {
-      axis: new THREE.Vector3(0, H + 1.25, 0),
+      axis: new THREE.Vector3(0, H + 0.75, 0), // 顶端
       topic: APEX.clone().lerp(BV[2], 0.5), // 左前棱中点
-      essence: APEX.clone().lerp(BV[1], 0.5), // 右前棱中点
+      essence: BV[0].clone(), // 后侧底角（第三个底部支点）
       trend: BV[2].clone(), // 前左底点
       model: BV[1].clone(), // 前右底点
     }
@@ -471,13 +459,13 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
           blending: THREE.AdditiveBlending,
         }),
       )
-      const mk = new THREE.Mesh(track(new THREE.SphereGeometry(0.13, 16, 16)), mat)
+      const mk = new THREE.Mesh(track(new THREE.SphereGeometry(0.12, 16, 16)), mat)
       mk.position.copy(anchorLocal[key])
       markers[key] = mk
       G.add(mk)
     })
 
-    // ── 7. 金色粒子上升 ─────────────────────────────────────
+    // ── 7. 金色粒子（聚拢上升，开场后期淡入）────────────────
     const PCOUNT = 380
     const pData: { angle: number; fracR: number; speed: number; yOff: number }[] = []
     const pPos = new Float32Array(PCOUNT * 3)
@@ -494,21 +482,17 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
     }
     const pGeo = track(new THREE.BufferGeometry())
     pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3))
-    G.add(
-      new THREE.Points(
-        pGeo,
-        track(
-          new THREE.PointsMaterial({
-            color: 0xffd98a,
-            size: 0.07,
-            transparent: true,
-            opacity: 0.7,
-            blending: THREE.AdditiveBlending,
-            depthWrite: false,
-          }),
-        ),
-      ),
+    const pMat = track(
+      new THREE.PointsMaterial({
+        color: 0xffd98a,
+        size: 0.07,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      }),
     )
+    G.add(new THREE.Points(pGeo, pMat))
 
     // ── 8. 光源 ─────────────────────────────────────────────
     scene.add(new THREE.AmbientLight(0x2a2415, 1.4))
@@ -537,12 +521,14 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
     let lastX = 0
     let lastY = 0
     let autoSpin = true
+    let userInterrupted = false
     let spinTimer: ReturnType<typeof setTimeout> | null = null
     const cvs = renderer.domElement
 
     const onDown = (x: number, y: number) => {
       isDragging = true
       autoSpin = false
+      userInterrupted = true
       if (spinTimer) clearTimeout(spinTimer)
       lastX = x
       lastY = y
@@ -570,7 +556,7 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
       isDragging = false
     }
     const wheel = (e: WheelEvent) => {
-      camera.position.z = Math.max(11, Math.min(34, camera.position.z + e.deltaY * 0.02))
+      camera.position.z = Math.max(9, Math.min(30, camera.position.z + e.deltaY * 0.02))
       e.preventDefault()
     }
     const ts = (e: TouchEvent) => onDown(e.touches[0].clientX, e.touches[0].clientY)
@@ -591,6 +577,7 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
     cvs.addEventListener('touchend', te)
 
     // ── 标签投影更新 ────────────────────────────────────────
+    let labelIntro = 0
     const proj = new THREE.Vector3()
     updateLabelsRef.current = () => {
       LABELS.forEach(({ key }, idx) => {
@@ -598,12 +585,12 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
         if (!el) return
         markers[key].getWorldPosition(proj)
         proj.project(camera)
-        const visible = proj.z < 1
+        const visible = proj.z < 1 && labelIntro > 0.01
         const sx = (proj.x * 0.5 + 0.5) * width
         const sy = (-proj.y * 0.5 + 0.5) * height
         el.style.transform = `translate(-50%, -50%) translate(${sx}px, ${sy}px)`
-        el.style.opacity = visible ? '1' : '0'
-        el.style.pointerEvents = visible ? 'auto' : 'none'
+        el.style.opacity = visible ? String(labelIntro) : '0'
+        el.style.pointerEvents = visible && labelIntro > 0.9 ? 'auto' : 'none'
       })
     }
 
@@ -613,32 +600,74 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
       highlighted = key
     }
 
+    // ── 缓动 ────────────────────────────────────────────────
+    const smooth = (e0: number, e1: number, x: number) => {
+      const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)))
+      return t * t * (3 - 2 * t)
+    }
+
     // ── 动画循环 ────────────────────────────────────────────
     let clock = 0
     let raf = 0
     const animate = () => {
       raf = requestAnimationFrame(animate)
       clock += 0.016
-      if (autoSpin) G.rotation.y += 0.006
+
+      // ① 底座描边淡入（底面不透明，开场即在）
+      const baseIn = smooth(0, 0.6, clock)
+      baseEdgeMat.opacity = baseIn * 0.7
+
+      // ② 旋转：开场到点后开始（用户拖拽过则交给 autoSpin 逻辑）
+      if (!userInterrupted) {
+        if (clock > T_ROTATE) G.rotation.y += 0.006
+      } else if (autoSpin) {
+        G.rotation.y += 0.006
+      }
+
+      // ③ 棱线由底向上生长（三条错峰）+ 侧面渐显
+      edgeGroups.forEach((grp, idx) => {
+        const g = smooth(T_EDGE + idx * 0.28, T_EDGE + idx * 0.28 + 0.9, clock)
+        grp.scale.y = Math.max(0.0001, g)
+      })
+      const faceIn = smooth(T_EDGE + 0.4, T_EDGE + 1.8, clock)
+      faces.forEach((f) => {
+        const m = f.material as THREE.MeshPhongMaterial
+        m.opacity = (highlighted ? 0.13 : 0.18) * faceIn
+      })
+
+      // ④ 中轴从底向上延伸到顶点
+      axisGroup.scale.y = Math.max(0.0001, smooth(T_AXIS, T_AXIS + 1.0, clock))
+
+      // ⑤ 两个截面从中心展开浮现
+      sectionGroups.forEach((grp, idx) => {
+        const s = smooth(T_SECTION + idx * 0.4, T_SECTION + idx * 0.4 + 0.7, clock)
+        grp.scale.setScalar(Math.max(0.0001, s))
+      })
+      const sectionOpacity = smooth(T_SECTION, T_SECTION + 1.1, clock)
+      sectionMats.forEach((m) => {
+        m.opacity = (m instanceof THREE.LineBasicMaterial ? 0.7 : 0.95) * sectionOpacity
+      })
+
+      // ⑥ 粒子聚拢淡入
+      pMat.opacity = smooth(T_PARTICLE, T_PARTICLE + 1.2, clock) * 0.7
+
+      // 标签淡入
+      labelIntro = smooth(T_LABEL, T_LABEL + 1.0, clock)
+
+      // 流光 / 灯光呼吸
       shaderUniforms.forEach((u) => {
         u.time.value = clock
       })
       innerLight.intensity = 2.4 + Math.sin(clock * 1.9) * 0.7
       topLight.intensity = 1.4 + Math.sin(clock * 1.3 + 1.2) * 0.4
 
-      // 标记球：选中项放大并强烈脉动
+      // 标记球：选中放大脉动
       LABELS.forEach(({ key }) => {
         const mk = markers[key]
         const isOn = key === highlighted
         const pulse = isOn ? 1.6 + Math.sin(clock * 6) * 0.45 : 1
         mk.scale.setScalar(pulse)
-        ;(mk.material as THREE.MeshBasicMaterial).opacity = isOn ? 1 : 0.85
-      })
-      // 选中棱线/截面的轻微高亮（让对应面更亮）
-      faces.forEach((f, i) => {
-        const m = f.material as THREE.MeshPhongMaterial
-        m.opacity = highlighted ? 0.13 : 0.18
-        void i
+        ;(mk.material as THREE.MeshBasicMaterial).opacity = (isOn ? 1 : 0.85) * labelIntro
       })
 
       // 粒子上升
@@ -662,7 +691,7 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
     const onResize = () => {
       if (!mount) return
       width = mount.clientWidth
-      height = mount.clientHeight || 520
+      height = mount.clientHeight || (compact ? 170 : 520)
       camera.aspect = width / height
       camera.updateProjectionMatrix()
       renderer.setSize(width, height)
@@ -689,7 +718,7 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
       updateLabelsRef.current = null
       highlightRef.current = null
     }
-  }, [])
+  }, [compact])
 
   const handleClick = (key: PyramidNodeKey, text: string) => {
     const next = active === key ? null : key
@@ -699,9 +728,14 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
   }
 
   return (
-    <div className="relative mx-auto h-[520px] w-full max-w-[640px]">
+    <div
+      className={`relative mx-auto w-full ${
+        compact ? 'h-[170px] max-w-full' : 'h-[520px] max-w-[640px]'
+      }`}
+    >
       <div ref={mountRef} className="absolute inset-0" />
-      {LABELS.map(({ key, text }, idx) => (
+      {!compact &&
+        LABELS.map(({ key, text }, idx) => (
         <button
           key={key}
           type="button"
@@ -709,12 +743,13 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
             labelRefs.current[idx] = el
           }}
           onClick={() => handleClick(key, text)}
-          className={`absolute left-0 top-0 select-none whitespace-nowrap rounded-md px-2 py-1 text-[19px] font-medium leading-none transition-all duration-200 ${
+          className={`absolute left-0 top-0 select-none whitespace-nowrap rounded-md px-2 py-1 text-[19px] font-medium leading-none transition-[color,background-color,box-shadow,scale] duration-200 ${
             active === key
               ? 'scale-110 bg-[#b4885d]/15 text-[#ffeede] shadow-[0_0_18px_rgba(255,222,170,0.45)] ring-1 ring-[#ffd98a]/60'
               : 'text-transparent hover:scale-105'
           }`}
           style={{
+            opacity: 0,
             backgroundImage:
               active === key ? undefined : 'linear-gradient(90deg,#ffeede,#b4885d)',
             WebkitBackgroundClip: active === key ? undefined : 'text',
@@ -725,7 +760,7 @@ export default function Pyramid3D({ onSelect }: Pyramid3DProps) {
         >
           {text}
         </button>
-      ))}
+        ))}
     </div>
   )
 }
