@@ -59,8 +59,8 @@ export default function SmartQaExperience() {
       <ChatTopWave variant="landing" />
 
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-6">
-        <div className="mb-8 h-[41px] w-[83px] shrink-0">
-          <img alt="" src={CHAT_IMG_LOGO} className="h-full w-full object-contain" />
+        <div className="mb-8 text-[#cfaa83] text-[30px] text-weight-bold">
+         君智
         </div>
 
         <p className="mb-10 max-w-[271px] text-center text-[20px] leading-[30px] text-[#cfaa83]">

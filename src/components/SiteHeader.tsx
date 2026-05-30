@@ -91,7 +91,9 @@ export default function SiteHeader() {
         <div className="relative z-[60]">
           <button
             type="button"
-            className="flex shrink-0 cursor-pointer items-center gap-3.5 text-white"
+            className={`flex shrink-0 cursor-pointer items-center gap-3.5 text-white ${
+              isLoggedIn ? 'site-header__user-badge' : ''
+            }`}
             aria-label={isLoggedIn ? '用户菜单' : '登录'}
             aria-haspopup={isLoggedIn ? 'menu' : 'dialog'}
             onClick={() => {

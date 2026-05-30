@@ -1,6 +1,8 @@
 'use client'
 
+import PlayingCardFlip from '@/components/PlayingCardFlip'
 import SectionTitleOrnament from '@/components/SectionTitleOrnament'
+import { PLAYING_CARDS } from '@/lib/deconstruct-pyramid-mock'
 
 const imgGroup15 = "https://www.figma.com/api/mcp/asset/9949021d-afd6-4d7c-aab7-cd8dd40fc8aa";
 const imgEllipse9 = "https://www.figma.com/api/mcp/asset/86e1469e-756a-4d79-ad74-3f8c97a48781";
@@ -53,10 +55,6 @@ const imgChangeColor2 = "https://www.figma.com/api/mcp/asset/f38fa8e3-3c6a-400e-
 const imgChangeColor4 = "https://www.figma.com/api/mcp/asset/bc1f70cf-ed64-4bfe-b6d1-fd85ac6319ed";
 const imgChangeColor6 = "https://www.figma.com/api/mcp/asset/06b839aa-049e-4c91-9618-ae30f5a78ecf";
 const imgChangeColor8 = "https://www.figma.com/api/mcp/asset/d59487f1-4985-4cbc-b029-22fea5684293";
-const imgGroup2273 = "https://www.figma.com/api/mcp/asset/7be33ab5-f43f-4142-bf53-c9119a6cc012";
-const imgGroup2274 = "https://www.figma.com/api/mcp/asset/32fd769a-8e3c-4458-be69-f2b8ef1f456e";
-const imgGroup2275 = "https://www.figma.com/api/mcp/asset/19fd55e1-3d2d-4343-a134-c5fa483a77d4";
-const imgGroup2276 = "https://www.figma.com/api/mcp/asset/92d30cf7-889d-4d13-a1c1-32946b9bf8ec";
 const imgGroup16 = "https://www.figma.com/api/mcp/asset/86f6ad48-3c7f-4306-9631-59c19c2e31f5";
 const imgGroup17 = "https://www.figma.com/api/mcp/asset/ef4b427a-a694-4bd1-bd81-b1f6c98dfd81";
 const imgGroup18 = "https://www.figma.com/api/mcp/asset/b6d8a46e-4421-4395-b413-07dc564a7691";
@@ -391,70 +389,9 @@ export default function DeconstructPyramidPage() {
         </div>
       </div>
       <div className="absolute contents left-[199px] top-[1270.75px]" data-node-id="1:599">
-        <div className="absolute contents left-[199px] top-[1270.75px]" data-node-id="1:600">
-          <div className="absolute border-2 border-[#9d774e] border-solid h-[363px] left-[199px] pointer-events-none rounded-[10px] top-[1270.75px] w-[240px]" data-node-id="1:601">
-            <div aria-hidden="true" className="absolute backdrop-blur-[19.367px] inset-0 rounded-[10px]" style={{ backgroundImage: "linear-gradient(91.15452868649668deg, rgba(122, 94, 80, 0.2) 0.16988%, rgba(255, 255, 255, 0.04) 100%)" }} />
-            <div className="absolute inset-[-2px] rounded-[inherit] shadow-[inset_0.815px_0.815px_3.262px_0px_rgba(255,255,255,0.3),inset_-0.815px_-0.815px_1.631px_0px_rgba(255,255,255,0.5)]" />
-          </div>
-          <div className="absolute border border-[#9d774e] border-solid h-[336.111px] left-[210px] pointer-events-none rounded-[6px] top-[1284.19px] w-[218px]" data-node-id="1:602">
-            <div aria-hidden="true" className="absolute backdrop-blur-[19.367px] inset-0 rounded-[6px]" style={{ backgroundImage: "linear-gradient(91.13259839933458deg, rgba(122, 94, 80, 0.2) 0.16988%, rgba(255, 255, 255, 0.04) 100%)" }} />
-            <div className="absolute inset-[-1px] rounded-[inherit] shadow-[inset_0.815px_0.815px_3.262px_0px_rgba(255,255,255,0.3),inset_-0.815px_-0.815px_1.631px_0px_rgba(255,255,255,0.5)]" />
-          </div>
-          <div className="absolute h-[312.28px] left-[224px] top-[1296.51px] w-[190.567px]" data-node-id="1:603">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup2273} />
-          </div>
-          <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute bg-clip-text bg-gradient-to-r flex flex-col font-['Alibaba_PuHuiTi_3.0:105_Heavy'] from-[#ffeede] h-[31.37px] justify-center leading-[0] left-[319.5px] not-italic text-[20px] text-[transparent] text-center to-[#b4885d] top-[1452.25px] w-[99px]" data-node-id="1:611">
-            <p className="leading-[normal]">差异化本质</p>
-          </div>
-        </div>
-        <div className="absolute contents left-[466px] top-[1270.75px]" data-node-id="1:612">
-          <div className="absolute border-2 border-[#9d774e] border-solid h-[363px] left-[466px] pointer-events-none rounded-[10px] top-[1270.75px] w-[240px]" data-node-id="1:613">
-            <div aria-hidden="true" className="absolute backdrop-blur-[19.367px] inset-0 rounded-[10px]" style={{ backgroundImage: "linear-gradient(91.15452868649668deg, rgba(122, 94, 80, 0.2) 0.16988%, rgba(255, 255, 255, 0.04) 100%)" }} />
-            <div className="absolute inset-[-2px] rounded-[inherit] shadow-[inset_0.815px_0.815px_3.262px_0px_rgba(255,255,255,0.3),inset_-0.815px_-0.815px_1.631px_0px_rgba(255,255,255,0.5)]" />
-          </div>
-          <div className="absolute border border-[#9d774e] border-solid h-[336.111px] left-[477px] pointer-events-none rounded-[6px] top-[1284.19px] w-[218px]" data-node-id="1:614">
-            <div aria-hidden="true" className="absolute backdrop-blur-[19.367px] inset-0 rounded-[6px]" style={{ backgroundImage: "linear-gradient(91.13259839933458deg, rgba(122, 94, 80, 0.2) 0.16988%, rgba(255, 255, 255, 0.04) 100%)" }} />
-            <div className="absolute inset-[-1px] rounded-[inherit] shadow-[inset_0.815px_0.815px_3.262px_0px_rgba(255,255,255,0.3),inset_-0.815px_-0.815px_1.631px_0px_rgba(255,255,255,0.5)]" />
-          </div>
-          <div className="absolute h-[312.583px] left-[489px] top-[1296.51px] w-[193.091px]" data-node-id="1:615">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup2274} />
-          </div>
-          <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute bg-clip-text bg-gradient-to-r flex flex-col font-['Alibaba_PuHuiTi_3.0:105_Heavy'] from-[#ffeede] h-[31.37px] justify-center leading-[0] left-[586.5px] not-italic text-[20px] text-[transparent] text-center to-[#b4885d] top-[1452.25px] w-[99px]" data-node-id="1:623">
-            <p className="leading-[normal]">差异化本质</p>
-          </div>
-        </div>
-        <div className="absolute contents left-[733px] top-[1270.75px]" data-node-id="1:624">
-          <div className="absolute border-2 border-[#9d774e] border-solid h-[363px] left-[733px] pointer-events-none rounded-[10px] top-[1270.75px] w-[240px]" data-node-id="1:625">
-            <div aria-hidden="true" className="absolute backdrop-blur-[19.367px] inset-0 rounded-[10px]" style={{ backgroundImage: "linear-gradient(91.15452868649668deg, rgba(122, 94, 80, 0.2) 0.16988%, rgba(255, 255, 255, 0.04) 100%)" }} />
-            <div className="absolute inset-[-2px] rounded-[inherit] shadow-[inset_0.815px_0.815px_3.262px_0px_rgba(255,255,255,0.3),inset_-0.815px_-0.815px_1.631px_0px_rgba(255,255,255,0.5)]" />
-          </div>
-          <div className="absolute border border-[#9d774e] border-solid h-[336.111px] left-[744px] pointer-events-none rounded-[6px] top-[1284.19px] w-[218px]" data-node-id="1:626">
-            <div aria-hidden="true" className="absolute backdrop-blur-[19.367px] inset-0 rounded-[6px]" style={{ backgroundImage: "linear-gradient(91.13259839933458deg, rgba(122, 94, 80, 0.2) 0.16988%, rgba(255, 255, 255, 0.04) 100%)" }} />
-            <div className="absolute inset-[-1px] rounded-[inherit] shadow-[inset_0.815px_0.815px_3.262px_0px_rgba(255,255,255,0.3),inset_-0.815px_-0.815px_1.631px_0px_rgba(255,255,255,0.5)]" />
-          </div>
-          <div className="absolute h-[312.583px] left-[757px] top-[1296.51px] w-[190px]" data-node-id="1:627">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup2275} />
-          </div>
-          <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute bg-clip-text bg-gradient-to-r flex flex-col font-['Alibaba_PuHuiTi_3.0:105_Heavy'] from-[#ffeede] h-[31.37px] justify-center leading-[0] left-[853.5px] not-italic text-[20px] text-[transparent] text-center to-[#b4885d] top-[1452.25px] w-[99px]" data-node-id="1:635">
-            <p className="leading-[normal]">差异化本质</p>
-          </div>
-        </div>
-        <div className="absolute contents left-[1000px] top-[1270.75px]" data-node-id="1:636">
-          <div className="absolute border-2 border-[#9d774e] border-solid h-[363px] left-[1000px] pointer-events-none rounded-[10px] top-[1270.75px] w-[240px]" data-node-id="1:637">
-            <div aria-hidden="true" className="absolute backdrop-blur-[19.367px] inset-0 rounded-[10px]" style={{ backgroundImage: "linear-gradient(91.15452868649668deg, rgba(122, 94, 80, 0.2) 0.16988%, rgba(255, 255, 255, 0.04) 100%)" }} />
-            <div className="absolute inset-[-2px] rounded-[inherit] shadow-[inset_0.815px_0.815px_3.262px_0px_rgba(255,255,255,0.3),inset_-0.815px_-0.815px_1.631px_0px_rgba(255,255,255,0.5)]" />
-          </div>
-          <div className="absolute border border-[#9d774e] border-solid h-[336.111px] left-[1011px] pointer-events-none rounded-[6px] top-[1284.19px] w-[218px]" data-node-id="1:638">
-            <div aria-hidden="true" className="absolute backdrop-blur-[19.367px] inset-0 rounded-[6px]" style={{ backgroundImage: "linear-gradient(91.13259839933458deg, rgba(122, 94, 80, 0.2) 0.16988%, rgba(255, 255, 255, 0.04) 100%)" }} />
-            <div className="absolute inset-[-1px] rounded-[inherit] shadow-[inset_0.815px_0.815px_3.262px_0px_rgba(255,255,255,0.3),inset_-0.815px_-0.815px_1.631px_0px_rgba(255,255,255,0.5)]" />
-          </div>
-          <div className="absolute h-[312.583px] left-[1019px] top-[1296.51px] w-[201.685px]" data-node-id="1:639">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup2276} />
-          </div>
-          <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute bg-clip-text bg-gradient-to-r flex flex-col font-['Alibaba_PuHuiTi_3.0:105_Heavy'] from-[#ffeede] h-[31.37px] justify-center leading-[0] left-[1120.5px] not-italic text-[20px] text-[transparent] text-center to-[#b4885d] top-[1452.25px] w-[99px]" data-node-id="1:647">
-            <p className="leading-[normal]">差异化本质</p>
-          </div>
-        </div>
+        {PLAYING_CARDS.map((card) => (
+          <PlayingCardFlip key={card.id} card={card} />
+        ))}
         <Frame2296 className="absolute h-[34.657px] left-[663px] top-[1699.75px] w-[95px]" />
       </div>
       <div className="absolute contents left-[518px] top-[1780px]" data-node-id="1:652">

@@ -1,5 +1,6 @@
 'use client'
 
+import FaqAccordion from '@/components/FaqAccordion'
 import SectionTitleOrnament from '@/components/SectionTitleOrnament'
 
 const imgGroup15 = "https://www.figma.com/api/mcp/asset/bdd56929-762e-4d5d-87f6-d6d920737887";
@@ -10,8 +11,6 @@ const imgPolygon5 = "https://www.figma.com/api/mcp/asset/a1c9aff4-7e5e-401b-b62d
 const imgVector3 = "https://www.figma.com/api/mcp/asset/9d957ef2-980b-48cc-8beb-c3269ba67b98";
 const imgVector2 = "https://www.figma.com/api/mcp/asset/596aaba9-b01b-4843-8c01-676a8b172270";
 const imgVector4 = "https://www.figma.com/api/mcp/asset/d326ed44-8ef4-4013-872c-e09e800f7f84";
-const imgVector = "https://www.figma.com/api/mcp/asset/3490b0ba-bfe6-41b7-9d4d-021dce22515e";
-const imgVector1 = "https://www.figma.com/api/mcp/asset/f5203707-2a06-4fc3-9045-291d48a30c7d";
 const imgLine5 = "https://www.figma.com/api/mcp/asset/fed68e41-edea-4d01-ab47-8d363e9f2ccb";
 const imgVector5 = "https://www.figma.com/api/mcp/asset/80640101-2566-498b-a3a6-145d2fe488ad";
 const imgVector6 = "https://www.figma.com/api/mcp/asset/83c839c8-2fed-466e-992b-5a4605012d7b";
@@ -69,88 +68,7 @@ export default function CooperationContactPage() {
           <p className="leading-[normal]">© 2024 君智战略咨询 · 三角锥课程系统</p>
         </div>
       </div>
-      <div className="absolute contents left-[360px] top-[930px]" data-node-id="1:2331">
-        <div className="absolute contents left-[360px] top-[930px]" data-node-id="1:2332">
-          <div className="absolute border border-[#9d774e] border-solid h-[50px] left-[360px] pointer-events-none rounded-[6px] top-[930px] w-[719px]" data-node-id="1:2333">
-            <div aria-hidden="true" className="absolute backdrop-blur-[19.367px] bg-[rgba(255,255,255,0.05)] inset-0 rounded-[6px]" />
-            <div className="absolute inset-[-1px] rounded-[inherit] shadow-[inset_0.815px_0.815px_3.262px_0px_rgba(255,255,255,0.3),inset_-0.815px_-0.815px_1.631px_0px_rgba(255,255,255,0.5)]" />
-          </div>
-          <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Alibaba_PuHuiTi_3.0:85_Bold'] justify-center leading-[0] left-[387px] not-italic text-[14px] text-white top-[955px] whitespace-nowrap" data-node-id="1:2334">
-            <p className="leading-[normal]">课程证书如何下载？</p>
-          </div>
-          <div className="absolute flex h-[10px] items-center justify-center left-[1036px] top-[951px] w-[17px]">
-            <div className="flex-none rotate-90">
-              <div className="h-[17px] relative w-[10px]" data-node-id="1:2335" data-name="Vector">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector} />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="absolute contents left-[360px] top-[1129px]" data-node-id="1:2336">
-          <div className="absolute border border-[#9d774e] border-solid h-[50px] left-[360px] pointer-events-none rounded-[6px] top-[1129px] w-[719px]" data-node-id="1:2337">
-            <div aria-hidden="true" className="absolute backdrop-blur-[19.367px] bg-[rgba(255,255,255,0.05)] inset-0 rounded-[6px]" />
-            <div className="absolute inset-[-1px] rounded-[inherit] shadow-[inset_0.815px_0.815px_3.262px_0px_rgba(255,255,255,0.3),inset_-0.815px_-0.815px_1.631px_0px_rgba(255,255,255,0.5)]" />
-          </div>
-          <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Alibaba_PuHuiTi_3.0:85_Bold'] justify-center leading-[0] left-[389px] not-italic text-[14px] text-white top-[1154px] whitespace-nowrap" data-node-id="1:2338">
-            <p className="leading-[normal]">君智服务过哪些知名品牌？</p>
-          </div>
-          <div className="absolute flex h-[10px] items-center justify-center left-[1036px] top-[1150px] w-[17px]">
-            <div className="flex-none rotate-90">
-              <div className="h-[17px] relative w-[10px]" data-node-id="1:2339" data-name="Vector">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector} />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="absolute contents left-[360px] top-[1328px]" data-node-id="1:2340">
-          <div className="absolute border border-[#9d774e] border-solid h-[50px] left-[360px] pointer-events-none rounded-[6px] top-[1328px] w-[719px]" data-node-id="1:2341">
-            <div aria-hidden="true" className="absolute backdrop-blur-[19.367px] bg-[rgba(255,255,255,0.05)] inset-0 rounded-[6px]" />
-            <div className="absolute inset-[-1px] rounded-[inherit] shadow-[inset_0.815px_0.815px_3.262px_0px_rgba(255,255,255,0.3),inset_-0.815px_-0.815px_1.631px_0px_rgba(255,255,255,0.5)]" />
-          </div>
-          <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Alibaba_PuHuiTi_3.0:85_Bold'] justify-center leading-[0] left-[389px] not-italic text-[14px] text-white top-[1353px] whitespace-nowrap" data-node-id="1:2342">
-            <p className="leading-[normal]">君智服务过哪些知名品牌？</p>
-          </div>
-          <div className="absolute flex h-[10px] items-center justify-center left-[1036px] top-[1349px] w-[17px]">
-            <div className="flex-none rotate-90">
-              <div className="h-[17px] relative w-[10px]" data-node-id="1:2343" data-name="Vector">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector} />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="absolute contents left-[360px] top-[990px]" data-node-id="1:2344">
-          <div className="absolute backdrop-blur-[19.367px] bg-[rgba(255,255,255,0)] border border-[#9d774e] border-solid h-[129px] left-[360px] rounded-[6px] top-[990px] w-[719px]" data-node-id="1:2345" />
-          <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Alibaba_PuHuiTi_3.0:85_Bold'] justify-center leading-[0] left-[470px] not-italic text-[14px] text-center text-white top-[1015px] whitespace-nowrap" data-node-id="1:2346">
-            <p className="leading-[normal]">君智服务过哪些知名品牌？</p>
-          </div>
-          <div className="absolute flex h-[10px] items-center justify-center left-[1036px] top-[1011px] w-[17px]">
-            <div className="-rotate-90 flex-none">
-              <div className="h-[17px] relative w-[10px]" data-node-id="1:2347" data-name="Vector">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector1} />
-              </div>
-            </div>
-          </div>
-          <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Alibaba_PuHuiTi_3.0:55_Regular'] justify-center leading-[0] left-[387px] not-italic text-[12px] text-white top-[1072px] w-[541px]" data-node-id="1:2348">
-            <p className="leading-[normal]">飞鹤奶粉、波司登、雅迪电动车、小仙炖鲜炖燕窝、公牛集团、樊文花面部护理、名创优品、白象方便面等知名企业</p>
-          </div>
-        </div>
-        <div className="absolute contents left-[360px] top-[1189px]" data-node-id="1:2349">
-          <div className="absolute backdrop-blur-[19.367px] bg-[rgba(255,255,255,0)] border border-[#9d774e] border-solid h-[129px] left-[360px] rounded-[6px] top-[1189px] w-[719px]" data-node-id="1:2350" />
-          <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Alibaba_PuHuiTi_3.0:85_Bold'] justify-center leading-[0] left-[483px] not-italic text-[14px] text-center text-white top-[1214px] whitespace-nowrap" data-node-id="1:2351">
-            <p className="leading-[normal]">如何用三角锥分析竞争对手？</p>
-          </div>
-          <div className="absolute flex h-[10px] items-center justify-center left-[1036px] top-[1210px] w-[17px]">
-            <div className="-rotate-90 flex-none">
-              <div className="h-[17px] relative w-[10px]" data-node-id="1:2352" data-name="Vector">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector1} />
-              </div>
-            </div>
-          </div>
-          <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Alibaba_PuHuiTi_3.0:55_Regular'] justify-center leading-[0] left-[393px] not-italic text-[12px] text-white top-[1271px] w-[584px]" data-node-id="1:2353">
-            <p className="leading-[normal]">{`分析竞争对手的三个核心维度：①心智占领——竞对在用户脑海中代表什么；②能力边界——竞对擅长什么、不擅长什么；③战略意图——竞对下一步会做什么。找到竞对的"不能为"，就是你的机会。`}</p>
-          </div>
-        </div>
-      </div>
+      <FaqAccordion className="absolute left-[360px] top-[930px]" />
       <div className="absolute contents left-[360px] top-[337px]" data-node-id="1:2354">
         <div className="absolute border border-[#9d774e] border-solid h-[387px] left-[360px] pointer-events-none rounded-[6px] top-[337px] w-[719px]" data-node-id="1:2355">
           <div aria-hidden="true" className="absolute backdrop-blur-[19.367px] inset-0 rounded-[6px]" style={{ backgroundImage: "linear-gradient(93.24125496689405deg, rgba(122, 94, 80, 0.2) 0.16988%, rgba(255, 255, 255, 0.04) 100%)" }} />
