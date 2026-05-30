@@ -1,5 +1,6 @@
 'use client'
 
+import CaseStudyCarousel from '@/components/CaseStudyCarousel'
 import PlayingCardFlip from '@/components/PlayingCardFlip'
 import SectionTitleOrnament from '@/components/SectionTitleOrnament'
 import { PLAYING_CARDS } from '@/lib/deconstruct-pyramid-mock'
@@ -13,10 +14,6 @@ const imgChangeColor3 = "https://www.figma.com/api/mcp/asset/f9954b12-d523-4a1d-
 const imgChangeColor5 = "https://www.figma.com/api/mcp/asset/15338996-f6d0-4ee4-a05f-d3cbe1d5bbbd";
 const imgChangeColor7 = "https://www.figma.com/api/mcp/asset/59a3ab6a-9109-4c8a-aa41-986d01c011a4";
 const imgChangeColor9 = "https://www.figma.com/api/mcp/asset/d2240703-4e41-422e-986c-227f7cbc3149";
-const imgRectangle28 = "https://www.figma.com/api/mcp/asset/6cde60df-b7c9-4492-ad20-0c60dc4f5518";
-const imgRectangle29 = "https://www.figma.com/api/mcp/asset/d74692a2-9dec-4231-8475-fec4e1bf2890";
-const imgRectangle30 = "https://www.figma.com/api/mcp/asset/7bceae56-80f9-45d4-b751-45a71446aed7";
-const imgRectangle32 = "https://www.figma.com/api/mcp/asset/dafe2c9b-821b-4f97-8057-3b97af4f5d4f";
 const img1765582651 = "https://www.figma.com/api/mcp/asset/debcd19c-aa99-41b1-a730-470dcf8bea3f";
 const imgEllipse5 = "https://www.figma.com/api/mcp/asset/adb05045-1f62-4dd6-9126-54e98663c98e";
 const imgEllipse10 = "https://www.figma.com/api/mcp/asset/4e358cdd-f3f5-4b2f-9891-68b7f6072011";
@@ -55,9 +52,6 @@ const imgChangeColor2 = "https://www.figma.com/api/mcp/asset/f38fa8e3-3c6a-400e-
 const imgChangeColor4 = "https://www.figma.com/api/mcp/asset/bc1f70cf-ed64-4bfe-b6d1-fd85ac6319ed";
 const imgChangeColor6 = "https://www.figma.com/api/mcp/asset/06b839aa-049e-4c91-9618-ae30f5a78ecf";
 const imgChangeColor8 = "https://www.figma.com/api/mcp/asset/d59487f1-4985-4cbc-b029-22fea5684293";
-const imgGroup16 = "https://www.figma.com/api/mcp/asset/86f6ad48-3c7f-4306-9631-59c19c2e31f5";
-const imgGroup17 = "https://www.figma.com/api/mcp/asset/ef4b427a-a694-4bd1-bd81-b1f6c98dfd81";
-const imgGroup18 = "https://www.figma.com/api/mcp/asset/b6d8a46e-4421-4395-b413-07dc564a7691";
 const imgEllipse13 = "https://www.figma.com/api/mcp/asset/71460c5a-ac24-4a23-aee1-05ff3c6b15d6";
 const imgMaskGroup = "https://www.figma.com/api/mcp/asset/0359b295-d49d-4f49-bc44-7d218442587a";
 const imgEllipse30 = "https://www.figma.com/api/mcp/asset/e26d5f8e-6579-431b-8bae-ca48c68e3c5e";
@@ -344,7 +338,7 @@ export default function DeconstructPyramidPage() {
               <div className="flex-none rotate-90">
                 <div className="h-[19.969px] relative w-[71px]" data-node-id="1:589" data-name="光斑 flare">
                   <div className="absolute contents inset-[0_0_-100%_0]" data-node-id="I1:589;1:85" data-name="glow">
-                    <div className="absolute inset-[0_0_-100%_0] mask-position-[0px_0px,_0px_0px]" data-node-id="I1:589;1:87" style={{ backgroundImage: "url('data:image/svg+xml;utf8,<svg viewBox=\\'0 0 1280 720\\' xmlns=\\'http://www.w3.org/2000/svg\\' preserveAspectRatio=\\'none\\'><rect x=\\'0\\' y=\\'0\\' height=\\'100%\\' width=\\'100%\\' fill=\\'url(%23grad)\\' opacity=\\'1\\'/><defs><radialGradient id=\\'grad\\' gradientUnits=\\'userSpaceOnUse\\' cx=\\'0\\' cy=\\'0\\' r=\\'10\\' gradientTransform=\\'matrix(5.1346e-15 -36 64 1.935e-13 640 360)\\'><stop stop-color=\\'rgba(255,247,237,1)\\' offset=\\'0\\'/><stop stop-color=\\'rgba(255,235,167,1)\\' offset=\\'0.041667\\'/><stop stop-color=\\'rgba(255,229,133,1)\\' offset=\\'0.0625\\'/><stop stop-color=\\'rgba(255,224,98,1)\\' offset=\\'0.083333\\'/><stop stop-color=\\'rgba(203,196,53,1)\\' offset=\\'0.22656\\'/><stop stop-color=\\'rgba(178,182,31,1)\\' offset=\\'0.29818\\'/><stop stop-color=\\'rgba(152,168,9,1)\\' offset=\\'0.36979\\'/><stop stop-color=\\'rgba(122,137,7,1)\\' offset=\\'0.52734\\'/><stop stop-color=\\'rgba(92,106,5,1)\\' offset=\\'0.6849\\'/><stop stop-color=\\'rgba(63,75,2,1)\\' offset=\\'0.84245\\'/><stop stop-color=\\'rgba(33,45,0,1)\\' offset=\\'1\\'/></radialGradient></defs></svg>')", maskImage: `url('${imgChangeColor4}'), url('${imgChangeColor5}')` }} data-name="改变颜色 change color" />
+                    <div className="absolute inset-[0_0_-100%_0] mask-position-[0px_0px,_0px_0px]" data-node-id="I1:589;1:7" style={{ backgroundImage: "url('data:image/svg+xml;utf8,<svg viewBox=\\'0 0 1280 720\\' xmlns=\\'http://www.w3.org/2000/svg\\' preserveAspectRatio=\\'none\\'><rect x=\\'0\\' y=\\'0\\' height=\\'100%\\' width=\\'100%\\' fill=\\'url(%23grad)\\' opacity=\\'1\\'/><defs><radialGradient id=\\'grad\\' gradientUnits=\\'userSpaceOnUse\\' cx=\\'0\\' cy=\\'0\\' r=\\'10\\' gradientTransform=\\'matrix(5.1346e-15 -36 64 1.935e-13 640 360)\\'><stop stop-color=\\'rgba(255,247,237,1)\\' offset=\\'0\\'/><stop stop-color=\\'rgba(255,235,167,1)\\' offset=\\'0.041667\\'/><stop stop-color=\\'rgba(255,229,133,1)\\' offset=\\'0.0625\\'/><stop stop-color=\\'rgba(255,224,98,1)\\' offset=\\'0.083333\\'/><stop stop-color=\\'rgba(203,196,53,1)\\' offset=\\'0.22656\\'/><stop stop-color=\\'rgba(178,182,31,1)\\' offset=\\'0.29818\\'/><stop stop-color=\\'rgba(152,168,9,1)\\' offset=\\'0.36979\\'/><stop stop-color=\\'rgba(122,137,7,1)\\' offset=\\'0.52734\\'/><stop stop-color=\\'rgba(92,106,5,1)\\' offset=\\'0.6849\\'/><stop stop-color=\\'rgba(63,75,2,1)\\' offset=\\'0.84245\\'/><stop stop-color=\\'rgba(33,45,0,1)\\' offset=\\'1\\'/></radialGradient></defs></svg>')", maskImage: `url('${imgChangeColor4}'), url('${imgChangeColor5}')` }} data-name="改变颜色 change color" />
                   </div>
                 </div>
               </div>
@@ -406,73 +400,13 @@ export default function DeconstructPyramidPage() {
         />
       </div>
       <div className="absolute contents left-[252px] top-[2044.75px]" data-node-id="1:655">
-        <div className="absolute contents left-[252px] top-[2044.75px]" data-node-id="1:656">
-          <div className="absolute contents left-[260px] top-[2046.75px]" data-node-id="1:657">
-            <div className="absolute border border-[#9d774e] border-solid h-[128px] left-[260px] pointer-events-none rounded-[10px] top-[2046.75px] w-[415px]" data-node-id="1:658">
-              <div aria-hidden="true" className="absolute inset-0 rounded-[10px]">
-                <img alt="" className="absolute max-w-none object-cover rounded-[10px] size-full" src={imgRectangle28} />
-                <div className="absolute backdrop-blur-[19.367px] inset-0 rounded-[10px]" style={{ backgroundImage: "linear-gradient(95.64402715413657deg, rgba(122, 94, 80, 0.2) 0.16988%, rgba(255, 255, 255, 0.04) 100%)" }} />
-              </div>
-              <div className="absolute inset-[-1px] rounded-[inherit] shadow-[inset_0.815px_0.815px_3.262px_0px_rgba(255,255,255,0.3),inset_-0.815px_-0.815px_1.631px_0px_rgba(255,255,255,0.5)]" />
-            </div>
-            <div className="absolute h-[43px] left-[260px] pointer-events-none rounded-tl-[10px] rounded-tr-[10px] top-[2046.75px] w-[415px]" data-node-id="1:659">
-              <div aria-hidden="true" className="absolute backdrop-blur-[19.367px] bg-gradient-to-r from-[rgba(224,127,33,0.7)] inset-0 rounded-tl-[10px] rounded-tr-[10px] to-[#bcbcbc]" />
-              <div className="absolute inset-0 rounded-[inherit] shadow-[inset_0.815px_0.815px_3.262px_0px_rgba(255,255,255,0.3),inset_-0.815px_-0.815px_1.631px_0px_rgba(255,255,255,0.5)]" />
-            </div>
-            <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Alibaba_PuHuiTi_3.0:85_Bold'] justify-center leading-[0] left-[332.37px] not-italic text-[18px] text-center text-white top-[2068.25px] w-[71.866px]" data-node-id="1:660">
-              <p className="leading-[normal]">老铺黄金</p>
-            </div>
-            <div className="absolute h-[43px] left-[576.82px] top-[2046.75px] w-[98.183px]" data-node-id="1:661">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup16} />
-            </div>
-          </div>
-          <div className="absolute contents left-[260px] top-[2187.75px]" data-node-id="1:678">
-            <div className="absolute border border-[#9d774e] border-solid h-[128px] left-[260px] pointer-events-none rounded-[10px] top-[2187.75px] w-[415px]" data-node-id="1:679">
-              <div aria-hidden="true" className="absolute inset-0 rounded-[10px]">
-                <img alt="" className="absolute max-w-none object-cover rounded-[10px] size-full" src={imgRectangle29} />
-                <div className="absolute backdrop-blur-[19.367px] inset-0 rounded-[10px]" style={{ backgroundImage: "linear-gradient(95.64402715413657deg, rgba(122, 94, 80, 0.2) 0.16988%, rgba(255, 255, 255, 0.04) 100%)" }} />
-              </div>
-              <div className="absolute inset-[-1px] rounded-[inherit] shadow-[inset_0.815px_0.815px_3.262px_0px_rgba(255,255,255,0.3),inset_-0.815px_-0.815px_1.631px_0px_rgba(255,255,255,0.5)]" />
-            </div>
-            <div className="absolute h-[43px] left-[260px] pointer-events-none rounded-tl-[10px] rounded-tr-[10px] top-[2187.75px] w-[415px]" data-node-id="1:680">
-              <div aria-hidden="true" className="absolute backdrop-blur-[19.367px] bg-gradient-to-r from-[#7a5e50] inset-0 rounded-tl-[10px] rounded-tr-[10px] to-[rgba(122,150,172,0.2)]" />
-              <div className="absolute inset-0 rounded-[inherit] shadow-[inset_0.815px_0.815px_3.262px_0px_rgba(255,255,255,0.3),inset_-0.815px_-0.815px_1.631px_0px_rgba(255,255,255,0.5)]" />
-            </div>
-            <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Alibaba_PuHuiTi_3.0:85_Bold'] justify-center leading-[0] left-[341.48px] not-italic text-[18px] text-center text-white top-[2209.25px] w-[90.085px]" data-node-id="1:681">
-              <p className="leading-[normal]">比亚迪仰望</p>
-            </div>
-            <div className="absolute h-[43px] left-[576.82px] top-[2187.75px] w-[98.183px]" data-node-id="1:682">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup17} />
-            </div>
-          </div>
-          <div className="absolute contents left-[260px] top-[2329.75px]" data-node-id="1:699">
-            <div className="absolute border border-[#9d774e] border-solid h-[128px] left-[260px] pointer-events-none rounded-[10px] top-[2329.75px] w-[415px]" data-node-id="1:700">
-              <div aria-hidden="true" className="absolute inset-0 rounded-[10px]">
-                <img alt="" className="absolute max-w-none object-cover rounded-[10px] size-full" src={imgRectangle30} />
-                <div className="absolute backdrop-blur-[19.367px] inset-0 rounded-[10px]" style={{ backgroundImage: "linear-gradient(95.64402715413657deg, rgba(122, 94, 80, 0.2) 0.16988%, rgba(255, 255, 255, 0.04) 100%)" }} />
-              </div>
-              <div className="absolute inset-[-1px] rounded-[inherit] shadow-[inset_0.815px_0.815px_3.262px_0px_rgba(255,255,255,0.3),inset_-0.815px_-0.815px_1.631px_0px_rgba(255,255,255,0.5)]" />
-            </div>
-            <div className="absolute h-[43px] left-[260px] pointer-events-none rounded-tl-[10px] rounded-tr-[10px] top-[2329.75px] w-[415px]" data-node-id="1:701">
-              <img alt="" className="absolute backdrop-blur-[19.367px] inset-0 max-w-none object-cover rounded-tl-[10px] rounded-tr-[10px] size-full" src={imgRectangle32} />
-              <div className="absolute inset-0 rounded-[inherit] shadow-[inset_0.815px_0.815px_3.262px_0px_rgba(255,255,255,0.3),inset_-0.815px_-0.815px_1.631px_0px_rgba(255,255,255,0.5)]" />
-            </div>
-            <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Alibaba_PuHuiTi_3.0:85_Bold'] justify-center leading-[0] left-[296.44px] not-italic text-[18px] text-white top-[2351.25px] w-[78.951px]" data-node-id="1:702">
-              <p className="leading-[normal]">茅台1935</p>
-            </div>
-            <div className="absolute h-[43px] left-[576.82px] top-[2329.75px] w-[98.183px]" data-node-id="1:703">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup18} />
-            </div>
-          </div>
-          <div className="absolute border border-[#9d774e] border-solid h-[410px] left-[733px] pointer-events-none rounded-[10px] top-[2046.75px] w-[464px]" data-node-id="1:720">
-            <div aria-hidden="true" className="absolute backdrop-blur-[19.367px] inset-0 rounded-[10px]" style={{ backgroundImage: "linear-gradient(91.97569928082844deg, rgba(122, 94, 80, 0.2) 0.16988%, rgba(255, 255, 255, 0.04) 100%)" }} />
-            <div className="absolute inset-[-1px] rounded-[inherit] shadow-[inset_0.815px_0.815px_3.262px_0px_rgba(255,255,255,0.3),inset_-0.815px_-0.815px_1.631px_0px_rgba(255,255,255,0.5)]" />
-          </div>
-          <div className="absolute bg-gradient-to-b from-[#0c1116] h-[180px] left-[259px] to-[rgba(12,17,22,0)] top-[2044.75px] w-[418px]" data-node-id="1:721" />
-          <div className="absolute bg-gradient-to-b from-[rgba(12,17,22,0)] h-[178px] left-[252px] to-[#0c1116] top-[2282.75px] w-[433px]" data-node-id="1:722" />
-          <div className="absolute contents left-[786px] top-[2404.75px]" data-node-id="1:723">
-            <div className="absolute contents left-[786px] top-[2404.75px]" data-node-id="1:724">
-              <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Alibaba_PuHuiTi_3.0:55_Regular_L3'] justify-center leading-[0] left-[796px] not-italic text-[12px] text-white top-[2415.25px] whitespace-nowrap" data-node-id="1:725">
+        <div className="absolute border border-[#9d774e] border-solid h-[410px] left-[733px] pointer-events-none rounded-[10px] top-[2046.75px] w-[464px]" data-node-id="1:720">
+          <div aria-hidden="true" className="absolute backdrop-blur-[19.367px] inset-0 rounded-[10px]" style={{ backgroundImage: "linear-gradient(91.97569928082844deg, rgba(122, 94, 80, 0.2) 0.16988%, rgba(255, 255, 255, 0.04) 100%)" }} />
+          <div className="absolute inset-[-1px] rounded-[inherit] shadow-[inset_0.815px_0.815px_3.262px_0px_rgba(255,255,255,0.3),inset_-0.815px_-0.815px_1.631px_0px_rgba(255,255,255,0.5)]" />
+        </div>
+        <div className="absolute contents left-[786px] top-[2404.75px]" data-node-id="1:723">
+          <div className="absolute contents left-[786px] top-[2404.75px]" data-node-id="1:724">
+            <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Alibaba_PuHuiTi_3.0:55_Regular_L3'] justify-center leading-[0] left-[796px] not-italic text-[12px] text-white top-[2415.25px] whitespace-nowrap" data-node-id="1:725">
                 <p className="leading-[normal]">时代趋势</p>
               </div>
               <div className="absolute border border-[#9d774e] border-solid h-[22px] left-[786px] rounded-[10px] top-[2404.75px] w-[67px]" data-node-id="1:726" />
@@ -502,16 +436,13 @@ export default function DeconstructPyramidPage() {
               <div className="absolute border border-[#9d774e] border-solid h-[22px] left-[1078px] rounded-[10px] top-[2404.75px] w-[67px]" data-node-id="1:738" />
             </div>
           </div>
-        </div>
-        <div className="absolute left-[745px] size-[25px] top-[2236.75px]" data-node-id="1:739">
+        <div className="pointer-events-none absolute left-[643px] size-[25px] top-[2236.75px]" data-node-id="1:740">
           <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse13} />
         </div>
-        <div className="absolute left-[643px] size-[25px] top-[2236.75px]" data-node-id="1:740">
-          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse13} />
-        </div>
-        <div className="absolute h-[36.5px] left-[643px] top-[2222.75px] w-[131.558px]" data-node-id="1:741" data-name="Mask group">
+
+        {/* <div className="pointer-events-none absolute h-[36.5px] left-[643px] top-[2222.75px] w-[131.558px]" data-node-id="1:741" data-name="Mask group">
           <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgMaskGroup} />
-        </div>
+        </div> */}
         <div className="absolute contents left-[804px] top-[2110.75px]" data-node-id="1:744">
           <div className="absolute contents left-[838.2px] top-[2127.81px]" data-node-id="1:745">
             <div className="absolute h-[7.805px] left-[980.64px] top-[2255.61px] w-[10.244px]" data-node-id="1:747">
@@ -580,7 +511,7 @@ export default function DeconstructPyramidPage() {
           </div>
         </div>
       </div>
-      <div className="absolute contents h-[1158.799px] left-[599px] top-[1623px] w-[1485.209px]" data-node-id="1:784">
+      <div className="pointer-events-none absolute contents h-[1158.799px] left-[599px] top-[1623px] w-[1485.209px]" data-node-id="1:784">
         <div className="absolute flex h-[871.815px] items-center justify-center left-[650.41px] mix-blend-screen top-[1766.49px] w-[1382.388px]">
           <div className="flex-none rotate-[173.57deg] scale-y-54 skew-x-[-57.27deg]">
             <div className="h-[1316.015px] relative w-[364.251px]" data-node-id="1:785">
@@ -609,6 +540,7 @@ export default function DeconstructPyramidPage() {
           </div>
         </div>
       </div>
+      <CaseStudyCarousel className="absolute left-[260px] top-[2046.75px] z-50" />
     </div>
   );
 }
