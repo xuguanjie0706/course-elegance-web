@@ -4,7 +4,24 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { formatChatTimestamp, getMockAiResponse, MOCK_ANALYZE_DELAY_MS } from '@/lib/chat-mock'
 import { linesToStreamText } from '@/lib/format-ai-text'
 
-export type ChatStreamStatus = 'idle' | 'thinking' | 'streaming' | 'done'
+export const MAX_CHAT_TURNS = 10
+
+export type ChatTurnStatus = 'thinking' | 'streaming' | 'done'
+
+export type ChatTurn = {
+  id: string
+  question: string
+  userTime: string
+  aiTime: string
+  answer: string
+  status: ChatTurnStatus
+}
+
+export type ChatStreamStatus = 'idle' | ChatTurnStatus
+
+function createTurnId() {
+  return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
+}
 
 /** 逐字间隔：中文略慢，标点停顿更长 */
 function charDelay(ch: string, prev?: string): number {
@@ -17,34 +34,49 @@ function charDelay(ch: string, prev?: string): number {
 }
 
 export function useMockChatStream() {
-  const [question, setQuestion] = useState('')
-  const [userTime, setUserTime] = useState('')
-  const [aiTime, setAiTime] = useState('')
-  const [displayText, setDisplayText] = useState('')
-  const [status, setStatus] = useState<ChatStreamStatus>('idle')
+  const [turns, setTurns] = useState<ChatTurn[]>([])
 
-  const statusRef = useRef(status)
   const cancelRef = useRef<(() => void) | null>(null)
-  statusRef.current = status
+  const turnsRef = useRef(turns)
+  turnsRef.current = turns
 
   const cancelStream = useCallback(() => {
     cancelRef.current?.()
     cancelRef.current = null
   }, [])
 
+  const updateTurn = useCallback((id: string, patch: Partial<ChatTurn>) => {
+    setTurns((prev) => prev.map((turn) => (turn.id === id ? { ...turn, ...patch } : turn)))
+  }, [])
+
   const start = useCallback(
     (raw: string) => {
       const q = raw.trim()
-      if (!q || statusRef.current === 'thinking' || statusRef.current === 'streaming') return false
+      if (!q) return false
+
+      const currentTurns = turnsRef.current
+      const hasBusyTurn = currentTurns.some(
+        (turn) => turn.status === 'thinking' || turn.status === 'streaming',
+      )
+      if (hasBusyTurn) return false
+      if (currentTurns.length >= MAX_CHAT_TURNS) return false
 
       cancelStream()
+
+      const turnId = createTurnId()
       const fullText = linesToStreamText(getMockAiResponse(q))
 
-      setQuestion(q)
-      setUserTime(formatChatTimestamp())
-      setAiTime('')
-      setDisplayText('')
-      setStatus('thinking')
+      setTurns((prev) => [
+        ...prev,
+        {
+          id: turnId,
+          question: q,
+          userTime: formatChatTimestamp(),
+          aiTime: '',
+          answer: '',
+          status: 'thinking',
+        },
+      ])
 
       let cancelled = false
       const timeouts: number[] = []
@@ -61,18 +93,17 @@ export function useMockChatStream() {
 
       schedule(() => {
         if (cancelled) return
-        setStatus('streaming')
-        setAiTime(formatChatTimestamp())
+        updateTurn(turnId, { status: 'streaming', aiTime: formatChatTimestamp() })
 
         let index = 0
 
         const typeNext = () => {
           if (cancelled) return
           index += 1
-          setDisplayText(fullText.slice(0, index))
+          updateTurn(turnId, { answer: fullText.slice(0, index) })
 
           if (index >= fullText.length) {
-            setStatus('done')
+            updateTurn(turnId, { status: 'done' })
             cancelRef.current = null
             return
           }
@@ -82,7 +113,7 @@ export function useMockChatStream() {
         }
 
         if (fullText.length === 0) {
-          setStatus('done')
+          updateTurn(turnId, { status: 'done' })
           return
         }
 
@@ -91,21 +122,24 @@ export function useMockChatStream() {
 
       return true
     },
-    [cancelStream],
+    [cancelStream, updateTurn],
   )
 
   useEffect(() => () => cancelStream(), [cancelStream])
 
+  const lastTurn = turns[turns.length - 1]
+  const status: ChatStreamStatus = lastTurn?.status ?? 'idle'
   const isBusy = status === 'thinking' || status === 'streaming'
+  const remainingTurns = Math.max(0, MAX_CHAT_TURNS - turns.length)
+  const limitReached = turns.length >= MAX_CHAT_TURNS
 
   return {
-    question,
-    userTime,
-    aiTime,
-    displayText,
+    turns,
     status,
     isBusy,
     start,
-    hasConversation: status !== 'idle',
+    hasConversation: turns.length > 0,
+    remainingTurns,
+    limitReached,
   }
 }

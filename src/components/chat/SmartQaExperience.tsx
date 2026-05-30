@@ -1,79 +1,67 @@
 'use client'
 
 import { useState } from 'react'
+import ChatLandingPanel from '@/components/chat/ChatLandingPanel'
+import ChatPageShell from '@/components/chat/ChatPageShell'
 import DialogueScene from '@/components/chat/DialogueScene'
-import ChatInputBar from '@/components/chat/ChatInputBar'
-import ChatTopWave from '@/components/chat/ChatTopWave'
-import { CHAT_IMG_LOGO } from '@/lib/chat-assets'
+import { useAuth } from '@/context/AuthContext'
 import { useMockChatStream } from '@/hooks/useMockChatStream'
-
-const CHAT_MAIN_HEIGHT =
-  'calc(100svh - var(--site-header-height) - var(--site-footer-height))'
 
 export default function SmartQaExperience() {
   const [landingInput, setLandingInput] = useState('')
   const [dialogueInput, setDialogueInput] = useState('')
   const chat = useMockChatStream()
+  const { isLoggedIn, openLoginModal } = useAuth()
 
   const submitFromLanding = () => {
+    if (!isLoggedIn) {
+      openLoginModal()
+      return
+    }
     const q = landingInput.trim()
     if (!q) return
-    chat.start(q)
-    setLandingInput('')
+    if (chat.start(q)) setLandingInput('')
   }
 
   const submitFromDialogue = () => {
+    if (!isLoggedIn) {
+      openLoginModal()
+      return
+    }
+    if (chat.limitReached) return
     const q = dialogueInput.trim()
     if (!q) return
     if (chat.start(q)) setDialogueInput('')
   }
 
   const handleQuickPrompt = (prompt: string) => {
+    if (!isLoggedIn) {
+      openLoginModal()
+      return
+    }
+    if (chat.limitReached) return
     if (chat.start(prompt)) setDialogueInput('')
   }
 
-  if (chat.hasConversation) {
-    return (
-      <DialogueScene
-        userQuestion={chat.question}
-        userTime={chat.userTime}
-        aiTime={chat.aiTime}
-        displayText={chat.displayText}
-        status={chat.status}
-        inputValue={dialogueInput}
-        onInputChange={setDialogueInput}
-        onSubmit={submitFromDialogue}
-        onQuickPrompt={handleQuickPrompt}
-      />
-    )
-  }
-
-  const landingMinHeight = CHAT_MAIN_HEIGHT
-
   return (
-    <div
-      className="relative flex w-full max-w-[1440px] flex-col bg-[#0c1116]"
-      style={{ height: landingMinHeight, minHeight: landingMinHeight }}
-      data-name="menu2-智能问答"
-    >
-      <ChatTopWave variant="landing" />
-
-      <div className="relative z-10 flex h-full flex-col items-center justify-center px-6">
-        <div className="mb-8 text-[#cfaa83] text-[30px] text-weight-bold">
-         君智
-        </div>
-
-        <p className="mb-10 max-w-[271px] text-center text-[20px] leading-[30px] text-[#cfaa83]">
-          提出问题，获得完整研究
-        </p>
-
-        <ChatInputBar
-          className="relative h-[60px] w-full max-w-[825px]"
+    <ChatPageShell variant={chat.hasConversation ? 'dialogue' : 'landing'}>
+      {chat.hasConversation ? (
+        <DialogueScene
+          turns={chat.turns}
+          inputValue={dialogueInput}
+          onInputChange={setDialogueInput}
+          onSubmit={submitFromDialogue}
+          onQuickPrompt={handleQuickPrompt}
+          remainingTurns={chat.remainingTurns}
+          limitReached={chat.limitReached}
+        />
+      ) : (
+        <ChatLandingPanel
           value={landingInput}
           onChange={setLandingInput}
           onSubmit={submitFromLanding}
         />
-      </div>
-    </div>
+      )}
+    </ChatPageShell>
   )
 }

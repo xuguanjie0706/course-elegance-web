@@ -16,7 +16,7 @@ export default function FigmaPageLayout({
   return (
     <div className="flex min-h-svh flex-col bg-[#0c1116]">
       <SiteHeader />
-      <main className="relative -mt-[53px] mx-auto w-full max-w-[1440px] flex-1 pt-[53px]">
+      <main className="relative -mt-[53px] mx-auto flex min-h-0 w-full max-w-[1440px] flex-1 flex-col pt-[53px]">
         {children}
       </main>
       {showFooter && <SiteFooter />}

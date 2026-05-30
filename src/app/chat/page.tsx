@@ -6,7 +6,7 @@ import SmartQaExperience from '@/components/chat/SmartQaExperience'
  */
 export default function ChatPage() {
   return (
-    <FigmaPageLayout>
+    <FigmaPageLayout showFooter={false}>
       <SmartQaExperience />
     </FigmaPageLayout>
   )
