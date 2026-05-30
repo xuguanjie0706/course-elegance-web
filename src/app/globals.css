@@ -5,6 +5,7 @@
 :root {
   --site-header-height: 53px;
   --site-footer-height: 553px;
+  --chat-landing-overlap: 250px;
 }
 
 html {

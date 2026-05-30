@@ -1,0 +1,43 @@
+.personal-style-3col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px;
+  align-items: start;
+  width: 100%;
+}
+
+.personal-style-3col__main,
+.personal-style-3col__aside {
+  min-width: 0;
+}
+
+.personal-style-3col__label {
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, #ffeede, #b4885d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 30px;
+}
+
+.personal-style-3col__scroll {
+  width: 100%;
+}
+
+.personal-style-3col__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+@media (max-width: 900px) {
+  .personal-style-3col {
+    grid-template-columns: 1fr;
+  }
+
+  .personal-style-3col__aside {
+    align-items: center;
+  }
+}

@@ -35,7 +35,7 @@ function MessageHeader({
   avatarContain?: boolean
 }) {
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-3" >
       <div className="relative size-9 shrink-0 overflow-hidden rounded-[4px] bg-white">
         <img
           alt=""
@@ -93,23 +93,21 @@ function TurnBlock({ turn }: { turn: ChatTurn }) {
 
       <section className="animate-[fadeIn_0.5s_ease-out]">
         <MessageHeader name={AI_NAME} avatarSrc={imgAiAvatar} time={turn.aiTime} avatarContain />
-        <div
-          className="mt-3 pl-12"
-        >
+        <div className="mt-3 pl-12">
           <div
-            className="w-full max-w-[777px] rounded-t border border-b-0 border-[#9d774e] bg-gradient-to-br from-[rgba(122,94,80,0.2)] to-[rgba(255,255,255,0.04)]"
+            className="w-full max-w-[753px] overflow-hidden rounded border-x border-t border-b border-[#9d774e] bg-gradient-to-br from-[rgba(122,94,80,0.2)] to-[rgba(255,255,255,0.04)]"
           >
-          <div className="px-8 py-6">
-            {isThinking ? (
-              <ThinkingIndicator />
-            ) : (
-              <div className="whitespace-pre-wrap break-words text-sm leading-[30px] text-white">
-                {turn.answer}
-                <TypewriterCursor active={isStreaming} />
-              </div>
-            )}
+            <div className="px-8 py-6">
+              {isThinking ? (
+                <ThinkingIndicator />
+              ) : (
+                <div className="whitespace-pre-wrap break-words text-sm leading-[30px] text-white">
+                  {turn.answer}
+                  <TypewriterCursor active={isStreaming} />
+                </div>
+              )}
+            </div>
           </div>
-        </div>
         </div>
       </section>
     </div>
@@ -184,7 +182,7 @@ export default function DialogueScene({
         <div className="mx-auto flex min-h-0 w-full max-w-[825px] flex-1 basis-0 flex-col pt-[70px]">
           <div
             ref={scrollRef}
-            className="chat-dialogue-scroll min-h-0 flex-1 basis-0 overflow-x-hidden overflow-y-auto overscroll-contain pr-1"
+            className="chat-dialogue-scroll min-h-0 flex-1 basis-0 overflow-x-hidden overflow-y-auto overscroll-contain px-6 pr-8"
           >
             <div ref={contentRef} className="pb-4">
               {turns.map((turn) => (

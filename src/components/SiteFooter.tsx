@@ -16,9 +16,12 @@ const FOOTER_NAV = [
   { href: '/cooperation', label: '合作·联系' },
 ] as const
 
-export default function SiteFooter() {
+export default function SiteFooter({ className }: { className?: string }) {
   return (
-    <footer className="w-full overflow-x-clip bg-[#0c1116]" data-name="site-footer">
+    <footer
+      className={`w-full overflow-x-clip bg-[#0c1116] ${className ?? ''}`.trim()}
+      data-name="site-footer"
+    >
       <div className="relative mx-auto h-[553px] w-full max-w-[1440px]">
         {/* 波浪背景：限制在 1440 内，避免横向溢出 */}
         <div className="absolute inset-0 overflow-hidden mix-blend-screen opacity-40" aria-hidden>

@@ -1,6 +1,7 @@
 'use client'
 
 import LoginModal from '@/components/LoginModal'
+import LogoutModal from '@/components/LogoutModal'
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 
@@ -10,6 +11,9 @@ type AuthContextValue = {
   loginModalOpen: boolean
   openLoginModal: () => void
   closeLoginModal: () => void
+  logoutModalOpen: boolean
+  openLogoutModal: () => void
+  closeLogoutModal: () => void
   login: (phone: string) => void
   logout: () => void
 }
@@ -22,6 +26,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [userName, setUserName] = useState<string | null>(null)
   const [hydrated, setHydrated] = useState(false)
   const [loginModalOpen, setLoginModalOpen] = useState(false)
+  const [logoutModalOpen, setLogoutModalOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
@@ -40,6 +45,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const openLoginModal = useCallback(() => setLoginModalOpen(true), [])
   const closeLoginModal = useCallback(() => setLoginModalOpen(false), [])
+  const openLogoutModal = useCallback(() => setLogoutModalOpen(true), [])
+  const closeLogoutModal = useCallback(() => setLogoutModalOpen(false), [])
 
   const login = useCallback((phone: string) => {
     const name = phone.slice(-4).padStart(4, '0')
@@ -52,6 +59,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const logout = useCallback(() => {
     setUserName(null)
     sessionStorage.removeItem(STORAGE_KEY)
+    setLogoutModalOpen(false)
   }, [])
 
   const value = useMemo(
@@ -61,10 +69,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       loginModalOpen,
       openLoginModal,
       closeLoginModal,
+      logoutModalOpen,
+      openLogoutModal,
+      closeLogoutModal,
       login,
       logout,
     }),
-    [hydrated, userName, loginModalOpen, openLoginModal, closeLoginModal, login, logout],
+    [
+      hydrated,
+      userName,
+      loginModalOpen,
+      openLoginModal,
+      closeLoginModal,
+      logoutModalOpen,
+      openLogoutModal,
+      closeLogoutModal,
+      login,
+      logout,
+    ],
   )
 
   return (
@@ -72,7 +94,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       {children}
       {mounted &&
         createPortal(
-          <LoginModal open={loginModalOpen} onClose={closeLoginModal} onLogin={login} />,
+          <>
+            <LoginModal open={loginModalOpen} onClose={closeLoginModal} onLogin={login} />
+            <LogoutModal open={logoutModalOpen} onClose={closeLogoutModal} onConfirm={logout} />
+          </>,
           document.body,
         )}
     </AuthContext.Provider>

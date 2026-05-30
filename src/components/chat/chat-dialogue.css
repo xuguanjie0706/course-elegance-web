@@ -1,22 +1,26 @@
-/* 对话区滚动条：透明轨道，避免右侧出现深色遮挡条 */
+/* 对话区滚动条：与内容边框留出间距，轨道透明 */
 .chat-dialogue-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(157, 119, 78, 0.35) transparent;
+  scrollbar-color: rgba(157, 119, 78, 0.4) transparent;
 }
 
 .chat-dialogue-scroll::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 
 .chat-dialogue-scroll::-webkit-scrollbar-track {
   background: transparent;
+  margin-block: 4px;
 }
 
 .chat-dialogue-scroll::-webkit-scrollbar-thumb {
-  background: rgba(157, 119, 78, 0.35);
+  background: rgba(157, 119, 78, 0.4);
+  border: 3px solid transparent;
+  background-clip: padding-box;
   border-radius: 999px;
 }
 
 .chat-dialogue-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(157, 119, 78, 0.55);
+  background: rgba(157, 119, 78, 0.6);
+  background-clip: padding-box;
 }

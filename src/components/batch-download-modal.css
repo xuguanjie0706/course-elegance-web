@@ -1,0 +1,202 @@
+.batch-download-modal__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.batch-download-modal__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 920px;
+  padding: 20px 40px 24px;
+  border: 1px solid #9d774e;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.batch-download-modal__panel-bg {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  backdrop-filter: blur(16px);
+  background: linear-gradient(
+    92.67deg,
+    rgba(122, 94, 80, 0.4) 0.17%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+}
+
+.batch-download-modal__panel-inset {
+  pointer-events: none;
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow:
+    inset 0.672px 0.672px 2.687px rgba(255, 255, 255, 0.3),
+    inset -0.672px -0.672px 1.344px rgba(255, 255, 255, 0.5);
+}
+
+.batch-download-modal__close-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  justify-content: flex-end;
+}
+
+.batch-download-modal__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.batch-download-modal__close-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.batch-download-modal__body {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.batch-download-modal__gallery {
+  position: relative;
+  width: 100%;
+}
+
+.batch-download-modal__viewport-pad .masonry-scroll__viewport {
+  padding-bottom: 72px;
+}
+
+.batch-download-modal__card {
+  break-inside: avoid;
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  background: none;
+  transition: border-color 0.15s ease;
+}
+
+.batch-download-modal__card--sm {
+  height: 122px;
+}
+
+.batch-download-modal__card--md {
+  height: 182px;
+}
+
+.batch-download-modal__card--lg {
+  height: 212px;
+}
+
+.batch-download-modal__card--xl {
+  height: 303px;
+}
+
+.batch-download-modal__card--selected {
+  border-color: #ff7e00;
+}
+
+.batch-download-modal__card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.batch-download-modal__footer {
+  position: absolute;
+  right: 26px;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: linear-gradient(
+    to top,
+    #0c1116 0%,
+    rgba(12, 17, 22, 0.85) 55%,
+    rgba(12, 17, 22, 0.1) 100%
+  );
+  pointer-events: none;
+}
+
+.batch-download-modal__count {
+  color: #fff;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.batch-download-modal__hint {
+  margin-left: 6px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+}
+
+.batch-download-modal__error {
+  margin: 4px 0 0;
+  color: #ff9b7a;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.batch-download-modal__download-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 135px;
+  height: 45px;
+  padding: 10px 32px;
+  border: none;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    rgba(122, 94, 80, 1),
+    rgba(122, 150, 172, 0.2)
+  );
+  backdrop-filter: blur(19px);
+  box-shadow:
+    inset 0.815px 0.815px 3.262px rgba(255, 255, 255, 0.3),
+    inset -0.815px -0.815px 1.631px rgba(255, 255, 255, 0.5);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.batch-download-modal__download-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

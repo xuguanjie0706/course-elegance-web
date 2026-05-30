@@ -1,0 +1,52 @@
+.group-photo-swiper {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.group-photo-swiper__swiper {
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.group-photo-swiper__slide {
+  height: 300px;
+}
+
+.group-photo-swiper__slide .highlight-photo-card {
+  margin-bottom: 0;
+  height: 100%;
+}
+
+/* 横向胶囊分页：未选中短条，选中约 3 倍宽 */
+.group-photo-swiper__pagination {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.group-photo-swiper__dot {
+  flex-shrink: 0;
+  width: 12px;
+  height: 4px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #333333;
+  cursor: pointer;
+  transition:
+    width 0.25s ease,
+    background 0.25s ease;
+}
+
+.group-photo-swiper__dot[aria-selected='true'] {
+  width: 36px;
+  background: #999999;
+}

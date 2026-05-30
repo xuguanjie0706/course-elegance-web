@@ -1,0 +1,123 @@
+.highlight-photo-card {
+  break-inside: avoid;
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+  border: 1px solid #9d774e;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(8, 12, 16, 0.85);
+}
+
+.highlight-photo-card--sm {
+  height: 121px;
+}
+
+.highlight-photo-card--md {
+  height: 180px;
+}
+
+.highlight-photo-card--lg {
+  height: 210px;
+}
+
+.highlight-photo-card--xl {
+  height: 300px;
+}
+
+.highlight-photo-card__media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.highlight-photo-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.highlight-photo-card__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.highlight-photo-card:hover .highlight-photo-card__overlay,
+.highlight-photo-card:focus-within .highlight-photo-card__overlay {
+  opacity: 1;
+}
+
+.highlight-photo-card__zoom,
+.highlight-photo-card__dl {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.highlight-photo-card:hover .highlight-photo-card__zoom,
+.highlight-photo-card:hover .highlight-photo-card__dl,
+.highlight-photo-card:focus-within .highlight-photo-card__zoom,
+.highlight-photo-card:focus-within .highlight-photo-card__dl {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.highlight-photo-card__zoom {
+  left: 50%;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%, -50%);
+}
+
+.highlight-photo-card__dl {
+  left: 12px;
+  bottom: 12px;
+  width: 28px;
+  height: 28px;
+}
+
+.highlight-photo-card__icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.highlight-photo-card__tag {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 0;
+  padding: 6px 10px;
+  border-radius: 10px 0 10px 0;
+  background: linear-gradient(
+    90deg,
+    #7a5e50,
+    rgba(122, 150, 172, 0.2)
+  );
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  pointer-events: none;
+}
+
+.highlight-photo-card:hover .highlight-photo-card__tag,
+.highlight-photo-card:focus-within .highlight-photo-card__tag {
+  opacity: 1;
+}

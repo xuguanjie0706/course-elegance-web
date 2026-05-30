@@ -4,6 +4,7 @@ import { useState } from 'react'
 import ChatLandingPanel from '@/components/chat/ChatLandingPanel'
 import ChatPageShell from '@/components/chat/ChatPageShell'
 import DialogueScene from '@/components/chat/DialogueScene'
+import FigmaPageLayout from '@/components/FigmaPageLayout'
 import { useAuth } from '@/context/AuthContext'
 import { useMockChatStream } from '@/hooks/useMockChatStream'
 
@@ -44,24 +45,29 @@ export default function SmartQaExperience() {
   }
 
   return (
-    <ChatPageShell variant={chat.hasConversation ? 'dialogue' : 'landing'}>
-      {chat.hasConversation ? (
-        <DialogueScene
-          turns={chat.turns}
-          inputValue={dialogueInput}
-          onInputChange={setDialogueInput}
-          onSubmit={submitFromDialogue}
-          onQuickPrompt={handleQuickPrompt}
-          remainingTurns={chat.remainingTurns}
-          limitReached={chat.limitReached}
-        />
-      ) : (
-        <ChatLandingPanel
-          value={landingInput}
-          onChange={setLandingInput}
-          onSubmit={submitFromLanding}
-        />
-      )}
-    </ChatPageShell>
+    <FigmaPageLayout
+      showFooter={!chat.hasConversation}
+      footerClassName={!chat.hasConversation ? '-mt-[var(--chat-landing-overlap)] relative z-0' : undefined}
+    >
+      <ChatPageShell variant={chat.hasConversation ? 'dialogue' : 'landing'}>
+        {chat.hasConversation ? (
+          <DialogueScene
+            turns={chat.turns}
+            inputValue={dialogueInput}
+            onInputChange={setDialogueInput}
+            onSubmit={submitFromDialogue}
+            onQuickPrompt={handleQuickPrompt}
+            remainingTurns={chat.remainingTurns}
+            limitReached={chat.limitReached}
+          />
+        ) : (
+          <ChatLandingPanel
+            value={landingInput}
+            onChange={setLandingInput}
+            onSubmit={submitFromLanding}
+          />
+        )}
+      </ChatPageShell>
+    </FigmaPageLayout>
   )
 }

@@ -21,13 +21,15 @@ const NAV_ITEMS = [
 ] as const
 
 function isActive(pathname: string, href: string) {
-  if (href === '/') return pathname === '/'
+  if (href === '/') {
+    return pathname === '/'
+  }
   return pathname === href || pathname.startsWith(`${href}/`)
 }
 
 export default function SiteHeader() {
   const pathname = usePathname()
-  const { isLoggedIn, userName, openLoginModal, logout } = useAuth()
+  const { isLoggedIn, userName, openLoginModal, openLogoutModal } = useAuth()
   const [userMenuOpen, setUserMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -121,8 +123,8 @@ export default function SiteHeader() {
                 type="button"
                 className="w-full px-4 py-2 text-left text-[14px] text-white hover:bg-white/5"
                 onClick={() => {
-                  logout()
                   setUserMenuOpen(false)
+                  openLogoutModal()
                 }}
               >
                 退出登录

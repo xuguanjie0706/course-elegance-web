@@ -50,6 +50,7 @@ export default function ChatInputBar({
       onSubmit={handleSubmit}
       className={className || 'relative h-[60px] w-[825px]'}
       data-node-id="1:1405"
+     
     >
       <div className="absolute inset-0 rounded-[10px] border border-solid border-[#9d774e] bg-[rgba(255,255,255,0.1)]" />
 

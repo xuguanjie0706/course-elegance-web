@@ -1,14 +1,14 @@
 import FigmaPageLayout from '@/components/FigmaPageLayout'
-import CourseElegancePage from '@/components/figma/CourseElegancePage'
+import CourseHighlightsPage from '@/components/figma/CourseHighlightsPage'
 
 /**
- * Figma: menu3-课程风范
- * https://www.figma.com/design/TRudJIMNX6KYi9fQkT1vKf/Untitled?node-id=1-1473
+ * 首页：精彩掠影 / 荣誉勋章
+ * Figma: https://www.figma.com/design/TRudJIMNX6KYi9fQkT1vKf/Untitled?node-id=102-9008
  */
 export default function Home() {
   return (
     <FigmaPageLayout>
-      <CourseElegancePage />
+      <CourseHighlightsPage />
     </FigmaPageLayout>
   )
 }
