@@ -656,7 +656,8 @@ export default function Pyramid3D({
       const rect = cvs.getBoundingClientRect()
       const px = clientX - rect.left
       const py = clientY - rect.top
-      let best: { key: PyramidNodeKey; dist: number } | null = null
+      let bestKey: PyramidNodeKey | null = null
+      let bestDist = Infinity
 
       LABELS.forEach(({ key }) => {
         markers[key].getWorldPosition(proj)
@@ -665,12 +666,13 @@ export default function Pyramid3D({
         const sx = (proj.x * 0.5 + 0.5) * width
         const sy = (-proj.y * 0.5 + 0.5) * height
         const dist = Math.hypot(px - sx, py - sy)
-        if (dist <= PICK_RADIUS_PX && (!best || dist < best.dist)) {
-          best = { key, dist }
+        if (dist <= PICK_RADIUS_PX && dist < bestDist) {
+          bestDist = dist
+          bestKey = key
         }
       })
 
-      return best?.key ?? null
+      return bestKey
     }
 
     const beginDrag = () => {
@@ -940,7 +942,7 @@ export default function Pyramid3D({
     <div
       ref={wrapperRef}
       className={`relative mx-auto w-full touch-none ${
-        compact ? 'h-[170px] max-w-full' : 'h-[520px] max-w-[640px]'
+        compact ? 'h-[170px] max-w-full' : 'h-[600px] max-w-[640px]'
       }`}
     >
       <div ref={mountRef} className="absolute inset-0" />

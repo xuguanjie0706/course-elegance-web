@@ -107,7 +107,7 @@ export default function PyramidDetailPopup({
   }, [detail.key, isLoggedIn])
 
   useEffect(() => {
-    if (!answerRevealed) {
+    if (!answerRevealed || !isLoggedIn) {
       setShareVisible(false)
       return
     }
@@ -115,7 +115,7 @@ export default function PyramidDetailPopup({
       displayLines.length * ANSWER_LINE_DELAY_MS + ANSWER_FADE_MS * 0.35
     const timer = window.setTimeout(() => setShareVisible(true), delay)
     return () => window.clearTimeout(timer)
-  }, [answerRevealed, displayLines.length])
+  }, [answerRevealed, displayLines.length, isLoggedIn])
 
   const handleShare = async () => {
     const text = [detail.howQuestion, ...displayLines].join('\n')
@@ -212,7 +212,7 @@ export default function PyramidDetailPopup({
               </div>
             </div>
 
-            {answerRevealed ? (
+            {answerRevealed && isLoggedIn ? (
               <div
                 style={{
                   opacity: shareVisible ? 1 : 0,
@@ -224,12 +224,12 @@ export default function PyramidDetailPopup({
                   onClick={handleShare}
                 />
               </div>
-            ) : (
+            ) : !answerRevealed ? (
               <FindAnswerButton
                 label={detail.ctaLabel}
                 onClick={() => setAnswerRevealed(true)}
               />
-            )}
+            ) : null}
           </div>
         </div>
       </div>
