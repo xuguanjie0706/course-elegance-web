@@ -10,6 +10,7 @@ import {
   type PyramidCornerDetail,
 } from '@/lib/pyramid-corner-details'
 
+import PyramidShareModal from '@/components/deconstruct/PyramidShareModal'
 import './pyramid-detail-popup.css'
 
 /** Figma icon-white / hover (70:6968) */
@@ -95,6 +96,7 @@ export default function PyramidDetailPopup({
   const { isLoggedIn } = useAuth()
   const [answerRevealed, setAnswerRevealed] = useState(false)
   const [shareVisible, setShareVisible] = useState(false)
+  const [shareModalOpen, setShareModalOpen] = useState(false)
 
   const displayLines = useMemo(
     () => (isLoggedIn ? detail.answerLines : [PYRAMID_GUEST_ANSWER]),
@@ -104,6 +106,7 @@ export default function PyramidDetailPopup({
   useEffect(() => {
     setAnswerRevealed(false)
     setShareVisible(false)
+    setShareModalOpen(false)
   }, [detail.key, isLoggedIn])
 
   useEffect(() => {
@@ -117,25 +120,16 @@ export default function PyramidDetailPopup({
     return () => window.clearTimeout(timer)
   }, [answerRevealed, displayLines.length, isLoggedIn])
 
-  const handleShare = async () => {
-    const text = [detail.howQuestion, ...displayLines].join('\n')
-    const shareData = {
-      title: detail.label,
-      text,
-      url: typeof window !== 'undefined' ? window.location.href : '',
-    }
-    try {
-      if (navigator.share) {
-        await navigator.share(shareData)
-      } else if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text)
-      }
-    } catch {
-      /* user cancelled or unsupported */
-    }
+  const handleShare = () => {
+    setShareModalOpen(true)
   }
 
   return (
+    <>
+      <PyramidShareModal
+        open={shareModalOpen}
+        onClose={() => setShareModalOpen(false)}
+      />
     <div
       className={`relative w-[min(603px,calc(100vw-2rem))] shrink-0 ${className}`}
       data-node-id={answerRevealed ? '79:8010' : '79:7901'}
@@ -234,5 +228,6 @@ export default function PyramidDetailPopup({
         </div>
       </div>
     </div>
+    </>
   )
 }

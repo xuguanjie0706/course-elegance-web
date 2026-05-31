@@ -43,9 +43,25 @@ const LABELS = [
   { text: '商业模式', className: 'left-[85%] top-[91%]' },
 ] as const
 
-export default function PyramidWireframe() {
+type PyramidWireframeProps = {
+  variant?: 'default' | 'share'
+  highlightLabel?: string
+  className?: string
+}
+
+export default function PyramidWireframe({
+  variant = 'default',
+  highlightLabel,
+  className = '',
+}: PyramidWireframeProps) {
+  const isShare = variant === 'share'
+
   return (
-    <div className="relative mx-auto h-[460px] w-full max-w-[520px]">
+    <div
+      className={`relative mx-auto w-full ${
+        isShare ? 'h-[240px] max-w-[300px]' : 'h-[460px] max-w-[520px]'
+      } ${className}`}
+    >
       <div className="absolute bottom-[6%] left-[2.5%] h-[123px] w-[96%] mix-blend-hard-light">
         <div className="absolute inset-[-13%_-3%]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -140,14 +156,23 @@ export default function PyramidWireframe() {
         </div>
       </div>
 
-      {LABELS.map(({ text, className }) => (
-        <p
-          key={text}
-          className={`absolute bg-gradient-to-r from-[#ffeede] to-[#b4885d] bg-clip-text text-[19px] font-medium leading-normal text-transparent text-shadow-[0_3px_3px_rgba(0,0,0,0.25)] ${className}`}
-        >
-          {text}
-        </p>
-      ))}
+      {LABELS.map(({ text, className: labelClassName }) => {
+        const highlighted = highlightLabel === text
+        return (
+          <p
+            key={text}
+            className={`absolute bg-gradient-to-r from-[#ffeede] to-[#b4885d] bg-clip-text font-medium leading-normal text-transparent text-shadow-[0_3px_3px_rgba(0,0,0,0.25)] ${
+              isShare
+                ? highlighted
+                  ? 'text-[20px]'
+                  : 'text-[9px]'
+                : 'text-[19px]'
+            } ${labelClassName}`}
+          >
+            {text}
+          </p>
+        )
+      })}
     </div>
   )
 }

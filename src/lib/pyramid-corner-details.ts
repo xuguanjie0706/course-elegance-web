@@ -12,6 +12,8 @@ export type PyramidCornerDetail = {
   answerLines: string[]
   ctaLabel: string
   shareCtaLabel: string
+  /** 分享卡片上的「怎么找到…」标题（较详情弹窗更长） */
+  shareHowQuestion?: string
 }
 
 export const PYRAMID_BASE_CORNERS: PyramidBaseCornerKey[] = ['trend', 'essence', 'model']
@@ -26,6 +28,7 @@ export const PYRAMID_CORNER_DETAILS: Record<PyramidBaseCornerKey, PyramidCornerD
     whatQuestion: '什么是时代趋势？',
     definition: '宏观环境变化中，决定行业走向的关键力量',
     howQuestion: '怎么找到"时代趋势"？',
+    shareHowQuestion: '怎么找到企业应该抓住的"时代趋势"？',
     answerLines: [
       '不妨问自己：',
       '五年后的行业规则，是由技术重新定义，还是被政策重新划定？',
@@ -41,6 +44,7 @@ export const PYRAMID_CORNER_DETAILS: Record<PyramidBaseCornerKey, PyramidCornerD
     whatQuestion: '什么是需求本质？',
     definition: '用户真正购买的理由，而非表面功能',
     howQuestion: '怎么找到"需求本质"？',
+    shareHowQuestion: '怎么找到企业应该抓住的"需求本质"？',
     answerLines: [
       '不妨问自己：',
       '用户真正买单的，是功能，还是功能背后的那一种情绪或身份？',
@@ -56,6 +60,7 @@ export const PYRAMID_CORNER_DETAILS: Record<PyramidBaseCornerKey, PyramidCornerD
     whatQuestion: '什么是商业模式？',
     definition: '效率、规模及利润的发展空间',
     howQuestion: '怎么找到"商业模式"？',
+    shareHowQuestion: '怎么找到企业应该抓住的"商业模式"？',
     answerLines: [
       '不妨问自己：',
       '我们赚的每一分钱，是源于信息不对称，还是价值不对称？',

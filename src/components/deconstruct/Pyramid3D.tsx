@@ -165,7 +165,7 @@ export default function Pyramid3D({
       const measuredHeight = mount.clientHeight || 0
       return {
         width: measuredWidth || (compact ? 320 : 640),
-        height: measuredHeight || (compact ? 170 : showcase ? 400 : 520),
+        height: measuredHeight || (compact ? 170 : showcase ? 340 : 440),
       }
     }
 
@@ -197,11 +197,11 @@ export default function Pyramid3D({
     const H = BASE_R * Math.SQRT2
 
     if (showcase) {
-      camera.position.set(0, H * 0.28, 14.2)
-      camera.lookAt(0, H * 0.22, 0)
+      camera.position.set(0, H * 0.38, 14.6)
+      camera.lookAt(0, H * 0.4, 0)
     } else {
-      camera.position.set(0, H * 0.15, 14.2)
-      camera.lookAt(0, H * 0.12, 0)
+      camera.position.set(0, H * 0.36, 14.8)
+      camera.lookAt(0, H * 0.4, 0)
     }
     const ANG = -Math.PI / 2 // 让一个面朝向相机
 
@@ -214,7 +214,7 @@ export default function Pyramid3D({
     const APEX = new THREE.Vector3(0, H, 0)
 
     const G = new THREE.Group()
-    G.position.y = 0
+    G.position.y = compact ? 0 : showcase ? 0.25 : 0.35
     scene.add(G)
 
     const shaderUniforms: { time: { value: number } }[] = []
@@ -958,8 +958,8 @@ export default function Pyramid3D({
         compact
           ? 'h-[170px] max-w-full'
           : showcase
-            ? 'h-[400px] max-w-[640px] -mb-10'
-            : 'h-[520px] max-w-[640px]'
+            ? 'h-[340px] max-w-[640px] -mb-6'
+            : 'h-[440px] max-w-[640px]'
       }`}
     >
       <div
