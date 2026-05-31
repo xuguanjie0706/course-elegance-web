@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 
 import sliceImg2 from '@/assets/2.png'
-import sliceImg3 from '@/assets/3.png'
+import sliceImg3 from '@/assets/61.png'
 import { imgGroup2259 as BASE_IMAGE_SRC } from '@/assets/figma-assets'
 import {
   CORNER_TARGET_Y,
@@ -71,6 +71,44 @@ export interface Pyramid3DProps {
   compact?: boolean
   /** 是否允许滚轮缩放，默认 false（不拦截页面滚动） */
   enableZoom?: boolean
+  /** 动画结束后是否自动旋转；showcase 默认 true，其他场景默认 true */
+  autoSpin?: boolean
+  /** 相机 / 构图微调（首页 showcase 会与 DEFAULT_SHOWCASE_VIEW 合并） */
+  viewConfig?: Partial<PyramidViewConfig>
+}
+
+/** 首页三角锥视角参数 — 可在 StrategicHomePage 里覆盖任意字段手动微调 */
+export interface PyramidViewConfig {
+  /** 容器高度（px） */
+  height: number
+  /** 相机 Y = H × cameraY（需大于 lookAtY 才有俯视感） */
+  cameraY: number
+  /** 相机 Z 距离（越小锥体越大） */
+  cameraZ: number
+  /** 注视点 Y = H × lookAtY（通常低于 cameraY） */
+  lookAtY: number
+  /** 模型组 Y 偏移（负值下移，给顶部标签留空） */
+  groupOffsetY: number
+  /** 稳定态绕 Y 轴角度（弧度），0 ≈ 正面 */
+  rotationY: number
+  /** 动画结束后是否自转 */
+  autoSpin: boolean
+  /** 模型整体缩放 */
+  scale: number
+  /** 透视 FOV（越小锥体越大） */
+  fov: number
+}
+
+export const DEFAULT_SHOWCASE_VIEW: PyramidViewConfig = {
+  height: 400,
+  cameraY: 0.86,
+  cameraZ: 12.2,
+  lookAtY: 0.33,
+  groupOffsetY: -0.06,
+  rotationY: 0,
+  autoSpin: true,
+  scale: 1.05,
+  fov: 48,
 }
 
 const ROTATE_DURATION = 1.1
@@ -96,7 +134,17 @@ export default function Pyramid3D({
   showcase = false,
   compact = false,
   enableZoom = false,
+  autoSpin: autoSpinProp,
+  viewConfig,
 }: Pyramid3DProps) {
+  const showcaseView = showcase
+    ? {
+        ...DEFAULT_SHOWCASE_VIEW,
+        ...viewConfig,
+        ...(autoSpinProp !== undefined ? { autoSpin: autoSpinProp } : {}),
+      }
+    : null
+  const allowAutoSpin = autoSpinProp ?? showcaseView?.autoSpin ?? true
   const wrapperRef = useRef<HTMLDivElement>(null)
   const mountRef = useRef<HTMLDivElement>(null)
   const labelRefs = useRef<(HTMLSpanElement | null)[]>([])
@@ -168,7 +216,7 @@ export default function Pyramid3D({
       const measuredHeight = mount.clientHeight || 0
       return {
         width: measuredWidth || (compact ? 320 : 640),
-        height: measuredHeight || (compact ? 170 : showcase ? 340 : 440),
+        height: measuredHeight || (compact ? 170 : showcase ? showcaseView!.height : 440),
       }
     }
 
@@ -193,15 +241,20 @@ export default function Pyramid3D({
     const scene = new THREE.Scene()
     scene.fog = new THREE.FogExp2(0x05060f, 0.02)
 
-    const camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 300)
+    const camera = new THREE.PerspectiveCamera(
+      showcaseView?.fov ?? 46,
+      width / height,
+      0.1,
+      300,
+    )
     // ── 几何常量 ────────────────────────────────────────────
     const BASE_R = 4.2
     // 正四面体比例：底面与三个侧面均为正三角形，避免锥体过尖
     const H = BASE_R * Math.SQRT2
 
-    if (showcase) {
-      camera.position.set(0, H * 0.38, 14.6)
-      camera.lookAt(0, H * 0.4, 0)
+    if (showcaseView) {
+      camera.position.set(0, H * showcaseView.cameraY, showcaseView.cameraZ)
+      camera.lookAt(0, H * showcaseView.lookAtY, 0)
     } else {
       camera.position.set(0, H * 0.36, 14.8)
       camera.lookAt(0, H * 0.4, 0)
@@ -217,7 +270,13 @@ export default function Pyramid3D({
     const APEX = new THREE.Vector3(0, H, 0)
 
     const G = new THREE.Group()
-    G.position.y = compact ? 0 : showcase ? 0.25 : 0.35
+    if (showcaseView) {
+      G.position.y = showcaseView.groupOffsetY
+      G.rotation.y = showcaseView.rotationY
+      G.scale.setScalar(showcaseView.scale)
+    } else {
+      G.position.y = compact ? 0 : 0.35
+    }
     scene.add(G)
 
     const shaderUniforms: { time: { value: number } }[] = []
@@ -851,9 +910,9 @@ export default function Pyramid3D({
           rotateAnim.resolve()
           rotateAnim = null
         }
-      } else if (!userInterrupted) {
+      } else if (!userInterrupted && allowAutoSpin) {
         if (clock > T_ROTATE) G.rotation.y += 0.006
-      } else if (autoSpin && !isDragging) {
+      } else if (autoSpin && !isDragging && allowAutoSpin) {
         G.rotation.y += 0.006
       }
 
@@ -963,18 +1022,19 @@ export default function Pyramid3D({
       rotateToCornerRef.current = null
       resetSpinRef.current = null
     }
-  }, [compact, showcase, enableZoom])
+  }, [compact, showcase, enableZoom, autoSpinProp, viewConfig])
 
   return (
     <div
       ref={wrapperRef}
+      style={showcase ? { height: showcaseView!.height } : undefined}
       className={`relative mx-auto w-full ${
         showcase ? '' : 'touch-none'
       } ${
         compact
           ? 'h-[170px] max-w-full'
           : showcase
-            ? 'h-[340px] max-w-[640px] -mb-6'
+            ? 'max-w-[640px] -mb-4'
             : 'h-[440px] max-w-[640px]'
       }`}
     >

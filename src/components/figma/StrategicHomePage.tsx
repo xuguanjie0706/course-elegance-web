@@ -2,8 +2,9 @@
 
 import Link from 'next/link'
 
-import Pyramid3D from '@/components/deconstruct/Pyramid3D'
-import { imgBg1, imgVector3_cdd8788b as imgVector3, imgVector2_808badba as imgVector2, imgVector4 } from '@/assets/figma-assets'
+import Pyramid3D, { DEFAULT_SHOWCASE_VIEW } from '@/components/deconstruct/Pyramid3D'
+import homeBg from '@/assets/home.png'
+import { imgVector3_cdd8788b as imgVector3, imgVector2_808badba as imgVector2, imgVector4 } from '@/assets/figma-assets'
 
 function ExplorePyramidButton({ className }: { className?: string }) {
   return (
@@ -82,7 +83,7 @@ export default function StrategicHomePage() {
         aria-hidden
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img alt="" className="size-full object-cover object-top" src={imgBg1} />
+        <img alt="" className="size-full object-cover object-top" src={homeBg.src} />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0c1116]/30 via-transparent to-[#0c1116]/80]" />
       </div>
 
@@ -100,7 +101,22 @@ export default function StrategicHomePage() {
           </div>
 
           <div className="-mt-2 flex w-full flex-col items-center gap-1">
-            <Pyramid3D showcase />
+            <Pyramid3D
+              showcase
+              autoSpin
+              viewConfig={{
+                ...DEFAULT_SHOWCASE_VIEW,
+                // 手动微调示例（取消注释即可）：
+                // autoSpin: false,     // 关闭自动旋转
+                // cameraY: 0.9,        // 越大越俯视（须 > lookAtY）
+                // lookAtY: 0.33,       // 注视高度，越小越俯视
+                // cameraZ: 11.0,       // 越小锥体越大
+                // scale: 1.15,         // 整体放大
+                // groupOffsetY: -0.15, // 负值下移，顶部留白
+                // rotationY: 0,        // 弧度，0 ≈ 正面
+                // height: 420,         // 容器高度 px
+              }}
+            />
             <ExplorePyramidButton className="relative -mt-3 flex h-[45px] w-[135px] items-center justify-center rounded-[4px] px-8 py-2.5" />
           </div>
         </div>

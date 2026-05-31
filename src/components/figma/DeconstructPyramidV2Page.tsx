@@ -1,7 +1,6 @@
 'use client'
 
-import Link from 'next/link'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 
 import CaseStudyRow from '@/components/deconstruct/CaseStudyRow'
 import DeconstructBackground from '@/components/deconstruct/DeconstructBackground'
@@ -9,7 +8,12 @@ import Pyramid3D from '@/components/deconstruct/Pyramid3D'
 import PyramidDetailPopup from '@/components/deconstruct/PyramidDetailPopup'
 import PlayingCardFlip from '@/components/PlayingCardFlip'
 import SectionTitleOrnament from '@/components/SectionTitleOrnament'
-import { PLAYING_CARDS_LEGACY } from '@/lib/deconstruct-pyramid-mock'
+import {
+  buildExploreMoreBatch,
+  EXPLORE_MORE_BATCH_SIZE,
+  PLAYING_CARDS_LEGACY,
+  playingCardsContainerHeight,
+} from '@/lib/deconstruct-pyramid-mock'
 import {
   PYRAMID_CORNER_DETAILS,
   type PyramidBaseCornerKey,
@@ -34,11 +38,11 @@ function SectionHeader({
   )
 }
 
-function ExploreMoreButton() {
+function ExploreMoreButton({ onClick }: { onClick: () => void }) {
   return (
-    <Link href="/course-elegance" className="deconstruct-explore-btn">
+    <button type="button" className="deconstruct-explore-btn" onClick={onClick}>
       探索更多
-    </Link>
+    </button>
   )
 }
 
@@ -53,6 +57,15 @@ export default function DeconstructPyramidV2Page() {
     null,
   )
   const [stageActive, setStageActive] = useState(false)
+  const [extraBatches, setExtraBatches] = useState(0)
+
+  const extraCards = useMemo(
+    () =>
+      Array.from({ length: extraBatches }, (_, batchIndex) =>
+        buildExploreMoreBatch(batchIndex),
+      ).flat(),
+    [extraBatches],
+  )
 
   const handleBaseCornerSelect = (key: PyramidBaseCornerKey | null) => {
     if (key === null) {
@@ -104,13 +117,37 @@ export default function DeconstructPyramidV2Page() {
           title="驾驭战略品"
           subtitle="将理论转化为肌肉记忆——从“知道三角锥”到“用它打赢下一场仗”"
         />
-        <div className="deconstruct-cards-legacy">
+        <div
+          className="deconstruct-cards-legacy"
+          style={{ height: playingCardsContainerHeight(extraBatches) }}
+        >
           {PLAYING_CARDS_LEGACY.map((card) => (
             <PlayingCardFlip key={card.id} card={card} layout="row" />
           ))}
+          {extraCards.map((card, index) => {
+            const slot = index % EXPLORE_MORE_BATCH_SIZE
+            const isLatestBatch =
+              index >= (extraBatches - 1) * EXPLORE_MORE_BATCH_SIZE
+
+            return (
+              <PlayingCardFlip
+                key={card.id}
+                card={card}
+                layout="row"
+                className={
+                  isLatestBatch
+                    ? 'deconstruct-cards-legacy__card--more'
+                    : undefined
+                }
+                revealDelayMs={isLatestBatch ? slot * 50 : undefined}
+              />
+            )
+          })}
         </div>
         <div className="mt-10 flex justify-center">
-          <ExploreMoreButton />
+          <ExploreMoreButton
+            onClick={() => setExtraBatches((count) => count + 1)}
+          />
         </div>
       </section>
 

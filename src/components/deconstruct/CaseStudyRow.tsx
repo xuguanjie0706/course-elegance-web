@@ -1,18 +1,22 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import Pyramid3D from '@/components/deconstruct/Pyramid3D'
 import { imgMask, imgByd, imgLaopuMask, imgLaopu, imgMoutai } from '@/assets/figma-assets'
-
-const TAGS = ['时代趋势', '需求本质', '商业模式', '战略中轴', '战略课题'] as const
+import {
+  CASE_STUDY_TAGS,
+  CASE_STUDY_TAG_INSIGHTS,
+  type CaseStudyId,
+  type CaseStudyTag,
+} from '@/lib/case-study-mock'
 
 const EXPANDED_WIDTH = 509
 const COLLAPSED_WIDTH = 245
 const CARD_HEIGHT = 356
 
 type CaseStudy = {
-  id: string
+  id: CaseStudyId
   title: string
   gradient: string
   headerImage: string
@@ -55,6 +59,48 @@ const CASES: CaseStudy[] = [
     overlayImage: imgMoutai,
   },
 ]
+
+function CaseStudyTagPanel({ caseId }: { caseId: CaseStudyId }) {
+  const [activeTag, setActiveTag] = useState<CaseStudyTag>(CASE_STUDY_TAGS[0])
+  const insights = CASE_STUDY_TAG_INSIGHTS[caseId]
+
+  useEffect(() => {
+    setActiveTag(CASE_STUDY_TAGS[0])
+  }, [caseId])
+
+  return (
+    <div className="case-study-tag-panel flex w-full flex-col items-center gap-3 px-4">
+      <p className="case-study-tag-panel__insight min-h-[22px] text-center text-[14px] leading-normal">
+        {insights[activeTag]}
+      </p>
+      <div
+        className="flex flex-wrap justify-center gap-2.5"
+        role="tablist"
+        aria-label="案例剖析维度"
+      >
+        {CASE_STUDY_TAGS.map((tag) => {
+          const selected = tag === activeTag
+          return (
+            <button
+              key={tag}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              className={
+                selected
+                  ? 'case-study-tag-panel__btn case-study-tag-panel__btn--active'
+                  : 'case-study-tag-panel__btn'
+              }
+              onClick={() => setActiveTag(tag)}
+            >
+              {tag}
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
 
 function GlassPanel({
   children,
@@ -174,15 +220,8 @@ function CaseStudyCard({
             {expanded && <Pyramid3D compact />}
           </div>
 
-          <div className="flex shrink-0 flex-wrap justify-center gap-2.5 px-4 pb-6 pt-2">
-            {TAGS.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full border border-[#9d774e] px-2.5 py-1 text-[12px] text-white"
-              >
-                {tag}
-              </span>
-            ))}
+          <div className="shrink-0 pb-6 pt-2">
+            <CaseStudyTagPanel caseId={item.id} />
           </div>
         </div>
       </GlassPanel>

@@ -16,6 +16,8 @@ type PlayingCardFlipProps = {
   card: PlayingCardData & { left?: number }
   className?: string
   layout?: PlayingCardLayout
+  /** 探索更多等新卡片入场动画延迟（ms） */
+  revealDelayMs?: number
 }
 
 const OUTER_BORDER_GRADIENT =
@@ -120,28 +122,41 @@ export default function PlayingCardFlip({
   card,
   className,
   layout = 'page',
+  revealDelayMs,
 }: PlayingCardFlipProps) {
   const [flipped, setFlipped] = useState(false)
   const suitSymbol = SUIT_SYMBOL[card.suit]
   const positioned = card.left != null
   const inRow = positioned && layout === 'row'
 
-  const positionClass = inRow
-    ? ' absolute top-0'
-    : positioned
-      ? ' absolute top-[1270.75px]'
-      : ''
+  const legacyTop = 'top' in card && typeof card.top === 'number' ? card.top : undefined
+
+  const positionClass = positioned
+    ? inRow
+      ? legacyTop != null
+        ? ' absolute'
+        : ' absolute top-0'
+      : ' absolute top-[1270.75px]'
+    : ''
 
   const positionStyle =
     positioned && card.left != null
-      ? { left: inRow ? card.left - LEGACY_CARD_ROW_ORIGIN : card.left }
+      ? {
+          left: inRow ? card.left - LEGACY_CARD_ROW_ORIGIN : card.left,
+          ...(legacyTop != null ? { top: legacyTop } : {}),
+        }
       : undefined
 
   return (
     <button
       type="button"
       className={`playing-card-flip${positionClass}${className ? ` ${className}` : ''}`}
-      style={positionStyle}
+      style={{
+        ...positionStyle,
+        ...(revealDelayMs != null
+          ? { animationDelay: `${revealDelayMs}ms` }
+          : {}),
+      }}
       onClick={() => setFlipped((prev) => !prev)}
       aria-label={`${card.titleLine1}${card.titleLine2}，点击${flipped ? '翻回' : '查看'}卡片详情`}
       aria-pressed={flipped}

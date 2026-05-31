@@ -9,10 +9,10 @@ export const SITE_FOOTER_HEIGHT = 553
 
 
 const FOOTER_NAV = [
-  { href: '/deconstruct-pyramid-v2', label: '结构·三角锥' },
-  { href: '/chat', label: '智囊·问答' },
-  { href: '/highlights', label: '课程·风范' },
-  { href: '/cooperation', label: '合作·联系' },
+  // { href: '/deconstruct-pyramid-v2', label: '结构·三角锥' },
+  // { href: '/chat', label: '智囊·问答' },
+  // { href: '/highlights', label: '课程·风范' },
+  // { href: '/cooperation', label: '合作·联系' },
 ] as const
 
 export default function SiteFooter({ className }: { className?: string }) {
