@@ -8,17 +8,7 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 import 'swiper/css'
 import 'swiper/css/effect-coverflow'
 import './mentor-carousel.css'
-
-const imgMentorCardArrowLeft =
-  'https://www.figma.com/api/mcp/asset/c8087ad3-e4d4-43b9-ab6a-fc721eeca992'
-const imgMentorCardArrowRight =
-  'https://www.figma.com/api/mcp/asset/ae72ebd6-7c6a-4ab8-bdd6-d35906a57344'
-const imgWangQuan =
-  'https://www.figma.com/api/mcp/asset/b18bcb6a-79ca-4b74-a5f8-36ebe16d9d6d'
-const imgFengYi =
-  'https://www.figma.com/api/mcp/asset/275448fd-0e78-4fbd-8e10-14c6e4a80c41'
-const imgLiSiYi =
-  'https://www.figma.com/api/mcp/asset/66d92e3e-5f21-4cdd-b3bc-58f725a6b38b'
+import { imgMentorCardArrowLeft, imgMentorCardArrowRight, imgWangQuan, imgFengYi, imgLiSiYi } from '@/assets/figma-assets'
 
 type Mentor = {
   name: string

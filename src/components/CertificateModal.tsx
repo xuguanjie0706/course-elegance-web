@@ -4,15 +4,7 @@ import { useCallback, useEffect } from 'react'
 
 import '@/components/certificate-modal.css'
 import { CERTIFICATES, type CertificateItem } from '@/lib/course-highlights-mock'
-
-const imgClose =
-  'https://www.figma.com/api/mcp/asset/1a579e03-3e5e-4dab-89a8-fa500598a994'
-const imgArrowPrev =
-  'https://www.figma.com/api/mcp/asset/fa543b3b-2cfe-4322-a765-6649c123cc79'
-const imgArrowNext =
-  'https://www.figma.com/api/mcp/asset/adf28159-0a9c-4cfb-b6b1-5c581cc8e345'
-const imgShare =
-  'https://www.figma.com/api/mcp/asset/535239be-c2b1-4e98-a964-3dea8dc08b37'
+import { imgClose, imgArrowPrev, imgArrowNext, imgShare } from '@/assets/figma-assets'
 
 type CertificateModalProps = {
   open: boolean

@@ -2,16 +2,12 @@
 
 import Link from 'next/link'
 
-import Pyramid3D from '@/components/deconstruct/Pyramid3D'
+import Pyramid3D, { DEFAULT_SHOWCASE_VIEW } from '@/components/deconstruct/Pyramid3D'
+import HomeTrustBadges from '@/components/figma/HomeTrustBadges'
+import homeBg from '@/assets/home.png'
+import { imgVector3_cdd8788b as imgVector3, imgVector2_808badba as imgVector2, imgVector4 } from '@/assets/figma-assets'
 
-const imgBg1 =
-  'https://www.figma.com/api/mcp/asset/136c9c59-2cfc-43b5-ae17-f7ec18d58e7d'
-const imgVector3 =
-  'https://www.figma.com/api/mcp/asset/cdd8788b-62ed-4e59-82e3-bd737877887d'
-const imgVector2 =
-  'https://www.figma.com/api/mcp/asset/808badba-3dcf-469e-8805-04724c422932'
-const imgVector4 =
-  'https://www.figma.com/api/mcp/asset/3c22f134-7722-48e8-b7c4-3b967516018f'
+const PAGE_HEIGHT = 'min-h-[calc(100svh-var(--site-header-height))] h-[calc(100svh-var(--site-header-height))]'
 
 function ExplorePyramidButton({ className }: { className?: string }) {
   return (
@@ -84,33 +80,66 @@ function DecorativeLightRays() {
  */
 export default function StrategicHomePage() {
   return (
-    <div className="relative isolate w-full overflow-x-clip pb-10" data-name="strategic-home">
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[min(720px,100%)] opacity-90"
-        aria-hidden
+    <div
+      className={`relative isolate w-full snap-y snap-mandatory overflow-x-clip overflow-y-auto overscroll-y-contain scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${PAGE_HEIGHT}`}
+      data-name="strategic-home"
+    >
+      <section
+        className={`relative flex snap-start snap-always flex-col items-center justify-center overflow-hidden ${PAGE_HEIGHT}`}
+        data-name="strategic-home-hero"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img alt="" className="size-full object-cover object-top" src={imgBg1} />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0c1116]/30 via-transparent to-[#0c1116]/80]" />
-      </div>
+        <div className="pointer-events-none absolute inset-0 z-0 opacity-90" aria-hidden>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img alt="" className="size-full object-cover object-top" src={homeBg.src} />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0c1116]/30 via-transparent to-[#0c1116]/80]" />
+        </div>
 
-      <DecorativeLightRays />
+        <DecorativeLightRays />
 
-      <section className="relative z-10 mx-auto flex w-full max-w-[666px] flex-col items-center px-4 pt-10">
-        <div className="flex w-full flex-col items-center gap-8">
-          <div className="relative flex w-full flex-col items-center gap-1">
-            <p className="bg-gradient-to-r from-[#ffeede] to-[#b4885d] bg-clip-text text-center text-[40px] leading-normal text-transparent">
-              重新定义产品
-            </p>
-            <h1 className="bg-gradient-to-r from-[#ffeede] to-[#b4885d] bg-clip-text text-center text-[60px] font-bold leading-normal text-transparent">
-              三角锥·战略制高点
-            </h1>
+        <div className="relative z-10 mx-auto flex w-full max-w-[666px] flex-col items-center px-4">
+          <div className="flex w-full flex-col items-center gap-8">
+            <div className="relative flex w-full flex-col items-center gap-1">
+              <p className="bg-gradient-to-r from-[#ffeede] to-[#b4885d] bg-clip-text text-center text-[40px] leading-normal text-transparent">
+                重新定义产品
+              </p>
+              <h1 className="bg-gradient-to-r from-[#ffeede] to-[#b4885d] bg-clip-text text-center text-[60px] font-bold leading-normal text-transparent">
+                三角锥·战略制高点
+              </h1>
+            </div>
+
+            <div className="-mt-2 flex w-full flex-col items-center gap-1">
+              <Pyramid3D
+                showcase
+                autoSpin
+                viewConfig={{
+                  ...DEFAULT_SHOWCASE_VIEW,
+                  // 手动微调示例（取消注释即可）：
+                  // autoSpin: false,     // 关闭自动旋转
+                  // cameraY: 0.9,        // 越大越俯视（须 > lookAtY）
+                  // lookAtY: 0.33,       // 注视高度，越小越俯视
+                  // cameraZ: 11.0,       // 越小锥体越大
+                  // scale: 1.15,         // 整体放大
+                  // groupOffsetY: 0.12,   // 正值上移，底部地盘完整露出
+                  // rotationY: 0,        // 弧度，0 ≈ 正面
+                  // height: 420,         // 容器高度 px
+                }}
+              />
+              <ExplorePyramidButton className="relative -mt-3 flex h-[45px] w-[135px] items-center justify-center rounded-[4px] px-8 py-2.5" />
+            </div>
           </div>
+        </div>
+      </section>
 
-          <div className="-mt-2 flex w-full flex-col items-center gap-1">
-            <Pyramid3D showcase />
-            <ExplorePyramidButton className="relative -mt-3 flex h-[45px] w-[135px] items-center justify-center rounded-[4px] px-8 py-2.5" />
-          </div>
+      <section
+        className={`relative flex snap-start snap-always flex-col items-center justify-center ${PAGE_HEIGHT}`}
+        data-name="strategic-home-trust"
+      >
+        <div
+          className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-[#0c1116] via-[#101820] to-[#0c1116]"
+          aria-hidden
+        />
+        <div className="relative z-10 mx-auto w-full max-w-[940px] px-4">
+          <HomeTrustBadges />
         </div>
       </section>
     </div>

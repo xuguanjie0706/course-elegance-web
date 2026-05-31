@@ -4,21 +4,8 @@ import FaqAccordion from '@/components/FaqAccordion'
 import SectionTitleOrnament from '@/components/SectionTitleOrnament'
 import imgCourseBattle from '@/assets/5.png'
 import imgCourseStrategic from '@/assets/6.png'
+import { imgGroup15_bdd56929 as imgGroup15, imgPolygon5_a1c9aff4 as imgPolygon5, imgVector3_9d957ef2 as imgVector3, imgVector2_596aaba9 as imgVector2, imgVector4_d326ed44 as imgVector4, imgLine5_fed68e41 as imgLine5, imgVector5_80640101 as imgVector5, imgVector6_83c839c8 as imgVector6, imgRectangle68, imgGroup, imgVector7, imgVector8, imgEllipse9, imgEllipse10_d51107c5 as imgEllipse10 } from '@/assets/figma-assets'
 
-const imgGroup15 = "https://www.figma.com/api/mcp/asset/bdd56929-762e-4d5d-87f6-d6d920737887";
-const imgPolygon5 = "https://www.figma.com/api/mcp/asset/a1c9aff4-7e5e-401b-b62d-cf1bbb636247";
-const imgVector3 = "https://www.figma.com/api/mcp/asset/9d957ef2-980b-48cc-8beb-c3269ba67b98";
-const imgVector2 = "https://www.figma.com/api/mcp/asset/596aaba9-b01b-4843-8c01-676a8b172270";
-const imgVector4 = "https://www.figma.com/api/mcp/asset/d326ed44-8ef4-4013-872c-e09e800f7f84";
-const imgLine5 = "https://www.figma.com/api/mcp/asset/fed68e41-edea-4d01-ab47-8d363e9f2ccb";
-const imgVector5 = "https://www.figma.com/api/mcp/asset/80640101-2566-498b-a3a6-145d2fe488ad";
-const imgVector6 = "https://www.figma.com/api/mcp/asset/83c839c8-2fed-466e-992b-5a4605012d7b";
-const imgRectangle68 = "https://www.figma.com/api/mcp/asset/5732af1d-980c-4d29-a882-4a874101921a";
-const imgGroup = "https://www.figma.com/api/mcp/asset/6c4ad8ce-2e5c-4cae-b6c6-75ce16fab5c3";
-const imgVector7 = "https://www.figma.com/api/mcp/asset/25102bda-e39e-4850-b13d-91567556170a";
-const imgVector8 = "https://www.figma.com/api/mcp/asset/1d39be78-cbe2-4922-94f8-b9c296bc2193";
-const imgEllipse9 = "https://www.figma.com/api/mcp/asset/2aa5fe99-9004-40e8-ae5c-44763820dcb7";
-const imgEllipse10 = "https://www.figma.com/api/mcp/asset/d51107c5-81f5-4073-b945-ac6e1bbd4f61";
 
 function CourseRowBackground({
   src,

@@ -3,53 +3,8 @@
 import MentorCarousel from '@/components/MentorCarousel'
 import PhotoGallerySection from '@/components/PhotoGallerySection'
 import SectionTitleOrnament from '@/components/SectionTitleOrnament'
+import { img202605260524141, imgImage141, imgLayer11, imgEllipse12_c0e50a75 as imgEllipse12, imgEllipse16, img1765582651, imgPolygon5_8864497a as imgPolygon5, imgVector3_a0d528cb as imgVector3, imgVector2_916f7acd as imgVector2, imgVector4_88cf2f62 as imgVector4, imgEllipse20_f6e2cf06 as imgEllipse20, imgEllipse21_6497f0f3 as imgEllipse21, imgEllipse22_d04cf3a7 as imgEllipse22, imgEllipse23, imgVector, imgVector1_8dd11784 as imgVector1, imgEllipse9_7d65979c as imgEllipse9, imgEllipse10_80d81a7b as imgEllipse10, imgGroup2328, imgEllipse5_a656ac7b as imgEllipse5, imgEllipse11, imgEllipse6_3b568c25 as imgEllipse6, imgEllipse8_551a00c1 as imgEllipse8, imgEllipse7, imgEllipse13, imgEllipse14, imgEllipse15, imgVector5, imgVector6, imgVector7_3a72a0db as imgVector7, imgVector8_ef8e0c7f as imgVector8, imgVector9, imgVector10, imgVector11, imgVector12, imgSubtract, imgRectangle3, imgVector23, imgVector24, imgVector25, imgSubtract1, imgSubtract2, imgSubtract3, imgSubtract4, imgSubtract5, imgSubtract6 } from '@/assets/figma-assets'
 
-const img202605260524141 = "https://www.figma.com/api/mcp/asset/f6b7884a-7fa4-4894-b72c-a519155346aa";
-const imgImage141 = "https://www.figma.com/api/mcp/asset/534ce254-7a87-4011-ae58-28029b670d62";
-const imgLayer11 = "https://www.figma.com/api/mcp/asset/78b2cbf2-497e-42e9-bab0-f92e42f184fd";
-const imgEllipse12 = "https://www.figma.com/api/mcp/asset/c0e50a75-086d-4a5a-901e-2f1f32a62b14";
-const imgEllipse16 = "https://www.figma.com/api/mcp/asset/2d742528-0b52-4def-9d78-eab5ce59319d";
-const img1765582651 = "https://www.figma.com/api/mcp/asset/bba60469-cdc3-4c2d-9f43-0d8cb9a5915f";
-const imgPolygon5 = "https://www.figma.com/api/mcp/asset/8864497a-cda2-4721-936e-fde6b60a53da";
-const imgVector3 = "https://www.figma.com/api/mcp/asset/a0d528cb-eca0-4ea5-9c03-322c05354031";
-const imgVector2 = "https://www.figma.com/api/mcp/asset/916f7acd-9593-4812-af12-fa2667bacbea";
-const imgVector4 = "https://www.figma.com/api/mcp/asset/88cf2f62-dee7-4bf3-9c86-673960c26938";
-const imgEllipse20 = "https://www.figma.com/api/mcp/asset/f6e2cf06-ebe8-4246-8a1d-eb450e7465ae";
-const imgEllipse21 = "https://www.figma.com/api/mcp/asset/6497f0f3-6d4d-4846-befc-21a1727ce122";
-const imgEllipse22 = "https://www.figma.com/api/mcp/asset/d04cf3a7-75b0-4509-bac3-3700a1b506f7";
-const imgEllipse23 = "https://www.figma.com/api/mcp/asset/52a0fa23-a5fa-4a3e-ba3c-591394835f19";
-const imgVector = "https://www.figma.com/api/mcp/asset/1c09237b-6509-497e-8a5e-a3f7236d967b";
-const imgVector1 = "https://www.figma.com/api/mcp/asset/8dd11784-b339-4c24-a3af-467d6f5db146";
-const imgEllipse9 = "https://www.figma.com/api/mcp/asset/7d65979c-55f8-44df-9b11-e347f6c70661";
-const imgEllipse10 = "https://www.figma.com/api/mcp/asset/80d81a7b-03a6-41c7-8b44-3ea9cd49c9d8";
-const imgGroup2328 = "https://www.figma.com/api/mcp/asset/85198bfb-21d0-4e41-a9eb-2a5deb625210";
-const imgEllipse5 = "https://www.figma.com/api/mcp/asset/a656ac7b-db36-4e7f-8c0b-756cf614764f";
-const imgEllipse11 = "https://www.figma.com/api/mcp/asset/14b1d7f4-7b72-48fe-b8db-0bce52ea7028";
-const imgEllipse6 = "https://www.figma.com/api/mcp/asset/3b568c25-2623-4cf2-8c6d-93a9a64bd337";
-const imgEllipse8 = "https://www.figma.com/api/mcp/asset/551a00c1-39b2-4ac7-b231-7c751cefcda3";
-const imgEllipse7 = "https://www.figma.com/api/mcp/asset/32502c47-83ec-4847-b0ad-3b355437b381";
-const imgEllipse13 = "https://www.figma.com/api/mcp/asset/52540fae-64aa-42a8-b7f2-d82a1afce7bb";
-const imgEllipse14 = "https://www.figma.com/api/mcp/asset/4cb927ee-4ed9-4fe5-ab30-8b78022502ed";
-const imgEllipse15 = "https://www.figma.com/api/mcp/asset/98f4eb73-e0ec-438e-87cf-6308712902f0";
-const imgVector5 = "https://www.figma.com/api/mcp/asset/1f6ede40-6206-41df-bc6e-afa473656418";
-const imgVector6 = "https://www.figma.com/api/mcp/asset/664d7d91-baca-4650-a2e2-b830ab476f39";
-const imgVector7 = "https://www.figma.com/api/mcp/asset/3a72a0db-8cb1-4f7b-8159-b1882670e742";
-const imgVector8 = "https://www.figma.com/api/mcp/asset/ef8e0c7f-c7c2-4268-80b5-67d309610bc0";
-const imgVector9 = "https://www.figma.com/api/mcp/asset/8115e399-11ab-4013-a968-4bcbe871d901";
-const imgVector10 = "https://www.figma.com/api/mcp/asset/f00239cc-1db4-428c-8e2a-30365c10e3c1";
-const imgVector11 = "https://www.figma.com/api/mcp/asset/dc34b6f8-5141-4e15-9464-a20c4ea04e77";
-const imgVector12 = "https://www.figma.com/api/mcp/asset/fb95bdae-8648-4297-ba70-e4e0218dad39";
-const imgSubtract = "https://www.figma.com/api/mcp/asset/284ec805-acbd-4bc9-854e-f4e3e02c8e10";
-const imgRectangle3 = "https://www.figma.com/api/mcp/asset/f334f297-6df7-453f-aec4-2ee34d382a3d";
-const imgVector23 = "https://www.figma.com/api/mcp/asset/d71bdc94-d905-4e90-a8d6-7141da5a8e4e";
-const imgVector24 = "https://www.figma.com/api/mcp/asset/cf4e328a-97e2-4bf5-bc4d-9f7d0477d271";
-const imgVector25 = "https://www.figma.com/api/mcp/asset/1844d397-9a21-4a53-83f7-a467635a94c9";
-const imgSubtract1 = "https://www.figma.com/api/mcp/asset/28e14736-30f3-42b5-9b4f-079d4ea211ed";
-const imgSubtract2 = "https://www.figma.com/api/mcp/asset/54d243bb-6e1d-4632-a80a-5a06b2cf6a43";
-const imgSubtract3 = "https://www.figma.com/api/mcp/asset/6b959707-e03d-42c3-bbe5-91cef3122f8f";
-const imgSubtract4 = "https://www.figma.com/api/mcp/asset/b0b4e4c0-0bf9-4abd-bbbd-8636fb9ed65b";
-const imgSubtract5 = "https://www.figma.com/api/mcp/asset/df2af461-14e1-4805-89fc-f7fa1b0029e9";
-const imgSubtract6 = "https://www.figma.com/api/mcp/asset/a4c6da10-7da8-46e4-85ab-7bb81f8cec05";
 
 function Frame2296({ className }: { className?: string }) {
   return (

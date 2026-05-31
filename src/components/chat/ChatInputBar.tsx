@@ -1,6 +1,7 @@
 'use client'
 
-const imgSend = 'https://www.figma.com/api/mcp/asset/c762ddbb-640c-446e-b621-294fb5039bcf'
+import { imgSend } from '@/assets/figma-assets'
+
 
 type ChatInputBarProps = {
   className?: string

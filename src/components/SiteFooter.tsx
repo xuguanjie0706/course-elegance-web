@@ -2,18 +2,17 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
+import { img1765582651_debcd19c as imgFooterWave, imgFooterLogo } from '@/assets/figma-assets'
 
 /** 与 Figma menu1 footer 一致的内容区高度 */
 export const SITE_FOOTER_HEIGHT = 553
 
-const imgFooterWave = 'https://www.figma.com/api/mcp/asset/debcd19c-aa99-41b1-a730-470dcf8bea3f'
-const imgFooterLogo = 'https://www.figma.com/api/mcp/asset/44c5e16b-41d6-4b7a-8b1a-6914f75d8a97'
 
 const FOOTER_NAV = [
-  { href: '/deconstruct-pyramid-v2', label: '结构·三角锥' },
-  { href: '/chat', label: '智囊·问答' },
-  { href: '/highlights', label: '课程·风范' },
-  { href: '/cooperation', label: '合作·联系' },
+  // { href: '/deconstruct-pyramid-v2', label: '结构·三角锥' },
+  // { href: '/chat', label: '智囊·问答' },
+  // { href: '/highlights', label: '课程·风范' },
+  // { href: '/cooperation', label: '合作·联系' },
 ] as const
 
 export default function SiteFooter({ className }: { className?: string }) {

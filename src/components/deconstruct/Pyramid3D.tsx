@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 
-import sliceImg2 from '@/assets/2.png'
-import sliceImg3 from '@/assets/3.png'
+import sliceImg2 from '@/assets/62.png'
+import sliceImg3 from '@/assets/61.png'
+import { imgGroup2259 as BASE_IMAGE_SRC } from '@/assets/figma-assets'
 import {
-  CORNER_TARGET_Y,
+  NODE_TARGET_Y,
   PYRAMID_BASE_CORNERS,
   type PyramidBaseCornerKey,
 } from '@/lib/pyramid-corner-details'
@@ -21,7 +22,7 @@ import {
  *   ④ 中轴从底部向上延伸直到顶点（含顶端箭头）
  *   ⑤ 两个中间三角形截面（贴切面图）浮现
  *   ⑥ 粒子开始聚拢上升
- * 动画结束后进入稳定态：自动旋转 / 拖拽旋转 / 滚轮缩放。
+ * 动画结束后进入稳定态：自动旋转 / 拖拽旋转；滚轮缩放由 enableZoom 控制（默认关闭）。
  * 五个文字标签跟随各自 3D 锚点投影，可点击高亮并触发 onSelect 回调。
  */
 
@@ -42,13 +43,12 @@ const LABELS: PyramidLabelDef[] = [
 
 /**
  * 底图：一张「半圆」切图，铺在锥底当地面。
- * 注意：figma.com/api/mcp/asset 链接是临时的、且通常没有 CORS 头，
+ * 注意：资源已迁移至阿里云 OSS（见 src/assets/figma-assets.ts），
+ * 不再使用 figma.com/api/mcp/asset 临时链接。
  * WebGL 贴图可能加载失败 —— 失败时会自动回退到程序化金色圆盘。
  * 想长期稳定：把这张图另存到 src/assets/base.png，然后把下面这行改成
  *   import baseImg from '@/assets/base.png'  →  BASE_IMAGE_SRC = baseImg.src
  */
-const BASE_IMAGE_SRC =
-  'https://www.figma.com/api/mcp/asset/1b6cc167-84da-49d0-8cfd-dd201be220c9'
 
 // ── 开场动画时间轴（秒）────────────────────────────────────
 const T_ROTATE = 0.8 // 开始旋转
@@ -61,14 +61,57 @@ const T_LABEL = 4.6 // 标签淡入
 export interface Pyramid3DProps {
   /** 点击某个标签时触发，回传节点 key 与文字 */
   onSelect?: (node: PyramidNodeKey, text: string) => void
-  /** 底角旋转到位后触发；传 null 表示取消选中 */
-  onBaseCornerSelect?: (node: PyramidBaseCornerKey | null, text: string) => void
+  /** 选中节点并打开弹窗；传 null 表示关闭弹窗并收起侧栏 */
+  onPyramidNodeSelect?: (node: PyramidNodeKey | null, text: string) => void
   /** 舞台收起时同步取消底角高亮（与弹窗关闭动画一致） */
   layoutActive?: boolean
   /** 首页展示：略增高画布，给底角标签留出空间 */
   showcase?: boolean
   /** 嵌入卡片等窄容器时使用，隐藏标签并缩小高度 */
   compact?: boolean
+  /** 是否允许滚轮缩放，默认 false（不拦截页面滚动） */
+  enableZoom?: boolean
+  /** 动画结束后是否自动旋转；showcase 默认 true，其他场景默认 true */
+  autoSpin?: boolean
+  /** 跳过开场构建动画，直接展示完整锥体 */
+  skipIntro?: boolean
+  /** 相机 / 构图微调（首页 showcase 会与 DEFAULT_SHOWCASE_VIEW 合并） */
+  viewConfig?: Partial<PyramidViewConfig>
+}
+
+/** 首页三角锥视角参数 — 可在 StrategicHomePage 里覆盖任意字段手动微调 */
+export interface PyramidViewConfig {
+  /** 容器高度（px） */
+  height: number
+  /** 相机 Y = H × cameraY（需大于 lookAtY 才有俯视感） */
+  cameraY: number
+  /** 相机 Z 距离（越小锥体越大） */
+  cameraZ: number
+  /** 注视点 Y = H × lookAtY（通常低于 cameraY） */
+  lookAtY: number
+  /** 模型组 Y 偏移（负值下移，给顶部标签留空） */
+  groupOffsetY: number
+  /** 稳定态绕 Y 轴角度（弧度），0 ≈ 正面 */
+  rotationY: number
+  /** 动画结束后是否自转 */
+  autoSpin: boolean
+  /** 模型整体缩放 */
+  scale: number
+  /** 透视 FOV（越小锥体越大） */
+  fov: number
+}
+
+export const DEFAULT_SHOWCASE_VIEW: PyramidViewConfig = {
+  height: 440,
+  cameraY: 0.9,
+  cameraZ: 13.2,
+  lookAtY: 0.26,
+  /** 正值上移模型，给底部椭圆地盘留出可视空间 */
+  groupOffsetY: 0.12,
+  rotationY: 0,
+  autoSpin: true,
+  scale: 1.0,
+  fov: 48,
 }
 
 const ROTATE_DURATION = 1.1
@@ -89,52 +132,60 @@ function snapRotation(target: number, current: number) {
 
 export default function Pyramid3D({
   onSelect,
-  onBaseCornerSelect,
+  onPyramidNodeSelect,
   layoutActive = false,
   showcase = false,
   compact = false,
+  enableZoom = false,
+  autoSpin: autoSpinProp,
+  skipIntro = false,
+  viewConfig,
 }: Pyramid3DProps) {
+  const showcaseView = showcase
+    ? {
+        ...DEFAULT_SHOWCASE_VIEW,
+        ...viewConfig,
+        ...(autoSpinProp !== undefined ? { autoSpin: autoSpinProp } : {}),
+      }
+    : null
+  const allowAutoSpin = autoSpinProp ?? showcaseView?.autoSpin ?? true
   const wrapperRef = useRef<HTMLDivElement>(null)
   const mountRef = useRef<HTMLDivElement>(null)
   const labelRefs = useRef<(HTMLSpanElement | null)[]>([])
   const updateLabelsRef = useRef<(() => void) | null>(null)
   const highlightRef = useRef<((key: PyramidNodeKey | null) => void) | null>(null)
-  const rotateToCornerRef = useRef<
-    ((key: PyramidBaseCornerKey) => Promise<void>) | null
+  const rotateToNodeRef = useRef<
+    ((key: PyramidNodeKey) => Promise<void>) | null
   >(null)
   const resetSpinRef = useRef<(() => void) | null>(null)
   const handleClickRef = useRef<
     (key: PyramidNodeKey, text: string) => void | Promise<void>
   >(() => {})
-  const onBaseCornerSelectRef = useRef(onBaseCornerSelect)
-  onBaseCornerSelectRef.current = onBaseCornerSelect
+  const onSelectRef = useRef(onSelect)
+  onSelectRef.current = onSelect
+  const onPyramidNodeSelectRef = useRef(onPyramidNodeSelect)
+  onPyramidNodeSelectRef.current = onPyramidNodeSelect
 
   const [active, setActive] = useState<PyramidNodeKey | null>(null)
+  const activeRef = useRef<PyramidNodeKey | null>(null)
+  activeRef.current = active
   const prevLayoutActiveRef = useRef(layoutActive)
 
-  const handleClick = async (key: PyramidNodeKey, text: string) => {
-    const isBaseCorner = (PYRAMID_BASE_CORNERS as readonly string[]).includes(key)
-
-    if (isBaseCorner) {
-      const cornerKey = key as PyramidBaseCornerKey
-      if (active === cornerKey) {
-        setActive(null)
-        highlightRef.current?.(null)
-        onBaseCornerSelectRef.current?.(null, text)
-        return
-      }
-      setActive(cornerKey)
-      highlightRef.current?.(cornerKey)
-      await rotateToCornerRef.current?.(cornerKey)
-      onBaseCornerSelectRef.current?.(cornerKey, text)
-      onSelect?.(cornerKey, text)
+  const handleClick = (key: PyramidNodeKey, text: string) => {
+    if (activeRef.current === key) {
+      activeRef.current = null
+      setActive(null)
+      highlightRef.current?.(null)
+      onPyramidNodeSelectRef.current?.(null, text)
       return
     }
 
-    const next = active === key ? null : key
-    setActive(next)
-    highlightRef.current?.(next)
-    if (next) onSelect?.(key, text)
+    activeRef.current = key
+    setActive(key)
+    highlightRef.current?.(key)
+    onPyramidNodeSelectRef.current?.(key, text)
+    onSelect?.(key, text)
+    void rotateToNodeRef.current?.(key)
   }
 
   handleClickRef.current = handleClick
@@ -142,12 +193,8 @@ export default function Pyramid3D({
   useEffect(() => {
     const wasActive = prevLayoutActiveRef.current
     prevLayoutActiveRef.current = layoutActive
-    if (
-      wasActive &&
-      !layoutActive &&
-      active !== null &&
-      (PYRAMID_BASE_CORNERS as readonly string[]).includes(active)
-    ) {
+    if (wasActive && !layoutActive && active !== null) {
+      activeRef.current = null
       setActive(null)
       highlightRef.current?.(null)
       resetSpinRef.current?.()
@@ -165,7 +212,7 @@ export default function Pyramid3D({
       const measuredHeight = mount.clientHeight || 0
       return {
         width: measuredWidth || (compact ? 320 : 640),
-        height: measuredHeight || (compact ? 170 : showcase ? 340 : 440),
+        height: measuredHeight || (compact ? 170 : showcase ? showcaseView!.height : 440),
       }
     }
 
@@ -190,15 +237,20 @@ export default function Pyramid3D({
     const scene = new THREE.Scene()
     scene.fog = new THREE.FogExp2(0x05060f, 0.02)
 
-    const camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 300)
+    const camera = new THREE.PerspectiveCamera(
+      showcaseView?.fov ?? 46,
+      width / height,
+      0.1,
+      300,
+    )
     // ── 几何常量 ────────────────────────────────────────────
     const BASE_R = 4.2
     // 正四面体比例：底面与三个侧面均为正三角形，避免锥体过尖
     const H = BASE_R * Math.SQRT2
 
-    if (showcase) {
-      camera.position.set(0, H * 0.38, 14.6)
-      camera.lookAt(0, H * 0.4, 0)
+    if (showcaseView) {
+      camera.position.set(0, H * showcaseView.cameraY, showcaseView.cameraZ)
+      camera.lookAt(0, H * showcaseView.lookAtY, 0)
     } else {
       camera.position.set(0, H * 0.36, 14.8)
       camera.lookAt(0, H * 0.4, 0)
@@ -214,7 +266,13 @@ export default function Pyramid3D({
     const APEX = new THREE.Vector3(0, H, 0)
 
     const G = new THREE.Group()
-    G.position.y = compact ? 0 : showcase ? 0.25 : 0.35
+    if (showcaseView) {
+      G.position.y = showcaseView.groupOffsetY
+      G.rotation.y = showcaseView.rotationY
+      G.scale.setScalar(showcaseView.scale)
+    } else {
+      G.position.y = compact ? 0 : 0.35
+    }
     scene.add(G)
 
     const shaderUniforms: { time: { value: number } }[] = []
@@ -643,8 +701,15 @@ export default function Pyramid3D({
     let userInterrupted = false
     let spinTimer: ReturnType<typeof setTimeout> | null = null
     const cvs = renderer.domElement
-    cvs.style.cursor = 'grab'
-    cvs.style.touchAction = 'none'
+    const enableDrag = !showcase
+    const enableLabelClick =
+      !compact &&
+      (!showcase ||
+        !!onSelectRef.current || !!onPyramidNodeSelectRef.current)
+    const enablePick = enableLabelClick && showcase
+    cvs.style.cursor = enableDrag ? 'grab' : enablePick ? 'pointer' : 'default'
+    cvs.style.touchAction = enableDrag || enableZoom ? 'none' : 'auto'
+    cvs.style.pointerEvents = enableDrag || enableZoom ? 'auto' : 'none'
 
     const cancelRotateAnim = () => {
       if (!rotateAnim) return
@@ -767,13 +832,35 @@ export default function Pyramid3D({
       e.preventDefault()
     }
 
-    wrapper.addEventListener('pointerdown', onPointerDown)
-    wrapper.addEventListener('pointermove', onPointerMove)
-    wrapper.addEventListener('pointerup', onPointerUp)
-    wrapper.addEventListener('pointercancel', onPointerCancel)
-    cvs.addEventListener('wheel', wheel, { passive: false })
+    const onPickPointerUp = (e: PointerEvent) => {
+      if (e.button !== 0) return
+      const picked = pickNodeAt(e.clientX, e.clientY)
+      if (picked) {
+        const label = LABELS.find((l) => l.key === picked)
+        if (label) void handleClickRef.current(label.key, label.text)
+      }
+    }
 
-    // ── 标签投影更新 ────────────────────────────────────────
+    if (enableDrag) {
+      wrapper.addEventListener('pointerdown', onPointerDown)
+      wrapper.addEventListener('pointermove', onPointerMove)
+      wrapper.addEventListener('pointerup', onPointerUp)
+      wrapper.addEventListener('pointercancel', onPointerCancel)
+    } else if (enablePick && compact) {
+      // 窄容器无 HTML 标签，用拾取；全尺寸由标签 onClick 处理，避免重复触发导致弹窗闪关
+      wrapper.addEventListener('pointerup', onPickPointerUp)
+    }
+    if (enableZoom) {
+      cvs.addEventListener('wheel', wheel, { passive: false })
+    }
+
+    // ── 高亮控制 ────────────────────────────────────────────
+    let highlighted: PyramidNodeKey | null = null
+    highlightRef.current = (key) => {
+      highlighted = key
+    }
+
+    // ── 标签投影更新（随锥体旋转，不做屏幕位移）────────────────
     updateLabelsRef.current = () => {
       LABELS.forEach(({ key }, idx) => {
         const el = labelRefs.current[idx]
@@ -785,14 +872,9 @@ export default function Pyramid3D({
         const sy = (-proj.y * 0.5 + 0.5) * height
         el.style.transform = `translate(-50%, -50%) translate(${sx}px, ${sy}px)`
         el.style.opacity = visible ? String(labelIntro) : '0'
-        el.style.pointerEvents = visible && labelIntro > 0.9 ? 'auto' : 'none'
+        el.style.pointerEvents =
+          visible && labelIntro > 0.9 && enableLabelClick ? 'auto' : 'none'
       })
-    }
-
-    // ── 高亮控制 ────────────────────────────────────────────
-    let highlighted: PyramidNodeKey | null = null
-    highlightRef.current = (key) => {
-      highlighted = key
     }
 
     // ── 缓动 ────────────────────────────────────────────────
@@ -801,10 +883,11 @@ export default function Pyramid3D({
       return t * t * (3 - 2 * t)
     }
 
-    // ── 底角旋转动画 ─────────────────────────────────────────
-    rotateToCornerRef.current = (key) =>
+    // ── 节点旋转动画（转到右侧商业模式位）────────────────────
+    rotateToNodeRef.current = (key) =>
       new Promise((resolve) => {
-        const targetY = snapRotation(CORNER_TARGET_Y[key], G.rotation.y)
+        cancelRotateAnim()
+        const targetY = snapRotation(NODE_TARGET_Y[key], G.rotation.y)
         if (Math.abs(targetY - G.rotation.y) < 0.02) {
           resolve()
           return
@@ -821,7 +904,7 @@ export default function Pyramid3D({
       })
 
     // ── 动画循环 ────────────────────────────────────────────
-    let clock = 0
+    let clock = skipIntro ? 99 : 0
     let raf = 0
     const animate = () => {
       raf = requestAnimationFrame(animate)
@@ -841,9 +924,9 @@ export default function Pyramid3D({
           rotateAnim.resolve()
           rotateAnim = null
         }
-      } else if (!userInterrupted) {
+      } else if (!userInterrupted && allowAutoSpin) {
         if (clock > T_ROTATE) G.rotation.y += 0.006
-      } else if (autoSpin && !isDragging) {
+      } else if (autoSpin && !isDragging && allowAutoSpin) {
         G.rotation.y += 0.006
       }
 
@@ -936,29 +1019,38 @@ export default function Pyramid3D({
       cancelAnimationFrame(raf)
       if (spinTimer) clearTimeout(spinTimer)
       ro.disconnect()
-      wrapper.removeEventListener('pointerdown', onPointerDown)
-      wrapper.removeEventListener('pointermove', onPointerMove)
-      wrapper.removeEventListener('pointerup', onPointerUp)
-      wrapper.removeEventListener('pointercancel', onPointerCancel)
-      cvs.removeEventListener('wheel', wheel)
+      if (enableDrag) {
+        wrapper.removeEventListener('pointerdown', onPointerDown)
+        wrapper.removeEventListener('pointermove', onPointerMove)
+        wrapper.removeEventListener('pointerup', onPointerUp)
+        wrapper.removeEventListener('pointercancel', onPointerCancel)
+      } else if (enablePick && compact) {
+        wrapper.removeEventListener('pointerup', onPickPointerUp)
+      }
+      if (enableZoom) {
+        cvs.removeEventListener('wheel', wheel)
+      }
       disposables.forEach((d) => d.dispose())
       renderer.dispose()
       if (cvs.parentNode === mount) mount.removeChild(cvs)
       updateLabelsRef.current = null
       highlightRef.current = null
-      rotateToCornerRef.current = null
+      rotateToNodeRef.current = null
       resetSpinRef.current = null
     }
-  }, [compact, showcase])
+  }, [compact, showcase, enableZoom, autoSpinProp, skipIntro, viewConfig])
 
   return (
     <div
       ref={wrapperRef}
-      className={`relative mx-auto w-full touch-none ${
+      style={showcase ? { height: showcaseView!.height } : undefined}
+      className={`relative mx-auto w-full ${
+        showcase ? '' : 'touch-none'
+      } ${
         compact
           ? 'h-[170px] max-w-full'
           : showcase
-            ? 'h-[340px] max-w-[640px] -mb-6'
+            ? 'max-w-[640px] overflow-visible pb-2'
             : 'h-[440px] max-w-[640px]'
       }`}
     >
@@ -987,13 +1079,12 @@ export default function Pyramid3D({
                 void handleClick(key, text)
               }
             }}
-            className={`absolute left-0 top-0 cursor-pointer select-none whitespace-nowrap rounded-md px-2 py-1 text-[19px] font-medium leading-none transition-[color,background-color,box-shadow,scale] duration-200 ${
+            className={`absolute left-0 top-0 z-10 cursor-pointer select-none whitespace-nowrap rounded-md px-2 py-1 text-[19px] font-medium leading-none transition-[color,background-color,box-shadow,scale] duration-200 ${
               active === key
                 ? 'scale-110 bg-[#b4885d]/15 text-[#ffeede] shadow-[0_0_18px_rgba(255,222,170,0.45)] ring-1 ring-[#ffd98a]/60'
                 : 'text-transparent hover:scale-105'
             }`}
             style={{
-              opacity: 0,
               backgroundImage:
                 active === key ? undefined : 'linear-gradient(90deg,#ffeede,#b4885d)',
               WebkitBackgroundClip: active === key ? undefined : 'text',

@@ -12,12 +12,9 @@ import {
 
 import PyramidShareModal from '@/components/deconstruct/PyramidShareModal'
 import './pyramid-detail-popup.css'
+import { imgFindIconDefault, imgFindIconHover } from '@/assets/figma-assets'
 
 /** Figma icon-white / hover (70:6968) */
-const imgFindIconDefault =
-  'https://www.figma.com/api/mcp/asset/e218a2d9-f5b8-4d1d-8d52-75d12a752984'
-const imgFindIconHover =
-  'https://www.figma.com/api/mcp/asset/2767f9b6-4d9e-4bcd-becb-a6c0b832d30b'
 
 const ANSWER_LINE_DELAY_MS = 380
 const ANSWER_FADE_MS = 900

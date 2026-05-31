@@ -1,8 +1,12 @@
-/** 智能问答 / 对话页 Figma 资源 */
-export const CHAT_IMG_TOP_WAVE =
-  'https://www.figma.com/api/mcp/asset/7ecec3f3-7f18-4265-a2b4-bb9f7abca8b6'
-export const CHAT_IMG_LOGO = 'https://www.figma.com/api/mcp/asset/c610eb94-9a7e-4952-894e-0a9c864b1cfe'
-export const CHAT_IMG_FOOTER_WAVE =
-  'https://www.figma.com/api/mcp/asset/3622e959-8cf2-44e6-86d8-2c0c650d3bf2'
+/**
+ * 智能问答 / 对话页资源 — 从 figma-assets 再导出，保持原有 import 路径不变。
+ * @see src/assets/figma-assets.ts
+ */
+export {
+  CHAT_IMG_TOP_WAVE,
+  CHAT_IMG_FOOTER_WAVE,
+  imgLogo_c610eb94 as CHAT_IMG_LOGO,
+} from '@/assets/figma-assets'
+
 /** 与落地页共用同一张顶部波浪，避免进入对话时换图闪烁 */
-export const CHAT_IMG_DIALOGUE_TOP_WAVE = CHAT_IMG_TOP_WAVE
+export { CHAT_IMG_TOP_WAVE as CHAT_IMG_DIALOGUE_TOP_WAVE } from '@/assets/figma-assets'

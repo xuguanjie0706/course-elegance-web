@@ -46,6 +46,16 @@
   pointer-events: none;
 }
 
+.playing-card-flip__title--single {
+  width: auto;
+  max-width: 200px;
+}
+
+.playing-card-flip__title--single .playing-card-flip__title-line {
+  white-space: nowrap;
+  font-size: 18px;
+}
+
 .playing-card-flip__title-line {
   background: linear-gradient(to right, #ffeede, #b4885d);
   -webkit-background-clip: text;
@@ -110,17 +120,17 @@
 }
 
 .playing-card-flip__back-title {
-  top: 118px;
+  top: 98px;
 }
 
 .playing-card-flip__back-description {
   position: absolute;
-  left: 28px;
-  right: 28px;
-  top: 158px;
+  left: 24px;
+  right: 24px;
+  top: 132px;
   font-family: 'PingFang SC', sans-serif;
   font-size: 13px;
-  line-height: 1.75;
+  line-height: 1.62;
   color: rgba(255, 255, 255, 0.88);
   text-align: center;
   pointer-events: none;

@@ -6,9 +6,7 @@ import type { HighlightPhoto } from '@/lib/course-highlights-mock'
 import { downloadPhotosAsZip } from '@/lib/download-photos'
 
 import './highlight-photo-preview.css'
-
-const imgClose =
-  'https://www.figma.com/api/mcp/asset/ae82104b-6cec-4ba9-b341-73d4d30c2a84'
+import { imgClose_ae82104b as imgClose } from '@/assets/figma-assets'
 
 type HighlightPhotoPreviewProps = {
   photo: HighlightPhoto | null

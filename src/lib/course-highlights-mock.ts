@@ -1,4 +1,5 @@
 import { DEFAULT_ALUMNI_SAMPLE_VIDEOS } from '@/lib/sample-video-urls'
+import { imgFrame2344, imgFrame2345, imgFrame2346, imgFrame2347, imgVideoThumb, imgCertFeatured, imgCertPractical, imgCertCompletion } from '@/assets/figma-assets'
 
 export type HighlightPhoto = {
   id: string
@@ -17,17 +18,6 @@ export type HighlightVideo = {
   alt: string
   tag: string
 }
-
-const imgFrame2344 =
-  'https://www.figma.com/api/mcp/asset/637e6b27-2ae5-41df-9919-a600b3a4aa72'
-const imgFrame2345 =
-  'https://www.figma.com/api/mcp/asset/fb27d394-0ef6-47c2-b0e1-3a8c54f6ba8d'
-const imgFrame2346 =
-  'https://www.figma.com/api/mcp/asset/93f06760-5c2f-43ef-bb62-e86f67803e9b'
-const imgFrame2347 =
-  'https://www.figma.com/api/mcp/asset/41c94bd9-9493-42b4-8f4d-ae8115095686'
-const imgVideoThumb =
-  'https://www.figma.com/api/mcp/asset/40609071-034c-41fd-924d-bf1f540a463a'
 
 export const ALUMNI_PHOTOS: HighlightPhoto[] = [
   { id: 'ap1', src: imgFrame2344, alt: '学员讨论', tag: '小米', height: 'md' },
@@ -105,13 +95,6 @@ export const PERSONAL_FILTERS = [
 ] as const
 
 export type PersonalFilterId = (typeof PERSONAL_FILTERS)[number]['id']
-
-const imgCertFeatured =
-  'https://www.figma.com/api/mcp/asset/b25b0e19-8c15-465f-8290-f5bc804c920b'
-const imgCertPractical =
-  'https://www.figma.com/api/mcp/asset/2d36311a-4dce-4acb-8b67-917e424b32a7'
-const imgCertCompletion =
-  'https://www.figma.com/api/mcp/asset/642cdb1f-fa80-47e4-b711-a2d5d3f3139b'
 
 export type CertificateItem = {
   id: string

@@ -1,39 +1,5 @@
-const imgGroup2259 =
-  'https://www.figma.com/api/mcp/asset/5bb5f5fb-a3fe-400c-9237-c0bc96e4495d'
-const imgLine7 =
-  'https://www.figma.com/api/mcp/asset/591c2ba2-a23c-415a-9214-577cc0ef786d'
-const imgEllipse29 =
-  'https://www.figma.com/api/mcp/asset/bbc2b599-4f6c-4903-9766-3df52d53639b'
-const imgLine5 =
-  'https://www.figma.com/api/mcp/asset/9bc7fa31-4ba6-499c-857b-190b6a457200'
-const imgLine6 =
-  'https://www.figma.com/api/mcp/asset/d001278a-222b-4d6d-b39f-81dc26c22844'
-const imgPolygon12 =
-  'https://www.figma.com/api/mcp/asset/9d089184-6a84-490d-b0c5-8177f32f6197'
-const imgPolygon19 =
-  'https://www.figma.com/api/mcp/asset/7cf4ed43-df23-43ec-801e-ec8cbe77c65f'
-const imgPolygon20 =
-  'https://www.figma.com/api/mcp/asset/8252a530-19b2-4975-b366-7a9a761eca05'
-const imgPolygon21 =
-  'https://www.figma.com/api/mcp/asset/16937530-8ff5-45d1-afca-d52d630c05ad'
-const imgPolygon22 =
-  'https://www.figma.com/api/mcp/asset/39d36b8a-30ca-44a4-9946-e8c7b0a40ace'
-const imgPolygon23 =
-  'https://www.figma.com/api/mcp/asset/d0335f4c-df72-4ed0-a712-958fc7e124eb'
-const imgPolygon24 =
-  'https://www.figma.com/api/mcp/asset/c1491d61-21fb-4ce1-9ec5-37b32c5e1c69'
-const imgPolygon25 =
-  'https://www.figma.com/api/mcp/asset/d925c4e8-6414-4a25-ba5f-b3c80a7ec132'
-const imgEllipse28 =
-  'https://www.figma.com/api/mcp/asset/d156663b-9555-4428-9623-60a6981285f1'
-const imgRectangle71 =
-  'https://www.figma.com/api/mcp/asset/158e29fb-d119-4038-bd28-c3106cd47188'
-const imgRectangle72 =
-  'https://www.figma.com/api/mcp/asset/d02de1b9-5bea-45ad-90ca-4b332c3fe338'
-const imgRectangle73 =
-  'https://www.figma.com/api/mcp/asset/0b8cdadf-483a-449e-b8fc-0beeaf709f86'
-const imgGroup2326 =
-  'https://www.figma.com/api/mcp/asset/d04771c4-6334-4a47-896c-b081f2ee803d'
+import { imgGroup2259_5bb5f5fb as imgGroup2259, imgLine7_591c2ba2 as imgLine7, imgEllipse29_bbc2b599 as imgEllipse29, imgLine5, imgLine6_d001278a as imgLine6, imgPolygon12, imgPolygon19_7cf4ed43 as imgPolygon19, imgPolygon20, imgPolygon21, imgPolygon22, imgPolygon23_d0335f4c as imgPolygon23, imgPolygon24_c1491d61 as imgPolygon24, imgPolygon25_d925c4e8 as imgPolygon25, imgEllipse28_d156663b as imgEllipse28, imgRectangle71, imgRectangle72_d02de1b9 as imgRectangle72, imgRectangle73, imgGroup2326_d04771c4 as imgGroup2326 } from '@/assets/figma-assets'
+
 
 const LABELS = [
   { text: '战略中轴', className: 'left-1/2 top-0 -translate-x-1/2' },

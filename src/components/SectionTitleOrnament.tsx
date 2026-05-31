@@ -1,5 +1,4 @@
-const DEFAULT_ICON =
-  'https://www.figma.com/api/mcp/asset/0c1e3f58-e410-421e-b276-620a8a409367'
+import { DEFAULT_ICON } from '@/assets/figma-assets'
 
 type SectionTitleOrnamentProps = {
   className?: string

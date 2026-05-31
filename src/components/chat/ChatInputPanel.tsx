@@ -3,9 +3,8 @@
 import ChatGuestHint from '@/components/chat/ChatGuestHint'
 import ChatInputBar from '@/components/chat/ChatInputBar'
 import { QUICK_PROMPTS } from '@/lib/chat-mock'
+import { imgInfo, imgToken } from '@/assets/figma-assets'
 
-const imgInfo = 'https://www.figma.com/api/mcp/asset/af7b44f6-cf1a-40fd-b979-0ed4e4104668'
-const imgToken = 'https://www.figma.com/api/mcp/asset/cf85bbec-7fad-404f-bb97-58e1520eecd3'
 
 type ChatInputPanelProps = {
   value: string

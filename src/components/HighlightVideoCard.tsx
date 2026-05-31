@@ -5,9 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { HighlightVideo } from '@/lib/course-highlights-mock'
 
 import './highlight-video-card.css'
-
-const imgPlay =
-  'https://www.figma.com/api/mcp/asset/8c60003c-7082-4937-8037-6ef06cef63c0'
+import { imgPlay } from '@/assets/figma-assets'
 
 function formatTime(seconds: number) {
   if (!Number.isFinite(seconds) || seconds < 0) return '0:00'

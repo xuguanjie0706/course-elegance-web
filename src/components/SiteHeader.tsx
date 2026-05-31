@@ -7,11 +7,8 @@ import { useEffect, useState } from 'react'
 import { useAuth } from '@/context/AuthContext'
 
 import './site-header.css'
+import { imgAvatar, imgChevron, imgChevronActive, imgLogo_c610eb94 as imgLogo } from '@/assets/figma-assets'
 
-const imgLogo = 'https://www.figma.com/api/mcp/asset/c610eb94-9a7e-4952-894e-0a9c864b1cfe'
-const imgChevron = 'https://www.figma.com/api/mcp/asset/b7a4e9d0-df1a-4fd0-ba67-750772eca132'
-const imgChevronActive = 'https://www.figma.com/api/mcp/asset/879ea4f3-98f7-4e63-842e-d652cec7da14'
-const imgAvatar = 'https://www.figma.com/api/mcp/asset/e95ce99c-300a-43ca-afa3-f9a44e38ac4e'
 
 const NAV_ITEMS = [
   { href: '/deconstruct-pyramid-v2', label: '解构·三角锥', showChevron: true },

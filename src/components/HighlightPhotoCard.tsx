@@ -4,12 +4,9 @@ import type { HighlightPhoto } from '@/lib/course-highlights-mock'
 import { downloadPhotosAsZip } from '@/lib/download-photos'
 
 import './highlight-photo-card.css'
+import { imgZoom, imgDownload_ecf1a695 as imgDownload } from '@/assets/figma-assets'
 
 /** Figma 144:5099 photo-hover — 预览 / 下载图标 */
-const imgZoom =
-  'https://www.figma.com/api/mcp/asset/3c26564e-246b-401e-b892-b335144395fa'
-const imgDownload =
-  'https://www.figma.com/api/mcp/asset/ecf1a695-6c84-4441-bd32-5c58bb03ce4b'
 
 export const HIGHLIGHT_PHOTO_HEIGHT_CLASS = {
   sm: 'highlight-photo-card--sm',

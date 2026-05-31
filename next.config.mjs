@@ -13,8 +13,13 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'www.figma.com',
-        pathname: '/api/mcp/asset/**',
+        hostname: 'junzhisjz.oss-cn-hangzhou.aliyuncs.com',
+        pathname: '/course-elegance-web/figma/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'oss-cn-hangzhou.aliyuncs.com',
+        pathname: '/junzhisjz/course-elegance-web/figma/**',
       },
     ],
   },

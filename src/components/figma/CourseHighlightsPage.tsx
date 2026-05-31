@@ -21,33 +21,7 @@ import {
   type PersonalFilterId,
 } from '@/lib/course-highlights-mock'
 import { CURRENT_USER } from '@/lib/photo-gallery-mock'
-
-const imgPolygon5 =
-  'https://www.figma.com/api/mcp/asset/a1a3d8f9-af5c-4bce-99b1-63b56e744193'
-const imgVector2 =
-  'https://www.figma.com/api/mcp/asset/36866b94-c0ef-4121-9abf-a499f86d3e55'
-const imgVector3 =
-  'https://www.figma.com/api/mcp/asset/c86afa68-0e9e-425b-8b36-99e685c7f902'
-const imgVector4 =
-  'https://www.figma.com/api/mcp/asset/7ff88d32-e82e-40d3-98d3-8f370f6ae99a'
-const imgEllipse20 =
-  'https://www.figma.com/api/mcp/asset/d4211dc4-4fc2-4dad-8b92-7775961e4db5'
-const imgEllipse21 =
-  'https://www.figma.com/api/mcp/asset/292be76b-ab05-4a98-a528-03a6348e8e0b'
-const imgEllipse22 =
-  'https://www.figma.com/api/mcp/asset/78279ca5-2f3a-4f0e-99c6-9b34054ed94a'
-const imgEllipse23 =
-  'https://www.figma.com/api/mcp/asset/81e472a8-f6e6-49d5-8767-82d8286bfd36'
-const imgPanelDecoBrown =
-  'https://www.figma.com/api/mcp/asset/aa07ff24-0796-493a-9648-b6d769d92b41'
-const imgPanelDecoRose =
-  'https://www.figma.com/api/mcp/asset/209de71f-6b7e-4e59-8e82-3590f2da1286'
-const imgPanelDecoGold =
-  'https://www.figma.com/api/mcp/asset/b96663c2-bd5e-4c68-8e14-b482a6f8b1a4'
-const imgDownload =
-  'https://www.figma.com/api/mcp/asset/7ebbc20a-3a0e-4a4f-bf15-b28b0d2a8898'
-const imgHonorsGlow =
-  'https://www.figma.com/api/mcp/asset/bdf676f7-68f2-487f-80b3-9ab42d5de027'
+import { imgPolygon5_a1a3d8f9 as imgPolygon5, imgVector2_36866b94 as imgVector2, imgVector3_c86afa68 as imgVector3, imgVector4_7ff88d32 as imgVector4, imgEllipse20, imgEllipse21_292be76b as imgEllipse21, imgEllipse22, imgEllipse23_81e472a8 as imgEllipse23, imgPanelDecoBrown, imgPanelDecoRose, imgPanelDecoGold, imgDownload, imgHonorsGlow } from '@/assets/figma-assets'
 
 function SectionTitle({
   title,

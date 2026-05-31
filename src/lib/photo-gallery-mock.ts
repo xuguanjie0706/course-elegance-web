@@ -1,3 +1,4 @@
+import { imgRectangle44, imgRectangle72, imgRectangle68_6c19ab87 as imgRectangle68, imgRectangle69, imgRectangle65, imgRectangle70, imgRectangle45, imgRectangle66, imgRectangle77, imgRectangle78, imgRectangle55_f70d2c47 as imgRectangle55 } from '@/assets/figma-assets'
 export type PhotoTabId = 'alumni' | 'my' | 'group'
 
 export type PhotoItem = {
@@ -18,29 +19,6 @@ export const PHOTO_TABS: PhotoTab[] = [
   { id: 'my', label: '我的照片' },
   { id: 'group', label: '小组照片' },
 ]
-
-const imgRectangle44 =
-  'https://www.figma.com/api/mcp/asset/eb08056d-6fbb-4e71-a092-b690d0e26107'
-const imgRectangle72 =
-  'https://www.figma.com/api/mcp/asset/2c89df72-194c-4d0e-a621-ca859fb4115b'
-const imgRectangle68 =
-  'https://www.figma.com/api/mcp/asset/6c19ab87-3e5d-4394-a754-9227720f3486'
-const imgRectangle69 =
-  'https://www.figma.com/api/mcp/asset/3ec5868a-dc72-4703-a421-816a62b40f55'
-const imgRectangle65 =
-  'https://www.figma.com/api/mcp/asset/43a800ee-ce0a-406f-86e7-ca07ad50ee68'
-const imgRectangle70 =
-  'https://www.figma.com/api/mcp/asset/21eeb55e-8c05-4565-aefb-0b1508a6b37b'
-const imgRectangle45 =
-  'https://www.figma.com/api/mcp/asset/cdf3d372-b36f-4441-b4b3-d0d9db66ce74'
-const imgRectangle66 =
-  'https://www.figma.com/api/mcp/asset/d0915130-31b7-4b6d-a197-1026f7acbee2'
-const imgRectangle77 =
-  'https://www.figma.com/api/mcp/asset/7a27b065-8fca-477f-8b22-c4f3a2cf7597'
-const imgRectangle78 =
-  'https://www.figma.com/api/mcp/asset/49da916d-79f5-466f-8264-8826d843398d'
-const imgRectangle55 =
-  'https://www.figma.com/api/mcp/asset/f70d2c47-70e7-4364-956f-69d4c10a6766'
 
 export const CURRENT_USER = {
   name: '张亮',

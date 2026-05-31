@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect } from 'react'
+import { imgClose_9efc86b7 as imgClose } from '@/assets/figma-assets'
 
-const imgClose = 'https://www.figma.com/api/mcp/asset/9efc86b7-bd67-4599-9643-789309333d49'
 
 type LogoutModalProps = {
   open: boolean
