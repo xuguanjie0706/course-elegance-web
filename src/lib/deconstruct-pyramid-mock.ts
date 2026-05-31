@@ -28,7 +28,7 @@ export const EXPLORE_MORE_BATCH_SIZE = 4
 const EXPLORE_RANK_CYCLE: CardRank[] = ['A', '9', '8', '7', 'K', 'Q', 'J', '10']
 const EXPLORE_SUIT_CYCLE: CardSuit[] = ['spades', 'hearts', 'diamonds', 'clubs']
 
-export type ExploreMoreCardTemplate = Omit<PlayingCardData, 'id'>
+export type ExploreMoreCardTemplate = Omit<PlayingCardData, 'id' | 'rank' | 'suit'>
 
 /** 「探索更多」每批 4 张循环取用的章节模板 */
 export const EXPLORE_MORE_TEMPLATES: ExploreMoreCardTemplate[] = [
