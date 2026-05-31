@@ -7,7 +7,7 @@ import StrategicHomePage from '@/components/figma/StrategicHomePage'
  */
 export default function Home() {
   return (
-    <FigmaPageLayout mainGrow={false} overlapHeader={false}>
+    <FigmaPageLayout mainGrow={false} overlapHeader={false} showFooter={false}>
       <StrategicHomePage />
     </FigmaPageLayout>
   )
