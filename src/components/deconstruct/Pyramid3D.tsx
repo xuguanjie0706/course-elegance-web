@@ -65,6 +65,8 @@ export interface Pyramid3DProps {
   onBaseCornerSelect?: (node: PyramidBaseCornerKey | null, text: string) => void
   /** 舞台收起时同步取消底角高亮（与弹窗关闭动画一致） */
   layoutActive?: boolean
+  /** 首页展示：略增高画布，给底角标签留出空间 */
+  showcase?: boolean
   /** 嵌入卡片等窄容器时使用，隐藏标签并缩小高度 */
   compact?: boolean
 }
@@ -89,6 +91,7 @@ export default function Pyramid3D({
   onSelect,
   onBaseCornerSelect,
   layoutActive = false,
+  showcase = false,
   compact = false,
 }: Pyramid3DProps) {
   const wrapperRef = useRef<HTMLDivElement>(null)
@@ -162,7 +165,7 @@ export default function Pyramid3D({
       const measuredHeight = mount.clientHeight || 0
       return {
         width: measuredWidth || (compact ? 320 : 640),
-        height: measuredHeight || (compact ? 170 : 520),
+        height: measuredHeight || (compact ? 170 : showcase ? 400 : 520),
       }
     }
 
@@ -170,9 +173,13 @@ export default function Pyramid3D({
     let height = measure().height
 
     // ── 渲染器 ──────────────────────────────────────────────
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+    })
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     renderer.setSize(width, height)
+    renderer.setClearColor(0x000000, 0)
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = THREE.PCFSoftShadowMap
     mount.appendChild(renderer.domElement)
@@ -184,12 +191,18 @@ export default function Pyramid3D({
     scene.fog = new THREE.FogExp2(0x05060f, 0.02)
 
     const camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 300)
-    camera.position.set(0, 2.5, 14.2)
-    camera.lookAt(0, 2.45, 0)
-
     // ── 几何常量 ────────────────────────────────────────────
-    const BASE_R = 3.8
-    const H = 9.0
+    const BASE_R = 4.2
+    // 正四面体比例：底面与三个侧面均为正三角形，避免锥体过尖
+    const H = BASE_R * Math.SQRT2
+
+    if (showcase) {
+      camera.position.set(0, H * 0.28, 14.2)
+      camera.lookAt(0, H * 0.22, 0)
+    } else {
+      camera.position.set(0, H * 0.15, 14.2)
+      camera.lookAt(0, H * 0.12, 0)
+    }
     const ANG = -Math.PI / 2 // 让一个面朝向相机
 
     const tv = (r: number, y: number, i: number) => {
@@ -201,7 +214,7 @@ export default function Pyramid3D({
     const APEX = new THREE.Vector3(0, H, 0)
 
     const G = new THREE.Group()
-    G.position.y = -1.5
+    G.position.y = 0
     scene.add(G)
 
     const shaderUniforms: { time: { value: number } }[] = []
@@ -936,16 +949,23 @@ export default function Pyramid3D({
       rotateToCornerRef.current = null
       resetSpinRef.current = null
     }
-  }, [compact])
+  }, [compact, showcase])
 
   return (
     <div
       ref={wrapperRef}
       className={`relative mx-auto w-full touch-none ${
-        compact ? 'h-[170px] max-w-full' : 'h-[600px] max-w-[640px]'
+        compact
+          ? 'h-[170px] max-w-full'
+          : showcase
+            ? 'h-[400px] max-w-[640px] -mb-10'
+            : 'h-[520px] max-w-[640px]'
       }`}
     >
-      <div ref={mountRef} className="absolute inset-0" />
+      <div
+        ref={mountRef}
+        className="absolute inset-0"
+      />
       {!compact &&
         LABELS.map(({ key, text }, idx) => (
           <span
