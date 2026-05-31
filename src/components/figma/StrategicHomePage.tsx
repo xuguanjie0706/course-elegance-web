@@ -112,7 +112,7 @@ export default function StrategicHomePage() {
                 // lookAtY: 0.33,       // 注视高度，越小越俯视
                 // cameraZ: 11.0,       // 越小锥体越大
                 // scale: 1.15,         // 整体放大
-                // groupOffsetY: -0.15, // 负值下移，顶部留白
+                // groupOffsetY: 0.12,   // 正值上移，底部地盘完整露出
                 // rotationY: 0,        // 弧度，0 ≈ 正面
                 // height: 420,         // 容器高度 px
               }}

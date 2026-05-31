@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 
 import CaseStudyRow from '@/components/deconstruct/CaseStudyRow'
 import DeconstructBackground from '@/components/deconstruct/DeconstructBackground'
-import Pyramid3D from '@/components/deconstruct/Pyramid3D'
+import Pyramid3D, { DEFAULT_SHOWCASE_VIEW } from '@/components/deconstruct/Pyramid3D'
 import PyramidDetailPopup from '@/components/deconstruct/PyramidDetailPopup'
 import PlayingCardFlip from '@/components/PlayingCardFlip'
 import SectionTitleOrnament from '@/components/SectionTitleOrnament'
@@ -15,9 +15,10 @@ import {
   playingCardsContainerHeight,
 } from '@/lib/deconstruct-pyramid-mock'
 import {
-  PYRAMID_CORNER_DETAILS,
-  type PyramidBaseCornerKey,
+  PYRAMID_NODE_DETAILS,
+  type PyramidDetailKey,
 } from '@/lib/pyramid-corner-details'
+import type { PyramidNodeKey } from '@/components/deconstruct/Pyramid3D'
 
 import '@/components/deconstruct-pyramid-page.css'
 import { imgGroup15 } from '@/assets/figma-assets'
@@ -53,9 +54,7 @@ function ExploreMoreButton({ onClick }: { onClick: () => void }) {
 const STAGE_CLOSE_MS = 1200
 
 export default function DeconstructPyramidV2Page() {
-  const [activeCorner, setActiveCorner] = useState<PyramidBaseCornerKey | null>(
-    null,
-  )
+  const [activeNode, setActiveNode] = useState<PyramidDetailKey | null>(null)
   const [stageActive, setStageActive] = useState(false)
   const [extraBatches, setExtraBatches] = useState(0)
 
@@ -67,15 +66,15 @@ export default function DeconstructPyramidV2Page() {
     [extraBatches],
   )
 
-  const handleBaseCornerSelect = (key: PyramidBaseCornerKey | null) => {
+  const handlePyramidNodeSelect = (key: PyramidNodeKey | null) => {
     if (key === null) {
       setStageActive(false)
-      window.setTimeout(() => setActiveCorner(null), STAGE_CLOSE_MS)
+      window.setTimeout(() => setActiveNode(null), STAGE_CLOSE_MS)
       return
     }
 
-    setActiveCorner(key)
-    window.setTimeout(() => setStageActive(true), 60)
+    setActiveNode(key)
+    setStageActive(true)
   }
 
   return (
@@ -96,16 +95,19 @@ export default function DeconstructPyramidV2Page() {
         >
           <div className="deconstruct-pyramid-stage__pyramid w-full max-w-[640px] shrink-0">
             <Pyramid3D
+              showcase
+              skipIntro
+              autoSpin
+              viewConfig={DEFAULT_SHOWCASE_VIEW}
               layoutActive={stageActive}
-              onBaseCornerSelect={handleBaseCornerSelect}
+              onPyramidNodeSelect={handlePyramidNodeSelect}
             />
           </div>
-          {activeCorner ? (
+          {activeNode ? (
             <div className="deconstruct-pyramid-stage__popup">
               <PyramidDetailPopup
-                key={activeCorner}
-                detail={PYRAMID_CORNER_DETAILS[activeCorner]}
-                onClose={() => handleBaseCornerSelect(null)}
+                detail={PYRAMID_NODE_DETAILS[activeNode]}
+                onClose={() => handlePyramidNodeSelect(null)}
               />
             </div>
           ) : null}

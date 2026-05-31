@@ -19,7 +19,7 @@
   display: flex;
   width: 100%;
   max-width: 1280px;
-  min-height: 440px;
+  min-height: 460px;
   align-items: center;
   justify-content: center;
   padding: 0 16px;
@@ -55,7 +55,7 @@
   z-index: 2;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(-50%) translateX(28px);
+  transform: translateY(calc(-50% - 36px)) translateX(28px);
   transition:
     opacity 0.85s ease,
     transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
@@ -65,8 +65,8 @@
 .deconstruct-pyramid-stage.is-active .deconstruct-pyramid-stage__popup {
   opacity: 1;
   pointer-events: auto;
-  transform: translateY(-50%) translateX(0);
-  transition-delay: 0.78s;
+  transform: translateY(calc(-50% - 36px)) translateX(0);
+  transition-delay: 0.12s;
 }
 
 .deconstruct-pyramid-stage:not(.is-active) .deconstruct-pyramid-stage__popup {

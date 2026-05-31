@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 
-import Pyramid3D from '@/components/deconstruct/Pyramid3D'
+import Pyramid3D, { DEFAULT_SHOWCASE_VIEW } from '@/components/deconstruct/Pyramid3D'
 import { imgMask, imgByd, imgLaopuMask, imgLaopu, imgMoutai } from '@/assets/figma-assets'
 import {
   CASE_STUDY_TAGS,
@@ -217,7 +217,18 @@ function CaseStudyCard({
           </h3>
 
           <div className="relative mt-2 min-h-0 flex-1 overflow-hidden">
-            {expanded && <Pyramid3D compact />}
+            {expanded && (
+              <Pyramid3D
+                showcase
+                compact
+                skipIntro
+                autoSpin
+                viewConfig={{
+                  ...DEFAULT_SHOWCASE_VIEW,
+                  height: 170,
+                }}
+              />
+            )}
           </div>
 
           <div className="shrink-0 pb-6 pt-2">

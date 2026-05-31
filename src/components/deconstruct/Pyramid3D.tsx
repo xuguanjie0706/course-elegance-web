@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 
-import sliceImg2 from '@/assets/2.png'
+import sliceImg2 from '@/assets/62.png'
 import sliceImg3 from '@/assets/61.png'
 import { imgGroup2259 as BASE_IMAGE_SRC } from '@/assets/figma-assets'
 import {
-  CORNER_TARGET_Y,
+  NODE_TARGET_Y,
   PYRAMID_BASE_CORNERS,
   type PyramidBaseCornerKey,
 } from '@/lib/pyramid-corner-details'
@@ -61,8 +61,8 @@ const T_LABEL = 4.6 // 标签淡入
 export interface Pyramid3DProps {
   /** 点击某个标签时触发，回传节点 key 与文字 */
   onSelect?: (node: PyramidNodeKey, text: string) => void
-  /** 底角旋转到位后触发；传 null 表示取消选中 */
-  onBaseCornerSelect?: (node: PyramidBaseCornerKey | null, text: string) => void
+  /** 选中节点并打开弹窗；传 null 表示关闭弹窗并收起侧栏 */
+  onPyramidNodeSelect?: (node: PyramidNodeKey | null, text: string) => void
   /** 舞台收起时同步取消底角高亮（与弹窗关闭动画一致） */
   layoutActive?: boolean
   /** 首页展示：略增高画布，给底角标签留出空间 */
@@ -73,6 +73,8 @@ export interface Pyramid3DProps {
   enableZoom?: boolean
   /** 动画结束后是否自动旋转；showcase 默认 true，其他场景默认 true */
   autoSpin?: boolean
+  /** 跳过开场构建动画，直接展示完整锥体 */
+  skipIntro?: boolean
   /** 相机 / 构图微调（首页 showcase 会与 DEFAULT_SHOWCASE_VIEW 合并） */
   viewConfig?: Partial<PyramidViewConfig>
 }
@@ -100,14 +102,15 @@ export interface PyramidViewConfig {
 }
 
 export const DEFAULT_SHOWCASE_VIEW: PyramidViewConfig = {
-  height: 400,
-  cameraY: 0.86,
-  cameraZ: 12.2,
-  lookAtY: 0.33,
-  groupOffsetY: -0.06,
+  height: 440,
+  cameraY: 0.9,
+  cameraZ: 13.2,
+  lookAtY: 0.26,
+  /** 正值上移模型，给底部椭圆地盘留出可视空间 */
+  groupOffsetY: 0.12,
   rotationY: 0,
   autoSpin: true,
-  scale: 1.05,
+  scale: 1.0,
   fov: 48,
 }
 
@@ -129,12 +132,13 @@ function snapRotation(target: number, current: number) {
 
 export default function Pyramid3D({
   onSelect,
-  onBaseCornerSelect,
+  onPyramidNodeSelect,
   layoutActive = false,
   showcase = false,
   compact = false,
   enableZoom = false,
   autoSpin: autoSpinProp,
+  skipIntro = false,
   viewConfig,
 }: Pyramid3DProps) {
   const showcaseView = showcase
@@ -150,42 +154,38 @@ export default function Pyramid3D({
   const labelRefs = useRef<(HTMLSpanElement | null)[]>([])
   const updateLabelsRef = useRef<(() => void) | null>(null)
   const highlightRef = useRef<((key: PyramidNodeKey | null) => void) | null>(null)
-  const rotateToCornerRef = useRef<
-    ((key: PyramidBaseCornerKey) => Promise<void>) | null
+  const rotateToNodeRef = useRef<
+    ((key: PyramidNodeKey) => Promise<void>) | null
   >(null)
   const resetSpinRef = useRef<(() => void) | null>(null)
   const handleClickRef = useRef<
     (key: PyramidNodeKey, text: string) => void | Promise<void>
   >(() => {})
-  const onBaseCornerSelectRef = useRef(onBaseCornerSelect)
-  onBaseCornerSelectRef.current = onBaseCornerSelect
+  const onSelectRef = useRef(onSelect)
+  onSelectRef.current = onSelect
+  const onPyramidNodeSelectRef = useRef(onPyramidNodeSelect)
+  onPyramidNodeSelectRef.current = onPyramidNodeSelect
 
   const [active, setActive] = useState<PyramidNodeKey | null>(null)
+  const activeRef = useRef<PyramidNodeKey | null>(null)
+  activeRef.current = active
   const prevLayoutActiveRef = useRef(layoutActive)
 
-  const handleClick = async (key: PyramidNodeKey, text: string) => {
-    const isBaseCorner = (PYRAMID_BASE_CORNERS as readonly string[]).includes(key)
-
-    if (isBaseCorner) {
-      const cornerKey = key as PyramidBaseCornerKey
-      if (active === cornerKey) {
-        setActive(null)
-        highlightRef.current?.(null)
-        onBaseCornerSelectRef.current?.(null, text)
-        return
-      }
-      setActive(cornerKey)
-      highlightRef.current?.(cornerKey)
-      await rotateToCornerRef.current?.(cornerKey)
-      onBaseCornerSelectRef.current?.(cornerKey, text)
-      onSelect?.(cornerKey, text)
+  const handleClick = (key: PyramidNodeKey, text: string) => {
+    if (activeRef.current === key) {
+      activeRef.current = null
+      setActive(null)
+      highlightRef.current?.(null)
+      onPyramidNodeSelectRef.current?.(null, text)
       return
     }
 
-    const next = active === key ? null : key
-    setActive(next)
-    highlightRef.current?.(next)
-    if (next) onSelect?.(key, text)
+    activeRef.current = key
+    setActive(key)
+    highlightRef.current?.(key)
+    onPyramidNodeSelectRef.current?.(key, text)
+    onSelect?.(key, text)
+    void rotateToNodeRef.current?.(key)
   }
 
   handleClickRef.current = handleClick
@@ -193,12 +193,8 @@ export default function Pyramid3D({
   useEffect(() => {
     const wasActive = prevLayoutActiveRef.current
     prevLayoutActiveRef.current = layoutActive
-    if (
-      wasActive &&
-      !layoutActive &&
-      active !== null &&
-      (PYRAMID_BASE_CORNERS as readonly string[]).includes(active)
-    ) {
+    if (wasActive && !layoutActive && active !== null) {
+      activeRef.current = null
       setActive(null)
       highlightRef.current?.(null)
       resetSpinRef.current?.()
@@ -706,7 +702,12 @@ export default function Pyramid3D({
     let spinTimer: ReturnType<typeof setTimeout> | null = null
     const cvs = renderer.domElement
     const enableDrag = !showcase
-    cvs.style.cursor = enableDrag ? 'grab' : 'default'
+    const enableLabelClick =
+      !compact &&
+      (!showcase ||
+        !!onSelectRef.current || !!onPyramidNodeSelectRef.current)
+    const enablePick = enableLabelClick && showcase
+    cvs.style.cursor = enableDrag ? 'grab' : enablePick ? 'pointer' : 'default'
     cvs.style.touchAction = enableDrag || enableZoom ? 'none' : 'auto'
     cvs.style.pointerEvents = enableDrag || enableZoom ? 'auto' : 'none'
 
@@ -831,17 +832,35 @@ export default function Pyramid3D({
       e.preventDefault()
     }
 
+    const onPickPointerUp = (e: PointerEvent) => {
+      if (e.button !== 0) return
+      const picked = pickNodeAt(e.clientX, e.clientY)
+      if (picked) {
+        const label = LABELS.find((l) => l.key === picked)
+        if (label) void handleClickRef.current(label.key, label.text)
+      }
+    }
+
     if (enableDrag) {
       wrapper.addEventListener('pointerdown', onPointerDown)
       wrapper.addEventListener('pointermove', onPointerMove)
       wrapper.addEventListener('pointerup', onPointerUp)
       wrapper.addEventListener('pointercancel', onPointerCancel)
+    } else if (enablePick && compact) {
+      // 窄容器无 HTML 标签，用拾取；全尺寸由标签 onClick 处理，避免重复触发导致弹窗闪关
+      wrapper.addEventListener('pointerup', onPickPointerUp)
     }
     if (enableZoom) {
       cvs.addEventListener('wheel', wheel, { passive: false })
     }
 
-    // ── 标签投影更新 ────────────────────────────────────────
+    // ── 高亮控制 ────────────────────────────────────────────
+    let highlighted: PyramidNodeKey | null = null
+    highlightRef.current = (key) => {
+      highlighted = key
+    }
+
+    // ── 标签投影更新（随锥体旋转，不做屏幕位移）────────────────
     updateLabelsRef.current = () => {
       LABELS.forEach(({ key }, idx) => {
         const el = labelRefs.current[idx]
@@ -854,14 +873,8 @@ export default function Pyramid3D({
         el.style.transform = `translate(-50%, -50%) translate(${sx}px, ${sy}px)`
         el.style.opacity = visible ? String(labelIntro) : '0'
         el.style.pointerEvents =
-          visible && labelIntro > 0.9 && enableDrag ? 'auto' : 'none'
+          visible && labelIntro > 0.9 && enableLabelClick ? 'auto' : 'none'
       })
-    }
-
-    // ── 高亮控制 ────────────────────────────────────────────
-    let highlighted: PyramidNodeKey | null = null
-    highlightRef.current = (key) => {
-      highlighted = key
     }
 
     // ── 缓动 ────────────────────────────────────────────────
@@ -870,10 +883,11 @@ export default function Pyramid3D({
       return t * t * (3 - 2 * t)
     }
 
-    // ── 底角旋转动画 ─────────────────────────────────────────
-    rotateToCornerRef.current = (key) =>
+    // ── 节点旋转动画（转到右侧商业模式位）────────────────────
+    rotateToNodeRef.current = (key) =>
       new Promise((resolve) => {
-        const targetY = snapRotation(CORNER_TARGET_Y[key], G.rotation.y)
+        cancelRotateAnim()
+        const targetY = snapRotation(NODE_TARGET_Y[key], G.rotation.y)
         if (Math.abs(targetY - G.rotation.y) < 0.02) {
           resolve()
           return
@@ -890,7 +904,7 @@ export default function Pyramid3D({
       })
 
     // ── 动画循环 ────────────────────────────────────────────
-    let clock = 0
+    let clock = skipIntro ? 99 : 0
     let raf = 0
     const animate = () => {
       raf = requestAnimationFrame(animate)
@@ -1010,6 +1024,8 @@ export default function Pyramid3D({
         wrapper.removeEventListener('pointermove', onPointerMove)
         wrapper.removeEventListener('pointerup', onPointerUp)
         wrapper.removeEventListener('pointercancel', onPointerCancel)
+      } else if (enablePick && compact) {
+        wrapper.removeEventListener('pointerup', onPickPointerUp)
       }
       if (enableZoom) {
         cvs.removeEventListener('wheel', wheel)
@@ -1019,10 +1035,10 @@ export default function Pyramid3D({
       if (cvs.parentNode === mount) mount.removeChild(cvs)
       updateLabelsRef.current = null
       highlightRef.current = null
-      rotateToCornerRef.current = null
+      rotateToNodeRef.current = null
       resetSpinRef.current = null
     }
-  }, [compact, showcase, enableZoom, autoSpinProp, viewConfig])
+  }, [compact, showcase, enableZoom, autoSpinProp, skipIntro, viewConfig])
 
   return (
     <div
@@ -1034,7 +1050,7 @@ export default function Pyramid3D({
         compact
           ? 'h-[170px] max-w-full'
           : showcase
-            ? 'max-w-[640px] -mb-4'
+            ? 'max-w-[640px] overflow-visible pb-2'
             : 'h-[440px] max-w-[640px]'
       }`}
     >
@@ -1063,13 +1079,12 @@ export default function Pyramid3D({
                 void handleClick(key, text)
               }
             }}
-            className={`absolute left-0 top-0 cursor-pointer select-none whitespace-nowrap rounded-md px-2 py-1 text-[19px] font-medium leading-none transition-[color,background-color,box-shadow,scale] duration-200 ${
+            className={`absolute left-0 top-0 z-10 cursor-pointer select-none whitespace-nowrap rounded-md px-2 py-1 text-[19px] font-medium leading-none transition-[color,background-color,box-shadow,scale] duration-200 ${
               active === key
                 ? 'scale-110 bg-[#b4885d]/15 text-[#ffeede] shadow-[0_0_18px_rgba(255,222,170,0.45)] ring-1 ring-[#ffd98a]/60'
                 : 'text-transparent hover:scale-105'
             }`}
             style={{
-              opacity: 0,
               backgroundImage:
                 active === key ? undefined : 'linear-gradient(90deg,#ffeede,#b4885d)',
               WebkitBackgroundClip: active === key ? undefined : 'text',
