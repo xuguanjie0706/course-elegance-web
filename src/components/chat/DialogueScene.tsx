@@ -6,9 +6,8 @@ import type { ChatTurn } from '@/hooks/useMockChatStream'
 import { useAuth } from '@/context/AuthContext'
 
 import './chat-dialogue.css'
+import { imgAiAvatar, imgUserAvatar } from '@/assets/figma-assets'
 
-const imgAiAvatar = 'https://www.figma.com/api/mcp/asset/b0e7047a-859e-428d-bc68-bb66ed14253e'
-const imgUserAvatar = 'https://www.figma.com/api/mcp/asset/71fae35b-0423-4614-bce6-e04d695b89d8'
 
 const USER_NAME = '张亮'
 const AI_NAME = '君智'

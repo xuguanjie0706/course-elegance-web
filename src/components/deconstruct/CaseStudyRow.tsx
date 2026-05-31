@@ -3,17 +3,7 @@
 import { useState } from 'react'
 
 import Pyramid3D from '@/components/deconstruct/Pyramid3D'
-
-const imgMask =
-  'https://www.figma.com/api/mcp/asset/5d786d00-87c5-4104-8913-c5acfac79bb0'
-const imgByd =
-  'https://www.figma.com/api/mcp/asset/305ae268-1ff6-4718-acee-acff1ad887b9'
-const imgLaopuMask =
-  'https://www.figma.com/api/mcp/asset/c766cfa7-a1fd-4fe0-88c6-f8e51791c93c'
-const imgLaopu =
-  'https://www.figma.com/api/mcp/asset/b7ae8be9-11a8-4580-a596-79b06ab8e5fa'
-const imgMoutai =
-  'https://www.figma.com/api/mcp/asset/2b02d30f-7551-4e35-8354-5ea38680dffd'
+import { imgMask, imgByd, imgLaopuMask, imgLaopu, imgMoutai } from '@/assets/figma-assets'
 
 const TAGS = ['时代趋势', '需求本质', '商业模式', '战略中轴', '战略课题'] as const
 

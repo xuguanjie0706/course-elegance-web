@@ -3,15 +3,7 @@
 import Link from 'next/link'
 
 import Pyramid3D from '@/components/deconstruct/Pyramid3D'
-
-const imgBg1 =
-  'https://www.figma.com/api/mcp/asset/136c9c59-2cfc-43b5-ae17-f7ec18d58e7d'
-const imgVector3 =
-  'https://www.figma.com/api/mcp/asset/cdd8788b-62ed-4e59-82e3-bd737877887d'
-const imgVector2 =
-  'https://www.figma.com/api/mcp/asset/808badba-3dcf-469e-8805-04724c422932'
-const imgVector4 =
-  'https://www.figma.com/api/mcp/asset/3c22f134-7722-48e8-b7c4-3b967516018f'
+import { imgBg1, imgVector3_cdd8788b as imgVector3, imgVector2_808badba as imgVector2, imgVector4 } from '@/assets/figma-assets'
 
 function ExplorePyramidButton({ className }: { className?: string }) {
   return (

@@ -14,13 +14,7 @@ import {
 } from '@/lib/photo-gallery-mock'
 
 import './photo-gallery.css'
-
-const imgGroup88 =
-  'https://www.figma.com/api/mcp/asset/5f89e676-944c-4567-ac8e-a5021685ffec'
-const imgGroup =
-  'https://www.figma.com/api/mcp/asset/3c26564e-246b-401e-b892-b335144395fa'
-const imgMdiDownload =
-  'https://www.figma.com/api/mcp/asset/ecf1a695-6c84-4441-bd32-5c58bb03ce4b'
+import { imgGroup88, imgZoom as imgGroup, imgDownload_ecf1a695 as imgMdiDownload } from '@/assets/figma-assets'
 
 const HEIGHT_CLASS: Record<PhotoItem['height'], string> = {
   sm: 'photo-gallery__card--sm',

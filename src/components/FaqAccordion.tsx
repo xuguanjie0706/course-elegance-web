@@ -3,11 +3,7 @@
 import { useState } from 'react'
 
 import { FAQ_ITEMS, type FaqItem } from '@/lib/cooperation-faq-mock'
-
-const imgVector =
-  'https://www.figma.com/api/mcp/asset/3490b0ba-bfe6-41b7-9d4d-021dce22515e'
-const imgVector1 =
-  'https://www.figma.com/api/mcp/asset/f5203707-2a06-4fc3-9045-291d48a30c7d'
+import { imgVector_3490b0ba as imgVector, imgVector1_f5203707 as imgVector1 } from '@/assets/figma-assets'
 
 type FaqAccordionProps = {
   items?: FaqItem[]

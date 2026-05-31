@@ -6,9 +6,7 @@ import MasonryScrollArea from '@/components/MasonryScrollArea'
 import '@/components/batch-download-modal.css'
 import { downloadPhotosAsZip } from '@/lib/download-photos'
 import type { HighlightPhoto } from '@/lib/course-highlights-mock'
-
-const imgClose =
-  'https://www.figma.com/api/mcp/asset/d30a44e4-d7f0-4e04-976d-21a10f3b9e8f'
+import { imgClose_d30a44e4 as imgClose } from '@/assets/figma-assets'
 
 const HEIGHT_CLASS = {
   sm: 'batch-download-modal__card--sm',

@@ -16,9 +16,7 @@ import {
 } from '@/lib/pyramid-corner-details'
 
 import '@/components/deconstruct-pyramid-page.css'
-
-const imgGroup15 =
-  'https://www.figma.com/api/mcp/asset/48b268f5-16e7-4df1-9b50-0c79f5dd753f'
+import { imgGroup15 } from '@/assets/figma-assets'
 
 function SectionHeader({
   title,

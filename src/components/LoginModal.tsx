@@ -2,9 +2,8 @@
 
 import Image from 'next/image'
 import { useCallback, useEffect, useState } from 'react'
+import { imgClose_a115e69e as imgClose, imgLogo } from '@/assets/figma-assets'
 
-const imgLogo = 'https://www.figma.com/api/mcp/asset/43d9fdc7-8e55-4692-abf2-a67cf644b08e'
-const imgClose = 'https://www.figma.com/api/mcp/asset/a115e69e-f717-48db-bad3-644a2de212ae'
 
 type LoginModalProps = {
   open: boolean

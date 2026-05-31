@@ -5,21 +5,7 @@ import { useCallback, useLayoutEffect, useRef } from 'react'
 import flareImg from '@/assets/flare.png'
 
 import './case-study-carousel.css'
-
-const imgRectangle28 =
-  'https://www.figma.com/api/mcp/asset/6cde60df-b7c9-4492-ad20-0c60dc4f5518'
-const imgRectangle29 =
-  'https://www.figma.com/api/mcp/asset/d74692a2-9dec-4231-8475-fec4e1bf2890'
-const imgRectangle30 =
-  'https://www.figma.com/api/mcp/asset/7bceae56-80f9-45d4-b751-45a71446aed7'
-const imgRectangle32 =
-  'https://www.figma.com/api/mcp/asset/dafe2c9b-821b-4f97-8057-3b97af4f5d4f'
-const imgGroup16 =
-  'https://www.figma.com/api/mcp/asset/86f6ad48-3c7f-4306-9631-59c19c2e31f5'
-const imgGroup17 =
-  'https://www.figma.com/api/mcp/asset/ef4b427a-a694-4bd1-bd81-b1f6c98dfd81'
-const imgGroup18 =
-  'https://www.figma.com/api/mcp/asset/b6d8a46e-4421-4395-b413-07dc564a7691'
+import { imgRectangle28, imgRectangle29, imgRectangle30, imgRectangle32, imgGroup16, imgGroup17, imgGroup18 } from '@/assets/figma-assets'
 
 const CARD_HEIGHT = 128
 const CARD_GAP = 13

@@ -9,68 +9,8 @@ import CaseStudyCarousel from '@/components/CaseStudyCarousel'
 import PlayingCardFlip from '@/components/PlayingCardFlip'
 import SectionTitleOrnament from '@/components/SectionTitleOrnament'
 import { PLAYING_CARDS_LEGACY } from '@/lib/deconstruct-pyramid-mock'
+import { imgGroup15_9949021d as imgGroup15, imgEllipse9_86e1469e as imgEllipse9, imgFooterLogo as img202605260524141, imgRectangle55, imgChangeColor1, imgChangeColor3, imgChangeColor5, imgChangeColor7, imgChangeColor9, img1765582651_debcd19c as img1765582651, imgEllipse5_adb05045 as imgEllipse5, imgEllipse10, imgEllipse6_a2d0583d as imgEllipse6, imgEllipse8, imgPolygon3, imgEllipse21_b63f7cff as imgEllipse21, imgPolygon5, imgVector3_fa610dc8 as imgVector3, imgVector2, imgVector4_6dd3baa3 as imgVector4, imgVector_d66942ea as imgVector, imgVector1, imgEllipse11_d36fe6c1 as imgEllipse11, imgEllipse12, imgGroup2259, imgLine7, imgEllipse29, imgLine5_a457ffd0 as imgLine5, imgLine6, imgPolygon12_deffc415 as imgPolygon12, imgPolygon19, imgPolygon20_972c856e as imgPolygon20, imgPolygon21_a09d0909 as imgPolygon21, imgPolygon22_ced911c9 as imgPolygon22, imgPolygon23, imgPolygon24, imgPolygon25, imgEllipse28, imgRectangle71_a8c2e8db as imgRectangle71, imgRectangle72_9030088b as imgRectangle72, imgRectangle73_70142580 as imgRectangle73, imgGroup2326, imgChangeColor, imgChangeColor2, imgChangeColor4, imgChangeColor6, imgChangeColor8, imgEllipse13_71460c5a as imgEllipse13, imgMaskGroup, imgEllipse30, imgLine8, imgPolygon13, imgPolygon26, imgPolygon27, imgPolygon28, imgPolygon29, imgEllipse31, imgRectangle74, imgPolygon4, imgPolygon6, imgPolygon7 } from '@/assets/figma-assets'
 
-const imgGroup15 = "https://www.figma.com/api/mcp/asset/9949021d-afd6-4d7c-aab7-cd8dd40fc8aa";
-const imgEllipse9 = "https://www.figma.com/api/mcp/asset/86e1469e-756a-4d79-ad74-3f8c97a48781";
-const img202605260524141 = "https://www.figma.com/api/mcp/asset/44c5e16b-41d6-4b7a-8b1a-6914f75d8a97";
-const imgRectangle55 = "https://www.figma.com/api/mcp/asset/34141124-3ea5-44f4-9510-ca96827e1455";
-const imgChangeColor1 = "https://www.figma.com/api/mcp/asset/bec90687-d97e-4674-af1c-0dc0aeeaaa3b";
-const imgChangeColor3 = "https://www.figma.com/api/mcp/asset/f9954b12-d523-4a1d-bc24-dda1c47dccb0";
-const imgChangeColor5 = "https://www.figma.com/api/mcp/asset/15338996-f6d0-4ee4-a05f-d3cbe1d5bbbd";
-const imgChangeColor7 = "https://www.figma.com/api/mcp/asset/59a3ab6a-9109-4c8a-aa41-986d01c011a4";
-const imgChangeColor9 = "https://www.figma.com/api/mcp/asset/d2240703-4e41-422e-986c-227f7cbc3149";
-const img1765582651 = "https://www.figma.com/api/mcp/asset/debcd19c-aa99-41b1-a730-470dcf8bea3f";
-const imgEllipse5 = "https://www.figma.com/api/mcp/asset/adb05045-1f62-4dd6-9126-54e98663c98e";
-const imgEllipse10 = "https://www.figma.com/api/mcp/asset/4e358cdd-f3f5-4b2f-9891-68b7f6072011";
-const imgEllipse6 = "https://www.figma.com/api/mcp/asset/a2d0583d-e020-46ae-a82b-1f78e3cba5f4";
-const imgEllipse8 = "https://www.figma.com/api/mcp/asset/101f87c7-d776-49a4-8491-a921c12a4cd3";
-const imgPolygon3 = "https://www.figma.com/api/mcp/asset/cf7da34e-75f5-46a8-b214-24e33c30910f";
-const imgEllipse21 = "https://www.figma.com/api/mcp/asset/b63f7cff-953f-49f6-ae3d-6d1f97b171cf";
-const imgPolygon5 = "https://www.figma.com/api/mcp/asset/06e66e09-59de-444d-a269-0d535ae2f8db";
-const imgVector3 = "https://www.figma.com/api/mcp/asset/fa610dc8-ec2a-4870-b414-543153fa60de";
-const imgVector2 = "https://www.figma.com/api/mcp/asset/342f48d3-efda-4bf3-bd11-001854bd112f";
-const imgVector4 = "https://www.figma.com/api/mcp/asset/6dd3baa3-026e-42d8-a94f-5c2791784816";
-const imgVector = "https://www.figma.com/api/mcp/asset/d66942ea-9376-446e-961e-988db2d598f4";
-const imgVector1 = "https://www.figma.com/api/mcp/asset/454bcfc2-8ca2-4fe1-984a-0c0327325084";
-const imgEllipse11 = "https://www.figma.com/api/mcp/asset/d36fe6c1-79a9-4932-b299-a41eebc62cc2";
-const imgEllipse12 = "https://www.figma.com/api/mcp/asset/443e6b0c-74db-4c4b-9d80-5fe95cbd5c61";
-const imgGroup2259 = "https://www.figma.com/api/mcp/asset/1b6cc167-84da-49d0-8cfd-dd201be220c9";
-const imgLine7 = "https://www.figma.com/api/mcp/asset/4d8bee13-9228-49e7-9cb8-2bef92f8a90b";
-const imgEllipse29 = "https://www.figma.com/api/mcp/asset/36eac67f-ff83-4b43-96ec-2f1cddbc0231";
-const imgLine5 = "https://www.figma.com/api/mcp/asset/a457ffd0-de0a-4c7f-ae7e-e23eb1d97978";
-const imgLine6 = "https://www.figma.com/api/mcp/asset/227b20ab-480a-4c99-b16e-1e8016c06630";
-const imgPolygon12 = "https://www.figma.com/api/mcp/asset/deffc415-e326-4152-ab74-54f6911fa745";
-const imgPolygon19 = "https://www.figma.com/api/mcp/asset/507b5db8-e9b5-4b3a-a9e5-0e8a81fafe21";
-const imgPolygon20 = "https://www.figma.com/api/mcp/asset/972c856e-6e78-44b2-ad77-cb9ea142b868";
-const imgPolygon21 = "https://www.figma.com/api/mcp/asset/a09d0909-a77e-4cbd-a250-cbaea7abe84b";
-const imgPolygon22 = "https://www.figma.com/api/mcp/asset/ced911c9-219b-4277-bc7f-475b74e3deb8";
-const imgPolygon23 = "https://www.figma.com/api/mcp/asset/1acc71ea-bb6b-4882-8465-f90948c7111e";
-const imgPolygon24 = "https://www.figma.com/api/mcp/asset/914e7c43-1c9b-4b8f-a6bf-cafe9e44f949";
-const imgPolygon25 = "https://www.figma.com/api/mcp/asset/716080d7-d501-428c-bebf-a209a77d978e";
-const imgEllipse28 = "https://www.figma.com/api/mcp/asset/c02ed49c-8135-48ff-8056-da00f30ae27a";
-const imgRectangle71 = "https://www.figma.com/api/mcp/asset/a8c2e8db-4e32-47d6-bf10-ecbc1a439196";
-const imgRectangle72 = "https://www.figma.com/api/mcp/asset/9030088b-6921-44b1-9a8f-221091df1925";
-const imgRectangle73 = "https://www.figma.com/api/mcp/asset/70142580-b88a-4cfe-8578-0dabe1f32260";
-const imgGroup2326 = "https://www.figma.com/api/mcp/asset/6fa242cf-8c7e-4d79-bc2a-db1ffc042109";
-const imgChangeColor = "https://www.figma.com/api/mcp/asset/45977bba-a9a1-4b7f-a1e1-86ac3619a2c4";
-const imgChangeColor2 = "https://www.figma.com/api/mcp/asset/f38fa8e3-3c6a-400e-9144-469aa3ca04ef";
-const imgChangeColor4 = "https://www.figma.com/api/mcp/asset/bc1f70cf-ed64-4bfe-b6d1-fd85ac6319ed";
-const imgChangeColor6 = "https://www.figma.com/api/mcp/asset/06b839aa-049e-4c91-9618-ae30f5a78ecf";
-const imgChangeColor8 = "https://www.figma.com/api/mcp/asset/d59487f1-4985-4cbc-b029-22fea5684293";
-const imgEllipse13 = "https://www.figma.com/api/mcp/asset/71460c5a-ac24-4a23-aee1-05ff3c6b15d6";
-const imgMaskGroup = "https://www.figma.com/api/mcp/asset/0359b295-d49d-4f49-bc44-7d218442587a";
-const imgEllipse30 = "https://www.figma.com/api/mcp/asset/e26d5f8e-6579-431b-8bae-ca48c68e3c5e";
-const imgLine8 = "https://www.figma.com/api/mcp/asset/f1c1d922-2d4d-4dff-9feb-b8c5c3bfccdd";
-const imgPolygon13 = "https://www.figma.com/api/mcp/asset/3f413c42-f2f0-450d-9303-ba48ce28fd85";
-const imgPolygon26 = "https://www.figma.com/api/mcp/asset/ac915ea3-7df0-40af-b573-444a9505f3e7";
-const imgPolygon27 = "https://www.figma.com/api/mcp/asset/3855b2eb-0072-4089-b688-f462d8ddbe68";
-const imgPolygon28 = "https://www.figma.com/api/mcp/asset/c54183f0-bb6d-4d9d-8956-0eb4f320e255";
-const imgPolygon29 = "https://www.figma.com/api/mcp/asset/1ec8f5ad-9ddd-4018-a65d-c81bbd7796b1";
-const imgEllipse31 = "https://www.figma.com/api/mcp/asset/b81c0dee-f5bf-498c-9a49-8f665dece29f";
-const imgRectangle74 = "https://www.figma.com/api/mcp/asset/243c156b-bb06-415b-9484-c07e0a280f73";
-const imgPolygon4 = "https://www.figma.com/api/mcp/asset/b16aa013-23b0-4078-9c15-744a5c9d6423";
-const imgPolygon6 = "https://www.figma.com/api/mcp/asset/a63554c3-8372-4a06-802f-8c1af3edc6a3";
-const imgPolygon7 = "https://www.figma.com/api/mcp/asset/75bc15fc-a154-4637-9fba-e86d38ddcfb7";
 
 function Frame2296({ className }: { className?: string }) {
   return (

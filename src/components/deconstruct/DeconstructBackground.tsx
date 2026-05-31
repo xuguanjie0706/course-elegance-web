@@ -1,29 +1,5 @@
-const imgEllipse5 =
-  'https://www.figma.com/api/mcp/asset/102926a8-ca3e-42db-845a-276b3c78eca6'
-const imgEllipse10 =
-  'https://www.figma.com/api/mcp/asset/bdcce43f-5f9c-4636-825d-3834a04565a7'
-const imgEllipse6 =
-  'https://www.figma.com/api/mcp/asset/29f3b15a-a7de-4bc6-8f7c-9dbade91e6dc'
-const imgEllipse8 =
-  'https://www.figma.com/api/mcp/asset/6a1498e9-f747-40bc-96b6-11cb613a3ad3'
-const imgEllipse9 =
-  'https://www.figma.com/api/mcp/asset/b58fce63-0f3c-461e-a925-2274b3b12000'
-const imgPolygon5 =
-  'https://www.figma.com/api/mcp/asset/17d0f8ad-cc51-432c-bec3-573807676032'
-const imgEllipse21 =
-  'https://www.figma.com/api/mcp/asset/0afb63c9-cae9-4f3f-9fab-dc36bd00b3f5'
-const imgPolygon1 =
-  'https://www.figma.com/api/mcp/asset/f5674d15-082b-4065-b2cd-ef72d8d5a56b'
-const imgVector3 =
-  'https://www.figma.com/api/mcp/asset/35cd0140-214b-44cb-80bc-7235427a2a72'
-const imgVector2 =
-  'https://www.figma.com/api/mcp/asset/58b24577-42b6-42fe-ab26-8a76cbdb2396'
-const imgVector4 =
-  'https://www.figma.com/api/mcp/asset/517dd67a-e0bd-471f-b6d4-9da291768818'
-const imgPolygon4 =
-  'https://www.figma.com/api/mcp/asset/cfaeb823-e0ef-4202-afe5-f79e8083b84b'
-const imgPolygon6 =
-  'https://www.figma.com/api/mcp/asset/b2f240ef-3632-4ce5-a95a-2ee6b8b29c9c'
+import { imgEllipse5, imgEllipse10_bdcce43f as imgEllipse10, imgEllipse6, imgEllipse8_6a1498e9 as imgEllipse8, imgEllipse9_b58fce63 as imgEllipse9, imgPolygon5_17d0f8ad as imgPolygon5, imgEllipse21, imgPolygon1, imgVector3, imgVector2_58b24577 as imgVector2, imgVector4_517dd67a as imgVector4, imgPolygon4_cfaeb823 as imgPolygon4, imgPolygon6_b2f240ef as imgPolygon6 } from '@/assets/figma-assets'
+
 
 export default function DeconstructBackground() {
   return (

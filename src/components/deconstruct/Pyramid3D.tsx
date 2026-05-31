@@ -5,6 +5,7 @@ import * as THREE from 'three'
 
 import sliceImg2 from '@/assets/2.png'
 import sliceImg3 from '@/assets/3.png'
+import { imgGroup2259 as BASE_IMAGE_SRC } from '@/assets/figma-assets'
 import {
   CORNER_TARGET_Y,
   PYRAMID_BASE_CORNERS,
@@ -21,7 +22,7 @@ import {
  *   ④ 中轴从底部向上延伸直到顶点（含顶端箭头）
  *   ⑤ 两个中间三角形截面（贴切面图）浮现
  *   ⑥ 粒子开始聚拢上升
- * 动画结束后进入稳定态：自动旋转 / 拖拽旋转 / 滚轮缩放。
+ * 动画结束后进入稳定态：自动旋转 / 拖拽旋转；滚轮缩放由 enableZoom 控制（默认关闭）。
  * 五个文字标签跟随各自 3D 锚点投影，可点击高亮并触发 onSelect 回调。
  */
 
@@ -42,13 +43,12 @@ const LABELS: PyramidLabelDef[] = [
 
 /**
  * 底图：一张「半圆」切图，铺在锥底当地面。
- * 注意：figma.com/api/mcp/asset 链接是临时的、且通常没有 CORS 头，
+ * 注意：资源已迁移至阿里云 OSS（见 src/assets/figma-assets.ts），
+ * 不再使用 figma.com/api/mcp/asset 临时链接。
  * WebGL 贴图可能加载失败 —— 失败时会自动回退到程序化金色圆盘。
  * 想长期稳定：把这张图另存到 src/assets/base.png，然后把下面这行改成
  *   import baseImg from '@/assets/base.png'  →  BASE_IMAGE_SRC = baseImg.src
  */
-const BASE_IMAGE_SRC =
-  'https://www.figma.com/api/mcp/asset/1b6cc167-84da-49d0-8cfd-dd201be220c9'
 
 // ── 开场动画时间轴（秒）────────────────────────────────────
 const T_ROTATE = 0.8 // 开始旋转
@@ -69,6 +69,8 @@ export interface Pyramid3DProps {
   showcase?: boolean
   /** 嵌入卡片等窄容器时使用，隐藏标签并缩小高度 */
   compact?: boolean
+  /** 是否允许滚轮缩放，默认 false（不拦截页面滚动） */
+  enableZoom?: boolean
 }
 
 const ROTATE_DURATION = 1.1
@@ -93,6 +95,7 @@ export default function Pyramid3D({
   layoutActive = false,
   showcase = false,
   compact = false,
+  enableZoom = false,
 }: Pyramid3DProps) {
   const wrapperRef = useRef<HTMLDivElement>(null)
   const mountRef = useRef<HTMLDivElement>(null)
@@ -643,8 +646,10 @@ export default function Pyramid3D({
     let userInterrupted = false
     let spinTimer: ReturnType<typeof setTimeout> | null = null
     const cvs = renderer.domElement
-    cvs.style.cursor = 'grab'
-    cvs.style.touchAction = 'none'
+    const enableDrag = !showcase
+    cvs.style.cursor = enableDrag ? 'grab' : 'default'
+    cvs.style.touchAction = enableDrag || enableZoom ? 'none' : 'auto'
+    cvs.style.pointerEvents = enableDrag || enableZoom ? 'auto' : 'none'
 
     const cancelRotateAnim = () => {
       if (!rotateAnim) return
@@ -767,11 +772,15 @@ export default function Pyramid3D({
       e.preventDefault()
     }
 
-    wrapper.addEventListener('pointerdown', onPointerDown)
-    wrapper.addEventListener('pointermove', onPointerMove)
-    wrapper.addEventListener('pointerup', onPointerUp)
-    wrapper.addEventListener('pointercancel', onPointerCancel)
-    cvs.addEventListener('wheel', wheel, { passive: false })
+    if (enableDrag) {
+      wrapper.addEventListener('pointerdown', onPointerDown)
+      wrapper.addEventListener('pointermove', onPointerMove)
+      wrapper.addEventListener('pointerup', onPointerUp)
+      wrapper.addEventListener('pointercancel', onPointerCancel)
+    }
+    if (enableZoom) {
+      cvs.addEventListener('wheel', wheel, { passive: false })
+    }
 
     // ── 标签投影更新 ────────────────────────────────────────
     updateLabelsRef.current = () => {
@@ -785,7 +794,8 @@ export default function Pyramid3D({
         const sy = (-proj.y * 0.5 + 0.5) * height
         el.style.transform = `translate(-50%, -50%) translate(${sx}px, ${sy}px)`
         el.style.opacity = visible ? String(labelIntro) : '0'
-        el.style.pointerEvents = visible && labelIntro > 0.9 ? 'auto' : 'none'
+        el.style.pointerEvents =
+          visible && labelIntro > 0.9 && enableDrag ? 'auto' : 'none'
       })
     }
 
@@ -936,11 +946,15 @@ export default function Pyramid3D({
       cancelAnimationFrame(raf)
       if (spinTimer) clearTimeout(spinTimer)
       ro.disconnect()
-      wrapper.removeEventListener('pointerdown', onPointerDown)
-      wrapper.removeEventListener('pointermove', onPointerMove)
-      wrapper.removeEventListener('pointerup', onPointerUp)
-      wrapper.removeEventListener('pointercancel', onPointerCancel)
-      cvs.removeEventListener('wheel', wheel)
+      if (enableDrag) {
+        wrapper.removeEventListener('pointerdown', onPointerDown)
+        wrapper.removeEventListener('pointermove', onPointerMove)
+        wrapper.removeEventListener('pointerup', onPointerUp)
+        wrapper.removeEventListener('pointercancel', onPointerCancel)
+      }
+      if (enableZoom) {
+        cvs.removeEventListener('wheel', wheel)
+      }
       disposables.forEach((d) => d.dispose())
       renderer.dispose()
       if (cvs.parentNode === mount) mount.removeChild(cvs)
@@ -949,12 +963,14 @@ export default function Pyramid3D({
       rotateToCornerRef.current = null
       resetSpinRef.current = null
     }
-  }, [compact, showcase])
+  }, [compact, showcase, enableZoom])
 
   return (
     <div
       ref={wrapperRef}
-      className={`relative mx-auto w-full touch-none ${
+      className={`relative mx-auto w-full ${
+        showcase ? '' : 'touch-none'
+      } ${
         compact
           ? 'h-[170px] max-w-full'
           : showcase
