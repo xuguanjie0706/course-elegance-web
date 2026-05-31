@@ -15,6 +15,16 @@ const EXPANDED_WIDTH = 509
 const COLLAPSED_WIDTH = 245
 const CARD_HEIGHT = 356
 
+/** 案例卡片内三角锥：窄画布上移构图、略收窄 FOV */
+const CASE_STUDY_PYRAMID_VIEW = {
+  ...DEFAULT_SHOWCASE_VIEW,
+  height: 170,
+  groupOffsetY: 0.36,
+  lookAtY: 0.22,
+  cameraZ: 12.6,
+  fov: 44,
+} as const
+
 type CaseStudy = {
   id: CaseStudyId
   title: string
@@ -216,17 +226,14 @@ function CaseStudyCard({
             {item.title}
           </h3>
 
-          <div className="relative mt-2 min-h-0 flex-1 overflow-hidden">
+          <div className="relative mt-1 min-h-0 flex-1 overflow-hidden">
             {expanded && (
               <Pyramid3D
                 showcase
                 compact
                 skipIntro
                 autoSpin
-                viewConfig={{
-                  ...DEFAULT_SHOWCASE_VIEW,
-                  height: 170,
-                }}
+                viewConfig={CASE_STUDY_PYRAMID_VIEW}
               />
             )}
           </div>

@@ -38,10 +38,16 @@ function CardTitle({
   line2: string
   className?: string
 }) {
+  const isSingleLine = !line2.trim()
+
   return (
-    <div className={`playing-card-flip__title${className ? ` ${className}` : ''}`}>
+    <div
+      className={`playing-card-flip__title${isSingleLine ? ' playing-card-flip__title--single' : ''}${className ? ` ${className}` : ''}`}
+    >
       <span className="playing-card-flip__title-line">{line1}</span>
-      <span className="playing-card-flip__title-line">{line2}</span>
+      {!isSingleLine ? (
+        <span className="playing-card-flip__title-line">{line2}</span>
+      ) : null}
     </div>
   )
 }

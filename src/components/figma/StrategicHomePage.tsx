@@ -3,6 +3,7 @@
 import Link from 'next/link'
 
 import Pyramid3D, { DEFAULT_SHOWCASE_VIEW } from '@/components/deconstruct/Pyramid3D'
+import HomeTrustBadges from '@/components/figma/HomeTrustBadges'
 import homeBg from '@/assets/home.png'
 import { imgVector3_cdd8788b as imgVector3, imgVector2_808badba as imgVector2, imgVector4 } from '@/assets/figma-assets'
 
@@ -120,6 +121,10 @@ export default function StrategicHomePage() {
             <ExplorePyramidButton className="relative -mt-3 flex h-[45px] w-[135px] items-center justify-center rounded-[4px] px-8 py-2.5" />
           </div>
         </div>
+      </section>
+
+      <section className="relative z-10 mx-auto mt-16 w-full max-w-[940px] px-4">
+        <HomeTrustBadges />
       </section>
     </div>
   )
